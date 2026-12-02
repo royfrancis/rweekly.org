@@ -1,10 +1,9 @@
 {
   "name": "R Weekly",
   "short_name": "R Weekly",
-  "theme_color": "#2196f3",
-  "background_color": "#2196f3",
-  "display": "browser",
-  "Scope": "/",
+  "theme_color": "#3d0f5a",
+  "background_color": "#fbfbfd",
+  "display": "standalone",
   "start_url": "/",
   "icons": [
     {
@@ -38,5 +37,6 @@
       "type": "image/png"
     }
   ],
-  "splash_pages": null
+  "scope": "/",
+  "description": "Weekly, community-curated news from the R world."
 }

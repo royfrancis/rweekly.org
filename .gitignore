@@ -60,3 +60,6 @@ draft.html
 
 # ignore nix development files
 result
+
+.pixi*
+pixi*
