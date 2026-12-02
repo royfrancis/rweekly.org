@@ -1,12 +1,45 @@
 ---
-layout: default
+layout: page
 title: Search
+subtitle: Every post, link and page on R Weekly
+noindex: true
+sitemap: false
 ---
 
-<script>
-var global_notdone = false;
-</script>
+<div id="search-page" class="search-page">
+  <form id="search-page-form" class="search-page-form" action="{{ site.baseurl }}/search.html" method="get" role="search">
+    <input type="search" id="search-page-input" name="q" class="search-page-input" placeholder="Search packages, tutorials, topics&hellip;" aria-label="Search R Weekly" autocomplete="off">
+    <button type="submit" class="search-page-submit">Search</button>
+  </form>
 
+  <noscript>
+    <p class="sr-status">Search needs JavaScript. You can also
+      <a href="https://github.com/rweekly/rweekly.org/search?type=Code">search the source on GitHub</a>
+      or browse the <a href="{{ site.baseurl }}/archive">archive</a>.</p>
+  </noscript>
 
-<h1>Search R Weekly</h1>
+  <div class="search-page-tools">
+    <div id="search-page-facets" class="sr-chips" role="group" aria-label="Result type"></div>
+    <div class="sr-filters">
+      <label>Section <select id="search-filter-section" aria-label="Filter by section"></select></label>
+      <label>Year <select id="search-filter-year" aria-label="Filter by year"></select></label>
+      <label>Sort
+        <select id="search-sort" aria-label="Sort results">
+          <option value="relevance">Best match</option>
+          <option value="newest">Newest first</option>
+        </select>
+      </label>
+    </div>
+  </div>
 
+  <p id="search-page-status" class="search-page-status" role="status" aria-live="polite"></p>
+
+  <ol id="search-page-list" class="sr-list"></ol>
+  <button type="button" id="search-page-more" class="sr-more" hidden>Show more</button>
+
+  <div id="search-page-empty" class="sr-empty" hidden>
+    <p>Nothing matched. Try fewer or shorter words, or check the spelling.</p>
+    <p>You can also browse the <a href="{{ site.baseurl }}/archive">archive</a> or the
+      <a href="{{ site.baseurl }}{{ site.posts.first.url }}">latest post</a>.</p>
+  </div>
+</div>

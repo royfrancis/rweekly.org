@@ -3,138 +3,73 @@
 
   {% include head.html %}
 
-  <body class="show-origin no-feature-like no-feature-podcast-corner">
+  <body class="show-origin{% if page.body_class %} {{ page.body_class }}{% endif %}">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div id="toc"></div>
-    <!--/.well -->
-
-    <!-- <div id="podcast" class="podcast">
-      <div class="podcast-title"><strong>RWeekly Podcast</strong></div>
-      <iframe id="ytplayer" type="text/html" class="podcast-player"
-      src="https://www.youtube.com/embed/videoseries?list=PLGxFMt5POda38NafNl6GR3ydh-WXjPV3k&showinfo=0"></iframe>
-    </div> -->
-
-  {% include github-corner.html %}
+    {% include icon-sprite.html %}
+    <header class="masthead">
+      <nav class="masthead-inner masthead-title default-links" aria-label="Main">
+        <a class="brand" href="{{ site.baseurl }}/" title="Home">
+          <img class="brand-logo" src="{{ site.baseurl }}/images/icons/icon-96x96.png" width="34" height="34" alt="">
+          <span class="brand-name">RWeekly<span>.org</span></span>
+        </a>
+        {% for item in site.data.navigation.brand_links %}<a class="brand-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> (opens in a new tab)</span></a>{% endfor %}
+        <span class="nav-links">
+          {% assign here = page.url | remove: '.html' %}
+          {% for item in site.data.navigation.links %}{% if item.links %}{% assign group_active = false %}{% for sub in item.links %}{% if sub.latest %}{% assign sub_url = site.posts.first.url %}{% else %}{% assign sub_url = sub.url %}{% endif %}{% if sub_url == here or sub_url == page.url %}{% assign group_active = true %}{% endif %}{% endfor %}<span class="nav-item"><button type="button" class="nav-parent{% if group_active %} active{% endif %}" aria-haspopup="true" aria-expanded="false">{{ item.title }}<svg class="icon nav-caret" aria-hidden="true"><use href="#i-chevron"/></svg></button><span class="nav-menu">{% for sub in item.links %}{% if sub.latest %}{% assign sub_url = site.posts.first.url | prepend: site.baseurl %}{% else %}{% assign sub_url = sub.url %}{% endif %}{% assign sub_here = sub_url | remove: '.html' %}{% assign sub_active = false %}{% if sub.latest %}{% if page.url == site.posts.first.url %}{% assign sub_active = true %}{% endif %}{% elsif sub_here == here or sub_url == page.url %}{% assign sub_active = true %}{% endif %}<a href="{{ sub_url }}"{% if sub_active %} class="active" aria-current="page"{% endif %}>{{ sub.title }}</a>{% endfor %}</span></span>
+          {% else %}{% assign active = false %}{% if item.url == here or item.url == page.url %}{% assign active = true %}{% endif %}<a href="{{ item.url }}"{% if item.class or active %} class="{{ item.class }}{% if active %} active{% endif %}"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          {% endif %}{% endfor %}
+          <form id="search-form" class="nav-search" role="search" action="{{ site.baseurl }}/search.html" method="get">
+            <input type="search" id="search-box" name="q" placeholder="Search" aria-label="Search R Weekly (press / to focus)" title="Search R Weekly (press / to focus)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+            <div id="search-results" class="search-dropdown" role="listbox" aria-label="Search results" hidden></div>
+          </form>
+          {% for item in site.data.navigation.icons %}<a href="{{ item.url }}" class="nav-icon nav-{{ item.icon }}" aria-label="{{ item.title }}" title="{{ item.title }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg></a>
+          {% endfor %}
+          <button type="button" class="night-toggle" onclick="nightMode()" aria-pressed="false" aria-label="Dark mode" title="Toggle dark mode"><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+        </span>
+      </nav>
+    </header>
 
     <div class="container content">
-      <header class="masthead">
-        <h3 class="masthead-title default-links">
-          <a href="{{ site.baseurl }}/" title="Home" style="padding: 0 9px 0 0;font-weight: bold; opacity: 1;">RWeekly.org</a>
-          <a href="https://serve.podhome.fm/r-weekly-highlights" style="padding: 0 9px 0 0;color:#2a7ae2;">Podcast</a>
-          <a href="/live" style = "padding: 0 9px 0 0;color:#2a7ae2;">Live</a>
-          <a href="/atom.xml" style = "padding: 0 9px 0 0;color:#2a7ae2;">Feed</a>
-          <!-- <a href="https://conf.rweekly.org" style = "padding: 0 9px 0 0;">Conf</a> -->
-          {% for page in site.pages_list %}
-              <a href="{{ page[1]  }}" style = "padding: 0 9px 0 0;">{{ page[0] }}</a>
-          {% endfor %}
-          <span class="like-beta"><a href="/like" style = "padding: 0 9px 0 0;">Like</a></span>
-          <a href="/submit" style = "padding: 0 9px 0 0;">Submit</a>
-          <a href="#" onclick="nightMode();" style = "padding: 0 9px 0 0;">Night</a>
-
-        </h3>
-      <!--&nbsp;&nbsp;&nbsp;-->
-      </header>
-
-      <main>
+      <main id="main" tabindex="-1">
         {{ content }}
       </main>
-
-      <footer class="footer">
-        {% capture footer-md %}{% include footer.md %}{% endcapture %}
-        {{ footer-md | markdownify }}
-        <small>
-          &copy; 2016-2024 RWeekly.org &nbsp;
-        </small>
-      </footer>
     </div>
 
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="{{ site.baseurl }}/">
+              <img class="brand-logo" src="{{ site.baseurl }}/images/icons/icon-96x96.png" width="40" height="40" alt="">
+              <span class="brand-name">RWeekly<span>.org</span></span>
+            </a>
+            <p>A weekly, community-curated roundup of what's new in the R world.</p>
+            <span class="footer-socials">
+              {% for item in site.data.navigation.social %}<a class="icon-btn{% if item.url contains '//' %} externalLink" target="_blank" rel="noopener{% endif %}" href="{{ item.url }}" aria-label="{{ item.title }}" title="{{ item.title }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg></a>
+              {% endfor %}
+            </span>
+          </div>
+          {% for col in site.data.navigation.footer %}
+          <nav class="footer-col" aria-label="{{ col.title }}">
+            <h4>{{ col.title }}</h4>
+            {% for item in col.links %}<a href="{% if item.latest %}{{ site.baseurl }}{{ site.posts.first.url }}{% else %}{{ item.url }}{% endif %}">{{ item.title }}</a>
+            {% endfor %}
+          </nav>
+          {% endfor %}
+        </div>
 
-    <script>
-    {% include readable-number.js %}
+        <div class="footer-extras">
+          {% include footer-extras.html %}
+        </div>
 
-    // page_view = document.getElementById("page_view");
-    // var xhr = new XMLHttpRequest();
-    // xhr.open("GET","https://page.rweekly.org/?page="+document.location.host + document.location.pathname);
-    // if (page_view){
-    //   xhr.onreadystatechange = function() {
-    //     if (xhr.readyState == 4 && xhr.status == 200) {
-    //         var ns = new NumberStrings();
-    //         var myArr = JSON.parse(xhr.responseText);
-    //         if (myArr.hit < 1000){
-    //           page_view.innerHTML = myArr.hit + " views" ;
-    //         } else {
-    //           page_view.innerHTML = ns.getDecimal(myArr.hit).toFixed(2) + " " + ns.getName(myArr.hit) + " views" ;
-    //         }
-    //     }
-    //   };
-    // }
-    // xhr.send();
+        <p class="footer-copy">&copy; 2016-{{ 'now' | date: '%Y' }} RWeekly.org</p>
+      </div>
+    </footer>
 
-    var anchorForId = function (id) {
-      var anchor = document.createElement("a");
-      anchor.className = "header-link";
-      anchor.href      = "#" + id;
-      anchor.innerHTML = "<i class=\"fa fa-link\"></i>";
-      return anchor;
-	  };
-
-    var linkifyAnchors = function (level, containingElement) {
-      var headers = containingElement.getElementsByTagName("h" + level);
-      for (var h = 0; h < headers.length; h++) {
-        var header = headers[h];
-
-        if (typeof header.id !== "undefined" && header.id !== "") {
-          // header.appendChild(anchorForId(header.id));
-          header.removeAttribute("id");
-        }
-      }
-    };
-
-    document.onreadystatechange = function () {
-      if (this.readyState === "complete") {
-        var contentBlock = document.getElementsByClassName("post")[0]
-        if (!contentBlock) {
-          return;
-        }
-        for (var level = 1; level <= 5; level++) {
-          linkifyAnchors(level, contentBlock);
-        }
-      }
-    };
-
-  add_external_links();
-console.log(`%c               ..     .
-            .?????.+++++
-        ?8.  .???   +++.  ~+.
-       . .. ..... ... .. +.. .
-      ?... .+.. . 88  ...?......
-      .?. .+++=.      ..???. .++
-       .   +~+,         ..?.  +,
-         ...  ,              8. .
-        ??II..,          .:88888
-        .III  ,            .888.
-        ?..I  ,         +  .....
-        +. ...$     ... ...++ .
-        +++..8$.,  ????. .++++.
-       .++.  8O8O  .?,?.  ++=.
-         .. .+.           I
-        +...+++...:==~...I.
-       .+. .+++. ,.===. .II.
-       .+  .+.~    ..= ..I.7
-          =+  ,        +,    .7.
-       ..????.,       .+++..7777
-         ???? ,        ..+  .777
-        ..... ,          .  .. .
-        +.. ..             :+....=
-        .,...               .+...
-
-Join us! https://rweekly.org/about.html `, "font-family:monospace")
-    </script>
 
   {% include inf.html %}
-  {% include totop.html %}
 
-  {% include filter.html %}
 
   </body>
 </html>

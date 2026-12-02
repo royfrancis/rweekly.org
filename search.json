@@ -1,0 +1,52 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+Search index read by assets/js/search.js (lazy-loaded; never fetched on normal page views).
+  issues: [title, url, date]
+  items:  [issue index, section, title, url, description]  one per link in each issue
+  pages:  [title, url, text]
+The Highlight section is skipped (its links are copied from other sections), and so are
+the intro, Connect and the social-embed sections.
+Pages are an explicit list (indexed_pages below): github-pages gives every .md file a default
+layout, so repo docs such as CLAUDE.md would otherwise be picked up. Add new pages there.
+{%- endcomment -%}
+{%- assign started = false -%}
+{"issues":[
+{%- for post in site.posts -%}
+{%- if forloop.first == false -%},{%- endif -%}
+[{{ post.title | replace: 'R Weekly ', '' | jsonify }},{{ post.url | jsonify }},"{{ post.date | date: '%Y-%m-%d' }}"]
+{%- endfor -%}
+],"items":[
+{%- for post in site.posts -%}
+  {%- assign p = forloop.index0 -%}
+  {%- assign chunks = post.content | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' | split: '<h3' -%}
+  {%- for chunk in chunks offset: 1 -%}
+    {%- assign section = chunk | split: '</h3>' | first | prepend: '<h3' | strip_html | strip_newlines | strip -%}
+    {%- assign skey = section | downcase -%}
+    {%- if skey contains 'highlight' or skey == 'connect' or skey == 'rtistry' or skey contains 'quotes' -%}{%- continue -%}{%- endif -%}
+    {%- assign lis = chunk | split: '<li>' -%}
+    {%- for li in lis offset: 1 -%}
+      {%- unless li contains 'href="http' -%}{%- continue -%}{%- endunless -%}
+      {%- assign li = li | split: '</li>' | first -%}
+      {%- assign href = li | split: 'href="' | last | split: '"' | first -%}
+      {%- assign head = li | split: '</a>' | first -%}
+      {%- assign title = head | strip_html | strip_newlines | strip -%}
+      {%- assign rest = li | remove_first: head | remove_first: '</a>' | strip_html | strip_newlines | strip | truncate: 150 -%}
+      {%- if started -%},{%- endif -%}{%- assign started = true -%}
+[{{ p }},{{ section | jsonify }},{{ title | jsonify }},{{ href | jsonify }},{{ rest | jsonify }}]
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+],"pages":[
+{%- assign started = false -%}
+{%- assign indexed_pages = 'about.md archive.md submit.html privacy.html feedlist.html liked.html live.html' | split: ' ' -%}
+{%- for pg in site.pages -%}
+  {%- unless indexed_pages contains pg.path -%}{%- continue -%}{%- endunless -%}
+  {%- assign text = pg.subtitle | default: pg.description -%}
+  {%- if pg.name contains '.md' -%}{%- assign text = pg.content | strip_html | strip_newlines | strip | truncate: 300 -%}{%- endif -%}
+  {%- if started -%},{%- endif -%}{%- assign started = true -%}
+[{{ pg.title | jsonify }},{{ pg.url | jsonify }},{{ text | jsonify }}]
+{%- endfor -%}
+]}

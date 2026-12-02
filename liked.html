@@ -1,0 +1,21 @@
+---
+layout: page
+title: Liked
+subtitle: Posts you have liked
+wide: true
+body_class: page-liked
+---
+
+<p class="liked-note" id="liked-off" hidden>Stars are turned off, so star buttons are hidden on other pages. Turn them back on in <a href="{{ site.baseurl }}/about">About &rsaquo; Options</a>.</p>
+
+<div id="liked-list" class="issue-grid" data-per-page="{{ site.paginate | default: 12 }}"></div>
+<nav class="pagination" id="liked-pager" aria-label="Liked pagination" hidden></nav>
+
+<div class="liked-empty" id="liked-empty" hidden>
+  <h2>No liked posts yet</h2>
+  <p>Click the star <svg class="icon icon-inline" aria-hidden="true"><use href="#i-star"/></svg> on any post, on the home page or at the top of a post, to like it. A liked post is saved here so you can find it again.</p>
+  <p>Likes are stored in this browser only locally. They are not sent to us, do not sync between devices and are lost if you clear your browser data. You can turn stars off in <a href="{{ site.baseurl }}/about">About &rsaquo; Options</a>.</p>
+  <p><a href="{{ site.baseurl }}/">Browse the latest posts</a></p>
+</div>
+
+<script src="{{ site.baseurl }}/assets/js/liked.js"></script>

@@ -4,12 +4,15 @@ permalink:           /:title.html
 # Setup
 title:               RWeekly.org - Blogs to Learn R from the Community
 url:                 https://rweekly.org
-paginate:            1
+# Cards per page: homepage (jekyll-paginate; also the Liked page)
+paginate:            12
+# Items per page in the archive (read by archive.md as data-per-page)
+paginate_archive:    24
 baseurl:             ""
 nav-baseurl:         "https://rweekly.org"
 ampdir: amp
 description: Learn R, R tutorials, R resources, blog posts and the latest updates about the statistical programming R language.
-post_max: 396+24
+post_max: 421
 
 incremental: false
 # Assets
@@ -38,9 +41,7 @@ plugins:
   - jemoji
   - jekyll-seo-tag
 
-pages_list:
-  About: '/about'
-  All: '/archive'
-  Draft: '/draft'
-
 excerpt_separator: <!--more-->
+
+exclude:
+  - .pixi

@@ -1,0 +1,43 @@
+{% comment %}
+  Numbered pager for the homepage (jekyll-paginate). Page 1 is "/", the rest are /pageN/.
+  Shows: Newer, 1 … cur-2..cur+2 … last, Older.
+{% endcomment %}
+{% assign cur = paginator.page %}
+{% assign total = paginator.total_pages %}
+{% assign newer = cur | minus: 1 %}
+{% assign older = cur | plus: 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if paginator.previous_page %}
+    <a class="pagination-item newer" rel="prev" href="{% if newer == 1 %}{{ '/' | relative_url }}{% else %}{{ '/page' | append: newer | append: '/' | relative_url }}{% endif %}">&lsaquo; Newer</a>
+  {% else %}
+    <span class="pagination-item newer">&lsaquo; Newer</span>
+  {% endif %}
+
+  <span class="pagination-pages">
+  {% for n in (1..total) %}
+    {% assign d = n | minus: cur %}
+    {% assign near = false %}
+    {% if n == 1 or n == total or d >= -2 and d <= 2 %}{% assign near = true %}{% endif %}
+    {% if d == -3 and n == 2 %}{% assign near = true %}{% endif %}
+    {% assign last_but_one = total | minus: 1 %}
+    {% if d == 3 and n == last_but_one %}{% assign near = true %}{% endif %}
+    {% if near %}
+      {% if n == cur %}
+        <span class="page-num current" aria-current="page">{{ n }}</span>
+      {% elsif n == 1 %}
+        <a class="page-num" href="{{ '/' | relative_url }}">{{ n }}</a>
+      {% else %}
+        <a class="page-num" href="{{ '/page' | append: n | append: '/' | relative_url }}">{{ n }}</a>
+      {% endif %}
+    {% elsif d == -3 or d == 3 %}
+      <span class="page-gap" aria-hidden="true">&hellip;</span>
+    {% endif %}
+  {% endfor %}
+  </span>
+
+  {% if paginator.next_page %}
+    <a id="next-page" class="pagination-item older" rel="next" href="{{ '/page' | append: older | append: '/' | relative_url }}">Older &rsaquo;</a>
+  {% else %}
+    <span class="pagination-item older">Older &rsaquo;</span>
+  {% endif %}
+</nav>

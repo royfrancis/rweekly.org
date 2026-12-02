@@ -1,77 +1,45 @@
 // Layout
 //
+// Page structure: container, masthead, posts and pagination.
+
+// --------------------------------------------------------------------------
+// Container and page structure
+// --------------------------------------------------------------------------
+
+// Layout
+//
 // Styles for managing the structural hierarchy of the site.
 
+// Breakpoints follow Bootstrap: sm 576, md 768, lg 992, xl 1200, xxl 1400.
+// Content, navbar and footer share --page-max and --gutter (set in _variables.scss) so their edges line up.
 .container {
-  max-width: 38rem;
-  padding-left:  5%;
-  padding-right: 1.5rem;
-  margin-left:  20%;
+  width: 100%;
+  max-width: var(--page-max);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  margin-left: auto;
   margin-right: auto;
 }
-
-@media (max-width: 650px){
-  .container {
-  max-width: 38rem;
-  padding-left:  1.5em;
-  padding-right: 1.5rem;
-  margin-left:  auto;
-  margin-right: auto;
-}
-
-}
-
-
-
-footer {
-  margin-bottom: 2rem;
-}
-
-// input[type=text] {
-//     padding: 12px 20px;
-//     margin: 8px 0;
-//     box-sizing: border-box;
-// }
 
 .title-filter{
-  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAMAAADzapwJAAABS2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxMzggNzkuMTU5ODI0LCAyMDE2LzA5LzE0LTAxOjA5OjAxICAgICAgICAiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIi8+CiA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgo8P3hwYWNrZXQgZW5kPSJyIj8+IEmuOgAAAARnQU1BAACxjwv8YQUAAAABc1JHQgCuzhzpAAAAPFBMVEUAAABxcXF6enp5eXl3d3d6enp6enp4eHh5eXl2dnZ6enp6enp1dXV6enp5eXl3d3d/f395eXl5eXl6enpvqRSPAAAAE3RSTlMACeyhIN/bItQcoDAN0ckPEMuyE8p8VwAAAE9JREFUGNNjYKAxYGRHAoxwYWZhJMAFF+ZkQ4iysjBgEUcWRYijisLE0UWB4kzCwkycmK7kEBbmYKCRsBB2YX4+rMIMAoK8WAOSh5u6EQMAXYIFjaYKi04AAAAASUVORK5CYII=");
   box-sizing: border-box;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
   font-size: 15px;
-  background-position: 2px 1px;
-  background-repeat: no-repeat;
-  padding: 2px 0px 2px 25px;
-  -webkit-transition: width .4s ease-in-out;
-  transition: width .4s ease-in-out;
+  padding: .45rem 1rem;
+  transition: width .4s ease-in-out, border-color .15s, box-shadow .15s;
   width: 70%;
 }
 
 .title-filter:focus {
     width: 90%;
+    outline: 2px solid transparent;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.github-search-box {
-  width: 130px;
-  box-sizing: border-box;
-  border: 2px solid #ccc;
-  border-radius: 4px;
-  font-size: 16px;
-  background-color: white;
-  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAAB+ElEQVQ4jaXUTU/yQBSGYf///2G+PyQ2NAUk7mwibGShMTGFYoVI9X4XholIseZ1Nk2bk6uT85yZC76ttm2Zz+cURUGMkRgjeZ5TliXb7fZ7eee6+PpSliWDwQBrLd57QgiEEPDeY61FCMFsNvs9WhQFWusEWWvRWqO1xhhz9P3y8rIfLcsSrTUxRpxzGGNYLBasVivquub+/j6BMUastUwmk/No27YMBgNCCDjnyLLsbPH19XWCpZRUVdWNzudzrLWEEDDG/NwsYDgc4r3HOcd0Ou1Gi6JIQSwWi1706ekp9Vgp1Y3GGAkhoLVmvV73om3bopRKLXh/fz9FD6lqranruhf9+Pg4Qvf7/Sk6Go1SP5fLZS9aVVUaPSllZ83F7e0tzjm898QYe9FDBt578jzvRpumQQiR5u/m5uYseHd3l+bZGMPj42M3CjCZTNL8GWPIsozn5+dUtF6vGY/HCTxk0BVSQoGjE+O9R2uNlBIpJVprnHMJPDyVUry9vZ1HAUajEVLKo8vk66VijEkhHX6ulGK3251H4XO48zxHSolSCqUUQgiyLOPh4YGqqhBCHO1YSsnr6+t59Ova7XYnuwBYrVad8MvLSz/606rr+gQWQtA0zf+jAJvN5gj23jMcDv+GAjRNk8I9HKA/o/DZ+6urK0II1HXNP+caW2+2i/fCAAAAAElFTkSuQmCC');
-  background-position: 10px 12px;
-  background-repeat: no-repeat;
-  padding: 12px 20px 12px 40px;
-  -webkit-transition: width .4s ease-in-out;
-  transition: width .4s ease-in-out;
-  width: 90%;
-}
-
-// input[type=text] {
-//     -webkit-transition: width 0.4s ease-in-out;
-//     transition: width 0.4s ease-in-out;
-// }
 
 input[type=text]:focus {
     width: 100%;
@@ -80,7 +48,6 @@ input[type=text]:focus {
 .externalLink  {
     position: relative;
     display: inline;
-    // border-bottom: 1px dotted black;
 }
 
 
@@ -103,11 +70,9 @@ input[type=text]:focus {
 }
 
 body.show-origin {
-  text.tooltiptext {
-      color: #999;
-  }
+  text.tooltiptext,
   span.tooltiptext {
-      color: #999;
+    color: var(--muted);
   }
 }
 
@@ -137,69 +102,23 @@ body.hide-origin {
   }
 }
 
-body.no-feature-like{
-  .upvote-click {
-    display: none;
-  }
-  .liketext {
-    display: none;
-  }
-  .like-beta{
-    display: none;
-  }
-}
-
-ul.ul-no-liketext{
-  
-  .liketext {
-    display: none;
-  }
-}
-
-.upvote-click {
-  border: none;
-  display: inline;
-  vertical-align: middle;
-  border-radius: 0px;
-  margin: auto;
-  height: 12px;
-  padding-left: 4px;
-}
-
-.hidetext {
-  display: none;
-}
-
-.liketext {
-  color: #8B4513;
-}
-
-.upvote {
-  display: none;
-  border: none;
-  vertical-align: middle;
-  border-radius: 0px;
-  margin: auto;
-  height: 12px;
-}
-
 ul {
   padding-left: 15px;
 }
 
 p {
   -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-font-smoothing: antialiased !important;
-  text-rendering: optimizelegibility !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-font-smoothing: antialiased;
+  text-rendering: optimizelegibility;
 }
 
 .post {
   a {
     -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased !important;
-    -moz-font-smoothing: antialiased !important;
-    text-rendering: optimizelegibility !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-font-smoothing: antialiased;
+    text-rendering: optimizelegibility;
   }
 }
 
@@ -207,13 +126,365 @@ p {
 .input-box {
   width: 70%;
   font-size: 15px;
-  font-family: "Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI","Roboto","Oxygen","Ubuntu","Cantarell","Fira Sans","Droid Sans","Helvetica Neue",Arial,sans-serif;
-}
-
-.li-show {
-  display: auto;
+  font-family: inherit;
 }
 
 .li-hide {
   display: none;
+}
+
+// --------------------------------------------------------------------------
+// Masthead
+// --------------------------------------------------------------------------
+
+// Masthead
+//
+// Full-width sticky bar: logo + wordmark on the left, links on the right. The
+// star-color stripe lives on the top edge of the footer (see _components.scss).
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: var(--bg-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+// The bar runs edge to edge: logo at the left edge, buttons at the right edge. (It used to share the
+// content column's --page-max cap, which centred both ends inside a full-width bar on large screens.)
+.masthead-inner {
+  padding: .65rem var(--gutter);
+}
+
+.masthead-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 0;
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--text);
+
+    .brand-logo { margin: 0; border: 0; border-radius: 0; box-shadow: none; display: inline-block; }
+    .brand-name span { color: var(--accent); }
+    &:hover { text-decoration: none; }
+  }
+
+  // margin-left:auto keeps the group on the right even when it wraps onto its own row under the logo
+  // (`space-between` puts a lone item on the left), and flex-end right-aligns its own wrapped rows.
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: .1rem .25rem;
+  }
+
+  .nav-links a, .nav-links .night-toggle, .nav-links .nav-parent, .brand-link {
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    font-size: .95rem;
+    color: var(--muted);
+    transition: background-color .15s, color .15s;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+
+    &:hover, &:focus {
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    &.active, &.active:visited {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+  }
+
+  // External link beside the logo (`brand_links` in _data/navigation.yml).
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+
+    .icon { width: .8em; height: .8em; }
+  }
+
+  // Dropdown groups (entries with `links:` in _data/navigation.yml). Opened by hover on mouse devices and by
+  // click / Enter / Space everywhere (.open and aria-expanded are set in site.js).
+  .nav-item { position: relative; }
+  .nav-parent { display: inline-flex; align-items: center; gap: .25rem; }
+  .nav-caret { display: inline-block; width: .8rem; height: .8rem; transition: transform .15s; }
+  .nav-item.open .nav-caret { transform: rotate(180deg); }
+  .nav-item.open > .nav-parent { color: var(--accent); background: var(--accent-soft); }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 110;
+    min-width: 10.5rem;
+    padding: .35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    gap: .1rem;
+  }
+  .nav-item.open > .nav-menu { display: flex; }
+  // A transparent bridge keeps the menu open while the pointer crosses the gap below the button.
+  .nav-menu:before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: .5rem; }
+  .nav-links .nav-menu a {
+    display: block;
+    padding: .45rem .75rem;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-item:hover > .nav-menu { display: flex; }
+    .nav-item:hover > .nav-parent { color: var(--accent); background: var(--accent-soft); }
+    .nav-item:hover .nav-caret { transform: rotate(180deg); }
+  }
+
+  .nav-search {
+    margin: 0 .25rem;
+    input[type=search] {
+      width: 9rem;
+      padding: .35rem .9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: .9rem;
+      transition: width .2s, border-color .15s, box-shadow .15s;
+
+      &:focus {
+        width: 14rem;
+        outline: 2px solid transparent;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+    }
+  }
+
+  // Call-to-action pill (Podcast; `class: nav-cta` in _data/navigation.yml).
+  .nav-links a.nav-cta,
+  .nav-links a.nav-cta:visited {
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+
+    &:hover, &:focus { background: var(--accent); color: var(--on-accent); filter: brightness(1.15); }
+  }
+
+  // Icon-only circles (GitHub, RSS; see _data/navigation.yml) and the theme switch.
+  .nav-links a.nav-icon,
+  .nav-links .night-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+
+    .icon { width: 1.1rem; height: 1.1rem; }
+  }
+  .nav-links a.nav-rss:hover,
+  .nav-links a.nav-rss:focus { color: #b45f06; background: rgba(245, 166, 35, .16); }
+
+  // Moon/sun switch for dark mode: the moon shows in light mode, the sun in dark mode.
+  .night-toggle .icon-sun { display: none; }
+}
+
+html.night .masthead-title .night-toggle {
+  .icon-moon { display: none; }
+  .icon-sun { display: block; }
+}
+
+@media (max-width: 575px) {
+  // phones: the links use their own full-width row, left-aligned under the search box
+  .masthead-title .nav-links { position: relative; width: 100%; margin-left: 0; justify-content: flex-start; }
+  // menus open under the whole links row instead of under their own button, so they never run off the screen
+  .masthead-title .nav-item { position: static; }
+  .masthead-title .nav-menu { left: 0; right: 0; }
+  .masthead-title .nav-search { order: -1; flex: 1 1 100%; margin: .25rem 0; }
+  .masthead-title .nav-search input[type=search],
+  .masthead-title .nav-search input[type=search]:focus { width: 100%; }
+}
+
+// --------------------------------------------------------------------------
+// Posts and pages
+// --------------------------------------------------------------------------
+
+// Posts and pages
+//
+// Each post is wrapped in `.post` and is used on default and post layouts. Each
+// page is wrapped in `.page` and is only used on the page layout.
+
+// (`.post` list rows get their spacing from _components.scss.)
+.page li + li {
+  margin-top: .7rem;
+}
+
+// Blog post or page title
+.page-title,
+.post-title,
+.post-title a {
+  color: var(--heading);
+}
+.page-title,
+.post-title {
+  margin-top: 0;
+}
+
+// Meta data line below post title
+.post-date {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+
+// Related posts
+.related {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.related-posts {
+  padding-left: 0;
+  list-style: none;
+
+  h3 {
+    margin-top: 0;
+  }
+
+  li {
+    small {
+      font-size: 75%;
+      color: var(--muted);
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration: none;
+
+      small {
+        color: inherit;
+      }
+    }
+  }
+}
+
+// --------------------------------------------------------------------------
+// Pagination
+// --------------------------------------------------------------------------
+
+// Pagination
+//
+// Pill-style pager: Newer / page numbers / Older. Used by the homepage
+// (_includes/pager.html), post pages and the archive.
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 2.5rem 0;
+  color: var(--muted);
+}
+
+.pagination-pages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem;
+  order: 0;
+}
+
+.page-num,
+.pagination-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 .85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .95rem;
+  line-height: 1;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.page-num { padding: 0 .5rem; border-color: transparent; background: transparent; }
+
+a.page-num:hover,
+a.pagination-item:hover {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.page-num.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.page-gap { padding: 0 .25rem; color: var(--muted); }
+
+span.pagination-item { opacity: .45; cursor: default; }
+
+// Post pages: two cards with the neighbouring issue's title.
+.pagination-post {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  .pagination-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: .25rem;
+    height: auto;
+    min-height: 4rem;
+    padding: .75rem 1rem;
+    border-radius: var(--radius);
+    line-height: 1.3;
+
+    small { color: var(--muted); font-size: .8rem; }
+  }
+  .older { align-items: flex-end; text-align: right; }
+}
+
+@media (max-width: 575px) {
+  .pagination-pages { order: 2; width: 100%; }
+  .page-num:not(.current):not(:first-child):not(:last-child) { display: none; }
+  .pagination-post { grid-template-columns: 1fr; }
+  .pagination-post .older { align-items: flex-start; text-align: left; }
 }

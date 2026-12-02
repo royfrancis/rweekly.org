@@ -1,176 +1,39 @@
 ---
-layout: vue-inline-page
-title: R Weekly Live Feed List
+layout: page
+title: Feeds We Follow
+subtitle: The blogs and sites R Weekly watches for new R posts.
+wide: true
 ---
 
-<script>
-  var global_notdone = false;
-</script>
-
-<style>
-  .inner-app-hide {
-    display: none;
-  }
-
-  .long-ds {
-    display: none;
-  }
-
-  .inner-text {
-    font-size: 16px;
-    display: inline;
-  }
-
-  .podcast {
-    display: none;
-  }
-
-  .tocify {
-    display: none;
-  }
-
-  .container {
-    max-width: 38rem;
-    padding-left: 1.5em;
-    padding-right: 1.5rem;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .post a:visited {
-    color: #999;
-  }
-
-  .post-hide-ds .is-ds {
-    display: none
-  }
-
-  @media (min-width: 650px) {
-    .masthead {
-      position: fixed;
-      background-color: white;
-      opacity: 0.9;
-      width: 100%;
-      z-index: 10;
-      -webkit-box-shadow: 0px 0px 8px 8px white;
-      box-shadow: 0px 0px 8px 8px white;
-
-      padding-bottom: 0.4rem;
-    }
-    #main-article {
-      padding-top: 90px;
-    }
-    .long-ds {
-      display: inline;
-    }
-    .short-ds {
-      display: none;
-    }
-  }
-
-
-  .title-inline {
-    font-size: 16px;
-    font-weight: normal;
-  }
-
-  .weibo-hide {
-    display: none;
-  }
-
-  body.no-feature-like .upvote-click {
-    display: initial;
-  }
-
-  body.no-feature-like .like-beta {
-    display: initial;
-  }
-
-  body.no-feature-like .liketext {
-    display: initial;
-  }
-
-  body.no-feature-like .hidetext {
-    display: none;
-  }
-
-  body.night .masthead {
-    background-color: #262626;
-    box-shadow: 0px 0px 8px 8px #262626;
-  }
-
-  body.night .masthead-title a {
-    color: #cbcbcb;
-  }
-</style>
-
-{% raw %}
-
-<div id="main-post" class="post">
-  <form id="search-form-inline" target="_blank" action="/search.html" method="get">
-    <label for="search-box-inline"></label>
-    <input type="text" class="github-search-box" id="search-box-inline" name="query" placeholder="search">
-  </form>
-
-  <script>
-  document.getElementById('search-form-inline').addEventListener('submit', function(e){
-    e.preventDefault();
-    var value_search = document.getElementById('search-box-inline').value;
-    setTimeout(function(){
-        document.location = "https://github.com/rweekly/rweekly.org/search?utf8=%E2%9C%93&q=" + encodeURIComponent(value_search) + "+extension%3Ar+extension%3Amd&type=Code";
-    }, 250);
-  });
-  </script>
-
-  <div id="latest-app" class="inner-app-hide">
-    <h3>R Weekly Live Feed List</h3>
-    <div class="like-table" v-for="item in post_date">
-      <ul>
-        <li>
-          <p>
-            {{ item }}
-          </p>
-        </li>
-      </ul>
-    </div>
+<div id="feed-root" data-src="{{ site.baseurl }}/rss_feeds.csv" data-per-page="25">
+  <div class="archive-tools" id="feed-tools" hidden>
+    <input type="search" id="feed-search" class="title-filter" placeholder="Search feeds…" aria-label="Search feeds">
+    <select id="feed-state" class="archive-year" aria-label="Filter by status">
+      <option value="">All feeds</option>
+      <option value="active">Active</option>
+      <option value="paused">Paused</option>
+    </select>
   </div>
 
+  <p class="feed-count" id="feed-count" role="status" aria-live="polite">Loading feeds…</p>
 
+  <div class="feed-table-wrap" id="feed-table-wrap" hidden>
+    <table class="feed-table">
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none"><button type="button" class="feed-sort" data-key="url">Feed</button></th>
+          <th scope="col" aria-sort="none"><button type="button" class="feed-sort" data-key="status">Status</button></th>
+          <th scope="col">Social</th>
+        </tr>
+      </thead>
+      <tbody id="feed-body"></tbody>
+    </table>
+  </div>
+
+  <p class="archive-empty" id="feed-empty" hidden>No feeds match your search.</p>
+  <nav class="pagination" id="feed-pager" aria-label="Feed list pagination" hidden></nav>
+
+  <noscript><p class="archive-empty">This list needs JavaScript. You can also read the <a href="{{ site.baseurl }}/rss_feeds.csv">raw CSV</a>.</p></noscript>
 </div>
 
-<script>
-  var latest_data = [];
-  var latest_app = new Vue({
-    el: '#latest-app',
-    data: {
-      post_date: latest_data
-    }
-  });
-
-  function load_latest() {
-
-    var xhr = new XMLHttpRequest();
-
-    xhr.open("GET", "https://live.rweekly.org/feedlist.json");
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState == 4 && xhr.status == 200) {
-        var myArr = JSON.parse(xhr.responseText);
-
-        // force DOM update
-        latest_app.post_date = [];
-        latest_app.post_date = myArr;
-        document.getElementById('latest-app').classList.remove('inner-app-hide');
-        // add_external_links();
-      }
-    };
-    xhr.send();
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    load_latest();
-
-  });
-
-</script>
-
-{% endraw %}
+<script src="{{ site.baseurl }}/assets/js/feedlist.js"></script>

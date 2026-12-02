@@ -1,0 +1,1063 @@
+// Components
+//
+// Reusable pieces: feature styles, cards, hero, buttons, forms, the brand layer and the table of contents.
+
+// --------------------------------------------------------------------------
+// Features (read-more, origin, star, support)
+// --------------------------------------------------------------------------
+
+// Misc component styles
+//
+// Small pieces still driven by assets/js/site.js and the legacy pages (feedback form,
+// "read more" blocks, the Star feature). Colours come from the theme tokens in _variables.scss.
+
+.hided-form {
+  display: none;
+}
+
+// Star rating (footer + About). The spans are filled by the page scripts: ☆ -> ★ on click.
+// `direction: rtl` lets the hover rule fill the hovered star and every star after it in the DOM.
+.rating {
+  unicode-bidi: bidi-override;
+  direction: rtl;
+  text-align: left;
+  color: var(--accent);
+  font-size: 30px;
+}
+.rating > span {
+  display: inline-block;
+  position: relative;
+  width: 1.1em;
+  cursor: pointer;
+  transition: transform .12s;
+
+  &:hover { transform: scale(1.15); }
+  &:focus-visible { border-radius: 4px; }
+}
+.rating > span:hover:before,
+.rating > span:hover ~ span:before {
+  content: "\2605";
+  position: absolute;
+}
+
+.weibo-icon {
+  display: none;
+}
+
+.weibo-show {
+  .weibo-icon {
+    display: initial;
+  }
+}
+
+// read more
+
+.post-more {
+  display: none;
+}
+.post-more-btn {
+  width: 90%;
+  padding: .5em 1em;
+  opacity: 1;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  font: inherit;
+  line-height: normal;
+  text-align: center;
+  cursor: pointer;
+}
+
+.show-post-more {
+  display: initial;
+}
+
+.btn-hovered {
+  display: none;
+}
+
+a.non-visited:visited {
+  color: var(--accent);
+}
+.hide-support {
+  display: none;
+}
+
+.support-rweekly {
+  text-align: center;
+  font-weight: bold;
+}
+
+// --------------------------------------------------------------------------
+// Modern layer
+// --------------------------------------------------------------------------
+
+// Modern layer
+//
+// The visual layer over the base styles: cards, hero, buttons, forms, archive, issue grid.
+// Dark mode is the `night` class on <html> (set before first paint in head.html, from localStorage
+// or prefers-color-scheme); the colours it changes are the tokens in _variables.scss.
+
+html { scroll-behavior: smooth; }
+
+html, html body {
+  background-color: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1 { font-size: 1.9rem; letter-spacing: -.02em; }
+
+button, input, select, textarea { font-family: inherit; }
+h2 { font-size: 1.5rem; letter-spacing: -.01em; }
+
+// Links
+a { color: var(--accent); }
+a:visited { color: var(--accent); }
+.post li a:visited, .page li a:visited { color: var(--visited); }
+a:hover, a:focus { text-decoration: underline; text-underline-offset: 2px; }
+article a:hover, article a:hover:visited { color: var(--heading); }
+
+// Issue card
+#posts-content {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.5rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.post-title { font-size: 1.75rem; line-height: 1.2; margin-bottom: .75rem; }
+.post-date { color: var(--muted); font-size: .9rem; margin-top: 0; }
+
+// Section headings inside an issue get an accent bar
+.post h3 {
+  margin-top: 2.25rem;
+  padding-left: .75rem;
+  border-left: 4px solid var(--accent);
+  font-size: 1.2rem;
+}
+
+// Link rows
+.post ul { list-style: none; padding-left: 0; }
+.post li {
+  padding: .5rem .75rem;
+  border-radius: 8px;
+  transition: background-color .15s;
+}
+.post li + li { margin-top: .15rem; }
+.post li:hover { background: var(--accent-soft); }
+.post li ul { margin-top: .5rem; margin-bottom: 0; }
+
+// Filter box
+.filter-box { margin: 0 0 1rem; }
+
+// Live "latest" card
+.latest-app {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+
+
+// Archive
+.archive-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0 1.5rem;
+
+  .title-filter { flex: 1 1 14rem; width: auto; }
+  .title-filter:focus { width: auto; }
+}
+
+.archive-year {
+  padding: .45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.archive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: .6rem .75rem;
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  li + li { margin-top: 0; }
+  li:hover { background: var(--accent-soft); }
+  li[hidden] { display: none; }
+
+  time {
+    flex: 0 0 7.5rem;
+    color: var(--muted);
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.archive-empty { color: var(--muted); padding: 1rem 0; }
+.liked-note { color: var(--muted); padding: 1rem 0; margin: 0; }
+.liked-empty {
+  max-width: 36rem;
+  padding: 1rem 0;
+  color: var(--muted);
+
+  h2 { margin: 0 0 .5rem; color: var(--heading); font-size: 1.1rem; }
+  p { margin: 0 0 .75rem; }
+  .icon-inline { display: inline-block; vertical-align: -.2em; fill: none; color: var(--accent); }
+}
+
+@media (max-width: 575px) {
+  .page-gap { display: none; }
+  .archive-list li { flex-direction: column; gap: 0; }
+  .archive-list time { flex-basis: auto; }
+  #posts-content { padding: 1rem .75rem .5rem; border-radius: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+// Issue grid (homepage): as many columns as fit at --card-min wide, cards share the rest.
+.issue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 575px) {
+  .issue-grid { grid-template-columns: 1fr; }
+}
+
+// Calendar glyph for dates: a currentColor-independent mask so it can be tinted with background-color.
+@mixin calendar-icon($color, $size: 1rem, $gap: .35rem) {
+  content: "";
+  display: inline-block;
+  width: $size;
+  height: $size;
+  margin-right: $gap;
+  vertical-align: -2px;
+  background-color: $color;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.issue-card {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color .15s, box-shadow .15s;
+
+  // Date on the left, star on the right; the negative margin keeps the 2rem button from making the row taller than the date alone.
+  .issue-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    margin: -.3rem 0;
+  }
+
+  time {
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .issue-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+
+    a, a:visited { color: var(--heading); }
+  }
+}
+
+.issue-highlights {
+  font-size: .92rem;
+  line-height: 1.45;
+
+  .issue-highlights-label {
+    display: block;
+    margin-bottom: .25rem;
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { padding: .3rem 0; border-top: 1px solid var(--border); }
+  li:first-child { border-top: 0; }
+  li p { margin: 0; }
+}
+
+// Readable measure for single issues and text pages; the grid and archive use the full width.
+main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related { max-width: 46rem; }
+}
+
+@media (min-width: 992px) {
+  main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related { max-width: 58rem; }
+  .archive-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+}
+
+@media (min-width: 1200px) {
+  main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related { max-width: 68rem; }
+}
+
+// Breathing room between the navbar and the page content (all pages).
+.container { padding-top: 2rem; }
+
+// Sticky footer: on short pages (e.g. /live while its feed loads) the content grows to push the footer to the bottom of the viewport.
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+body > .content { flex: 1 0 auto; }
+body > .site-footer { flex-shrink: 0; }
+
+// Class rules above set `display`, which would otherwise beat the hidden attribute.
+[hidden] { display: none !important; }
+
+// twemoji images (moved here from an inline <style> in inf.html)
+img.emoji {
+  display: inline;
+  width: 1em;
+  height: 1em;
+  margin: 0 .05em 0 .1em;
+  vertical-align: -0.1em;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+// Inline status line that replaced the jQuery UI "Submission Status" dialog
+.form-status {
+  margin: 0 0 .75rem;
+  padding: .6rem .9rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: .9rem;
+  p { margin: 0; }
+}
+
+// Native <dialog> used by the live page's link-description preview
+dialog.link-preview {
+  max-width: min(40rem, calc(100vw - 2rem));
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  &::backdrop { background: rgba(0, 0, 0, .45); }
+  p { margin: 0 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+// Heading anchors on issue pages (added by assets/js/site.js)
+.heading-anchor {
+  margin-left: .5rem;
+  color: var(--muted);
+  font-size: .85em;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity .15s;
+
+  &:hover, &:focus { opacity: 1; color: var(--accent); text-decoration: none; }
+}
+#posts-content h2:hover .heading-anchor,
+#posts-content h3:hover .heading-anchor,
+#posts-content h2:focus-within .heading-anchor,
+#posts-content h3:focus-within .heading-anchor { opacity: 1; }
+@media (hover: none) { .heading-anchor { opacity: .55; } }
+
+// Live-region text under the issue filter box ("12 links match")
+.filter-count {
+  display: block;
+  min-height: 1.3em;
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.post-head .filter-count { color: #e6d0f3; }
+
+// Reading time / link count next to the date in the issue banner
+html body .post-head .post-stat {
+  display: inline-flex;
+  align-items: center;
+  padding: .25rem .8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: #f0e1fa;
+  font-size: .85rem;
+}
+
+// --------------------------------------------------------------------------
+// Brand layer
+// --------------------------------------------------------------------------
+
+// Brand layer
+//
+// Colors and the scattered-star pattern come from the R Weekly icon
+// (images/icons): orange #f5a623, yellow #f8e71c, lime #7ed321, light green
+// #b8e986, dark green #417505, teal #50e3c2, purple #bd10e0.
+// UI chrome (cards, borders, stars) uses the purple theme accent only; the full
+// palette appears in the star pattern and the stripe on top of the footer.
+
+// Stripe in the icon's star colors (top edge of the footer).
+$star-stripe: linear-gradient(90deg, #f5a623, #f8e71c, #7ed321, #50e3c2, #bd10e0, #f5a623);
+
+// 160px tile of scattered five-pointed stars (colors URL-encoded: %23 is #).
+$star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f5a623' transform='translate(14 16) scale(1.5) rotate(15 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%2350e3c2' transform='translate(92 8) scale(1.1) rotate(-10 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f8e71c' transform='translate(58 52) scale(1.9) rotate(20 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23bd10e0' transform='translate(128 48) scale(1.3) rotate(-20 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23417505' transform='translate(10 86) scale(1) rotate(30 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%237ed321' transform='translate(84 96) scale(1.4) rotate(5 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f5a623' transform='translate(126 112) scale(1.7) rotate(-15 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23b8e986' transform='translate(40 124) scale(1.2) rotate(12 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23bd10e0' transform='translate(96 134) scale(.9) rotate(-8 10 10)'/%3E%3C/g%3E%3C/svg%3E");
+
+// ---------------------------------------------------------------- Hero
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 20px;
+  color: #f4e6fb;
+  background: linear-gradient(135deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
+  box-shadow: var(--shadow);
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 65%;
+    background: $star-tile;
+    background-size: 140px;
+    opacity: .95;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
+    mask-image: linear-gradient(90deg, transparent, #000 70%);
+  }
+
+  > * { position: relative; }
+
+  h1 {
+    margin: 0 0 .5rem;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+  }
+
+  p {
+    max-width: 34rem;
+    margin: 0 0 1.25rem;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: #e6d0f3;
+  }
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+
+  a {
+    padding: .55rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, .45);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+    transition: background-color .15s, transform .15s;
+
+    &:hover { text-decoration: none; background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
+  }
+
+  a:nth-child(-n+2), a:nth-child(-n+2):visited {
+    border-color: #f8e71c;
+    background: #f8e71c;
+    color: #2b0a3d;
+    &:hover { background: #fff36b; }
+  }
+}
+
+// The generic `article a:hover` / `a:visited` colours (dark navy / brown) would otherwise win on hover,
+// so every state is pinned. The first two (yellow) buttons keep their dark text, the rest stay white.
+html body .hero .hero-actions {
+  a, a:visited, a:hover, a:focus, a:active { color: #fff; }
+  a:nth-child(-n+2), a:nth-child(-n+2):visited, a:nth-child(-n+2):hover, a:nth-child(-n+2):focus, a:nth-child(-n+2):active { color: #2b0a3d; }
+}
+
+@media (max-width: 575px) {
+  .hero:before { width: 100%; opacity: .35; }
+}
+
+// ---------------------------------------------------------------- Cards
+.issue-card {
+  border-top: 4px solid var(--accent);
+
+  // Only the border takes the accent on hover (no extra ring, which read as a double border).
+  &:hover { border-color: var(--accent); }
+  .issue-title a:hover {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  time:before { @include calendar-icon(var(--accent)); }
+
+}
+
+// ---------------------------------------------------------------- Footer
+.site-footer {
+  position: relative;
+  margin-top: 4rem;
+  background: linear-gradient(180deg, #2a0b3d, #1a0727);
+  color: #d9c2e8;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: $star-stripe;
+  }
+
+  a, a:visited { color: #f0d9ff; }
+  a:hover { color: #fff; text-decoration: underline; }
+  p { margin-bottom: .75rem; }
+  hr { display: none; }
+  .brand-logo { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+}
+
+.footer-inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 1.5rem var(--gutter) 2rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.footer-brand {
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.5rem; font-weight: 700; color: #fff !important; }
+  .brand:hover { text-decoration: none; }
+  .brand-name span { color: #f8e71c; }
+  p { max-width: 22rem; margin-top: .75rem; }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+
+  h4 {
+    margin: 0 0 .35rem;
+    color: #f8e71c;
+    font-size: .8rem;
+    font-style: normal;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+}
+
+.footer-extras {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem 3rem;
+  align-items: start;
+  padding: 2rem 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+// `html` prefix: keeps these above the generic `strong` / heading colour tokens in dark mode.
+html .site-footer {
+  strong, b, h1, h2, h3, h4, h5, h6, label { color: #fff; }
+  .footer-col h4 { color: #f8e71c; }
+  .footer-note { color: #b79bd0; }
+}
+
+.footer-about p { max-width: 36rem; }
+
+// Social round buttons under the tagline: translucent circles, yellow fill on hover (as on the post banner).
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: 1rem;
+}
+
+html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
+  border-color: rgba(255, 255, 255, .45);
+  background: transparent;
+  color: #fff;
+
+  &:hover, &:focus { border-color: #f8e71c; background: #f8e71c; color: #2b0a3d; text-decoration: none; }
+}
+
+.footer-feedback {
+  h4 { margin: 0 0 .5rem; font-size: 1.05rem; font-style: normal; }
+  .rating { margin: 0 0 .5rem; color: #f8e71c; font-size: 28px; line-height: 1; }
+  #res-text { margin: 0 0 .75rem; color: #f8e71c; }
+
+  form { margin: 0; }
+  fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
+
+  textarea, input {
+    display: block;
+    width: 100%;
+    margin: 0 0 .6rem;
+    padding: .6rem .8rem;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font: inherit;
+    box-sizing: border-box;
+
+    &::placeholder { color: #b79bd0; }
+    &:focus { outline: 2px solid transparent; border-color: #f8e71c; }
+  }
+  textarea { min-height: 5.5rem; resize: vertical; }
+
+  button {
+    width: auto;
+    padding: .55rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f8e71c;
+    color: #2b0a3d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    &:hover { background: #fff36b; }
+  }
+}
+
+.footer-copy {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: .85rem;
+  color: #a98cc0;
+}
+
+@media (max-width: 767px) {
+  .footer-extras { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+// ---------------------------------------------------------------- Icon buttons
+// Circular icon-only buttons (card share row, post header socials). The `article`
+// prefix keeps them above the generic `article a` colour rules.
+.icon {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.icon-btn, html article a.icon-btn, html article a.icon-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+html article a.icon-btn:hover, html article a.icon-btn:focus, .icon-btn:hover, .icon-btn:focus {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+// Star buttons: outline by default, filled once liked (see "liked posts" in assets/js/site.js).
+.like-btn .icon { fill: none; }
+.like-btn.liked { color: var(--star); border-color: var(--star); }
+.like-btn.liked .icon { fill: currentColor; }
+// In cards (homepage and Liked page) a liked star is purple; yellow is kept for the dark post banner.
+.issue-card .like-btn.liked { color: var(--accent); border-color: var(--accent); }
+// The Stars option (About) hides the stars everywhere except the Liked page itself.
+body.no-likes:not(.page-liked) .like-btn { display: none; }
+
+.icon-btn.icon-btn-primary, .icon-btn.icon-btn-primary:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.icon-btn.icon-btn-primary:hover { filter: brightness(1.15); }
+
+// Card footer: share + socials left, "Read post" right.
+.issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border);
+
+  .issue-socials { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .share-btn { position: relative; }
+
+  // Shown for 1.5s after the link is copied (see the click handler in index.html).
+  .share-btn.copied:after {
+    content: "Link copied";
+    position: absolute;
+    bottom: calc(100% + .4rem);
+    left: 0;
+    padding: .2rem .55rem;
+    border-radius: 6px;
+    background: var(--heading);
+    color: var(--bg);
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+}
+
+article .issue-actions a.btn-read, article .issue-actions a.btn-read:visited {
+  margin-left: auto;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: filter .15s, transform .15s;
+}
+article .issue-actions a.btn-read:hover, article .issue-actions a.btn-read:focus {
+  color: var(--on-accent);
+  text-decoration: none;
+  filter: brightness(1.15);
+}
+
+// ---------------------------------------------------------------- Post header
+// Title, date, socials and filter sit in a full-bleed banner at the top of the issue card.
+#posts-content {
+  --card-pad-x: 1.5rem;
+  --card-pad-top: 1.5rem;
+}
+
+@media (max-width: 575px) {
+  #posts-content { --card-pad-x: .75rem; --card-pad-top: 1rem; }
+}
+
+.post-head {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem) var(--card-pad-x, 1.5rem);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
+  color: #f4e6fb;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 55%;
+    background: $star-tile;
+    background-size: 120px;
+    opacity: .8;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%);
+    mask-image: linear-gradient(90deg, transparent, #000 75%);
+    pointer-events: none;
+  }
+
+  > * { position: relative; }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin: 0 0 1.1rem;
+  }
+
+  .filter-box { margin: 0; }
+}
+
+html body .post-head .post-title {
+  margin: 0 0 .75rem;
+  color: #fff;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+html body .post-head .post-date {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: .25rem .85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 600;
+
+  &:before { @include calendar-icon(currentColor, .95em, .4rem); }
+}
+
+// Inside the issue card the banner bleeds to the card edges.
+#posts-content .post-head {
+  margin: calc(-1 * var(--card-pad-top)) calc(-1 * var(--card-pad-x)) 1.75rem;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+.post-head .post-socials { display: inline-flex; gap: .4rem; }
+
+// "Link copied" bubble for the copy-link button (class set by the click handler in site.js).
+.post-socials .copy-link-btn {
+  position: relative;
+
+  &.copied:after {
+    content: "Link copied";
+    position: absolute;
+    top: calc(100% + .4rem);
+    right: 0;
+    padding: .2rem .55rem;
+    border-radius: 6px;
+    background: var(--heading);
+    color: var(--bg);
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+}
+
+// Socials on the dark banner: translucent circles, filled on hover.
+html .post-head .icon-btn, html .post-head a.icon-btn:visited {
+  border-color: rgba(255, 255, 255, .45);
+  background: transparent;
+  color: #fff;
+
+  &:hover, &:focus { border-color: #f8e71c; background: #f8e71c; color: #2b0a3d; }
+}
+
+// Liked star on the dark banner: the brand yellow so it stays visible.
+html .post-head .like-btn.liked:not(:hover):not(:focus) { border-color: #f8e71c; color: #f8e71c; }
+
+html body .post-head .title-filter {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  padding: .6rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #fff;
+  color: #2b3138;
+  font-size: .95rem;
+
+  &::placeholder { color: #7a6a86; }
+  &:focus { width: 100%; border-color: #f8e71c; box-shadow: 0 0 0 3px rgba(248, 231, 28, .35); }
+}
+
+// --------------------------------------------------------------------------
+// Table of contents
+// --------------------------------------------------------------------------
+
+// Floating table of contents (issue pages)
+//
+// >= 992px: sticky card in a right-hand column beside the issue.
+// Below that: a floating "Contents" button that opens the same card as a popover.
+// The list is filled in by _includes/toc.html.
+
+.post-main { min-width: 0; }
+
+#posts-content h2, #posts-content h3 { scroll-margin-top: 5rem; }
+
+// ---- popover (default, < 1200px)
+.page-toc {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.25rem;
+  z-index: 160;
+  display: none;
+  width: 22rem;
+  max-width: calc(100vw - 2rem);
+
+  &.open { display: block; }
+}
+
+.toc-fab {
+  position: fixed;
+  right: 1rem;
+  bottom: 2.25rem;
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem 1rem .6rem .8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(16, 24, 40, .25);
+  cursor: pointer;
+  transition: filter .15s, transform .15s;
+
+  .icon { width: 1.1rem; height: 1.1rem; }
+  &:hover { filter: brightness(1.15); transform: translateY(-1px); }
+}
+
+// ---- the card
+.toc-card {
+  padding: 1rem 1rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.toc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: .5rem;
+}
+
+.toc-title {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.toc-count { color: var(--muted); font-size: .75rem; }
+
+.toc-card nav {
+  position: relative; // offsetParent for the scroll-into-view maths in toc.html
+  max-height: calc(100vh - 14rem);
+  overflow-y: auto;
+  margin-right: -.4rem;
+  padding-right: .4rem;
+  scrollbar-width: thin;
+}
+
+.toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--border);
+
+  li { margin: 0; padding: 0; }
+}
+
+// `html` prefix: stays above the generic link colour rules, in dark mode too.
+html .toc-list a {
+  display: block;
+  margin-left: -1px;
+  padding: .28rem .75rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.35;
+  transition: color .15s, background-color .15s, border-color .15s;
+
+  &:hover, &:focus { color: var(--heading); background: var(--accent-soft); text-decoration: none; }
+  &.active { color: var(--accent); font-weight: 600; border-left-color: var(--accent); background: var(--accent-soft); }
+}
+
+html .toc-list .toc-sub a { padding-left: 1.5rem; font-size: .82rem; }
+
+// ---- sidebar layout from 992px up: two columns with a sticky card
+@media (min-width: 992px) {
+  main > .post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: 1.5rem;
+    align-items: start;
+    max-width: none; // fluid between 992 and 1199px
+  }
+
+  .page-toc {
+    position: sticky;
+    top: 5.5rem;
+    right: auto;
+    bottom: auto;
+    z-index: auto;
+    display: block;
+    width: auto;
+    max-width: none;
+  }
+
+  .toc-fab { display: none !important; }
+}
+
+// ---- 1200px up: wider card and gap (width is capped by .container / --page-max)
+@media (min-width: 1200px) {
+  main > .post-layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 2rem;
+  }
+}
+
+@media print {
+  .page-toc, .toc-fab { display: none !important; }
+}
+
+// "Table of contents" preference (About page): off hides the floating TOC.

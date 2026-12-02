@@ -1,147 +1,26 @@
 ---
-layout: default
-title: Random
+layout: page
 ---
 
-  {{ content }}
+{{ content }}
 
-<h2>Read Rticles</h2>
+<section class="random" aria-label="Random links from the archive">
+  {% if page.random_heading %}<h2 class="random-heading">{{ page.random_heading }}</h2>{% endif %}
 
-<article class="post">
-
-  <div id="random-content">
-
-  <p>Read Great Rticles!</p>
-
+  <div id="random-content" class="issue-grid random-grid" data-post-max="{{ site.post_max }}" data-base="{{ site.baseurl }}" aria-busy="true">
+    {% for i in (1..5) %}<article class="issue-card random-skeleton" aria-hidden="true"><span class="sk sk-host"></span><span class="sk sk-title"></span><span class="sk sk-title sk-short"></span></article>
+    {% endfor %}
   </div>
 
-  <p>Submit new posts and dead links report on <a href="https://github.com/rweekly/rweekly.org/edit/gh-pages/draft.md">GitHub</a>.</p>
+  <noscript><p class="random-note">This page needs JavaScript. You can browse every post in the <a href="{{ '/archive' | relative_url }}">archive</a> instead.</p></noscript>
 
-  <button id="random-button" type="button" class="disabled random-btn" >Next</button>
+  <div class="random-actions">
+    <button id="random-button" type="button" class="cta" disabled>
+      <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Shuffle</span>
+    </button>
+    <p class="random-note">Spotted a dead link, or want to add a post? <a href="https://github.com/rweekly/rweekly.org/edit/gh-pages/draft.md">Edit the draft on GitHub</a>.</p>
+  </div>
+</section>
 
-
-</article>
-
-
-<script type="text/javascript">
- {% include markdown.min.js %}
-</script>
-<script type="text/javascript">
-    var json_list = [];
-    var ranbody = document.getElementById("random-content");
-    var post_max = parseInt("{{ site.post_max }}");
-    var cached_dom;
-
-    function get_new_json(){
-       toget = parseInt(Math.random()*post_max,10);
-       var xhr = new XMLHttpRequest();
-       xhr.open("GET","/json/"+ toget+".r");
-
-       xhr.onreadystatechange = function() {
-          if (xhr.readyState == 4 ) {
-            var new_posts_data = JSON.parse(xhr.responseText);
-            json_list = json_list.concat(new_posts_data);
-            cached_dom = gen_dom();
-            add_external_links();
-            enable_button();
-          }
-       };
-       xhr.send();
-    }
-
-    var elem = document.getElementById('random-button');
-
-    function enable_button(){
-      elem.addEventListener("click", run_countdown);
-      elem.classList.remove("disabled");
-      elem.innerHTML = "Next"
-    }
-
-    function disable_button(){
-          elem.removeEventListener("click", run_countdown);
-          elem.classList.add("disabled");
-    }
-
-    function run_countdown(){
-      _paq.push(['trackEvent', 'run-random', '1']);
-      disable_button();
-      ranbody.innerHTML = "";
-      ranbody.appendChild(cached_dom);
-      get_new_json();
-    }
-
-
-    function gen_one_ul(json_data){
-        var div_res = document.createElement('div');
-        var ul_res = document.createElement('ul');
-        var li_res = document.createElement('li');
-        var p_res = document.createElement('p');
-        var a_res = document.createElement('a');
-        a_res.href=json_data.href;
-        a_res.innerHTML = json_data.title;
-        p_res.appendChild(a_res);
-        if (json_data.des !== undefined && json_data.des !== ""){
-          json_data.des = json_data.des.replace(/^ *- */, "");
-          p_res.innerHTML += markdown.toHTML(json_data.des);
-        }
-        li_res.appendChild(p_res);
-        ul_res.appendChild(li_res);
-        div_res.appendChild(ul_res);
-        if (json_data.img !== undefined && json_data.img !== ""){
-          var p_img_res = document.createElement('p');
-          var img_res = document.createElement('img');
-          img_res.src = json_data.img;
-          img_res.alt = json_data.title;
-          p_img_res.appendChild(img_res);
-          div_res.appendChild(p_img_res);
-        }
-        return div_res;
-    }
-
-    function gen_dom(){
-            var todisplay = shuffle_number(json_list.length);
-            var final_div = document.createElement('div');
-            final_div.appendChild(gen_one_ul(json_list[todisplay[0]]));
-            final_div.appendChild(gen_one_ul(json_list[todisplay[1]]));
-            final_div.appendChild(gen_one_ul(json_list[todisplay[2]]));
-            final_div.appendChild(gen_one_ul(json_list[todisplay[3]]));
-            final_div.appendChild(gen_one_ul(json_list[todisplay[4]]));
-            return final_div;
-   }
-
-    function shuffle_number(max_num) {
-      array = Array.apply(null, {length: max_num}).map(Number.call, Number)
-
-      var currentIndex = array.length, temporaryValue, randomIndex;
-      while (0 !== currentIndex) {
-        randomIndex = Math.floor(Math.random() * currentIndex);
-        currentIndex -= 1;
-        temporaryValue = array[currentIndex];
-        array[currentIndex] = array[randomIndex];
-        array[randomIndex] = temporaryValue;
-      }
-      return array;
-    }
-    
-    disable_button();
-    var first_json = parseInt(Math.random()*post_max,10);
-
-    var xhr_1st = new XMLHttpRequest();
-    xhr_1st.open("GET", "/json/"+ first_json +".r");
-
-    xhr_1st.onreadystatechange = function() {
-      if (xhr_1st.readyState == 4 ) {
-        var new_posts_data = JSON.parse(xhr_1st.responseText);
-        json_list = json_list.concat(new_posts_data);
-
-        ranbody.innerHTML = "";
-        ranbody.appendChild(gen_dom());
-
-        add_external_links();
-        get_new_json();
-        enable_button();
-      }
-    };
-    xhr_1st.send();
-
-</script>
+<script src="{{ site.baseurl }}/assets/js/markdown.min.js"></script>
+<script src="{{ site.baseurl }}/assets/js/random.js"></script>

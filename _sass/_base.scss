@@ -1,6 +1,86 @@
-// Body resets
+// Base
 //
-// Update the foundational and global aspects of the page.
+// Reset, html/body defaults, typography, code, syntax highlighting and images.
+
+// --------------------------------------------------------------------------
+// Reset and defaults
+// --------------------------------------------------------------------------
+
+// Base
+//
+// A small reset (this replaces the normalize.css that shipped inside Pure.css; only the rules that still
+// make a difference in current browsers are kept), then the global box model and html/body defaults.
+
+html {
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+b,
+strong { font-weight: bold; }
+
+// `summary` stays a block so posts that use <details> show no disclosure marker.
+details,
+summary { display: block; }
+
+audio,
+canvas,
+progress,
+video {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+hr {
+  box-sizing: content-box;
+  height: 0;
+}
+
+pre,
+textarea { overflow: auto; }
+
+// Form controls inherit the page font, colour and no default margin.
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+
+button { overflow: visible; }
+
+button,
+select { text-transform: none; }
+
+button,
+html input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  -webkit-appearance: button;
+  cursor: pointer;
+}
+
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+input { line-height: normal; }
+
+// Search fields keep the content-box sizing they have always had (their widths are set with that in mind).
+input[type="search"] {
+  -webkit-appearance: textfield;
+  box-sizing: content-box;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
+
+optgroup { font-weight: bold; }
 
 * {
   -webkit-box-sizing: border-box;
@@ -25,56 +105,38 @@ html {
 }
 
 body {
-  color: $body-color;
-  background-color: $body-bg;
+  background-color: var(--bg);
   -webkit-text-size-adjust: 100%;
       -ms-text-size-adjust: 100%;
-  -webkit-transition: background-color 400ms ease-in-out;
-  -moz-transition: background-color 400ms ease-in-out;
-  -ms-transition: background-color 400ms ease-in-out;
   transition: background-color 400ms ease-in-out;
 }
 
-// No `:visited` state is required by default (browsers will use `a`)
+// Link and `:visited` colours are set in _components.scss.
 a {
-  color: $link-color;
   text-decoration: none;
 
   // `:focus` is linked to `:hover` for basic accessibility
-  &:hover,
-  &:focus {
-    // text-decoration: underline;
-    border-bottom: 1px dotted #ddd;
-  }
-
   strong {
     color: inherit;
-  }
-
-  &:visited {
-    color: #8B4513;
   }
 }
 
 img {
-  display: block;
   max-width: 100%;
-  margin: 0 0 1rem;
-  border-radius: 5px;
 }
 
 table {
   margin-bottom: 1rem;
   width: 100%;
   font-size: 85%;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-collapse: collapse;
 }
 
 td,
 th {
   padding: .25rem .5rem;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
 }
 
 th {
@@ -83,5 +145,296 @@ th {
 
 tbody tr:nth-child(odd) td,
 tbody tr:nth-child(odd) th {
-  background-color: #f9f9f9;
+  background-color: var(--code-bg);
+}
+
+// --------------------------------------------------------------------------
+// Typography
+// --------------------------------------------------------------------------
+
+// Typography
+//
+// Headings, body text, lists, and other misc typographic elements.
+
+h1, h2, h3, h4, h5, h6 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--heading);
+  text-rendering: optimizeLegibility;
+}
+
+h2 {
+  margin-top: 2rem;
+}
+
+h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+
+h4, h5, h6 {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+strong {
+  color: var(--heading);
+}
+
+ul, ol, dl {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin-bottom: .5rem;
+}
+
+hr {
+  position: relative;
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+
+abbr {
+  font-size: 85%;
+  font-weight: bold;
+  color: var(--muted);
+  text-transform: uppercase;
+
+  &[title] {
+    cursor: help;
+    border-bottom: 1px dotted var(--border);
+  }
+}
+
+blockquote {
+  padding: .5rem 1rem;
+  margin: .8rem 0;
+  color: var(--muted);
+  border-left: .25rem solid var(--accent);
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (min-width: 30em) {
+    padding-right: 5rem;
+    padding-left: 1.25rem;
+  }
+}
+
+
+// Markdown footnotes
+//
+// See the example content post for an example.
+
+// Footnote number within body text
+a[href^="#fn:"],
+// Back to footnote link
+a[href^="#fnref:"] {
+  display: inline-block;
+  margin-left: .1rem;
+  font-weight: bold;
+}
+
+// List of footnotes
+.footnotes {
+  margin-top: 2rem;
+  font-size: 85%;
+}
+
+// Custom type
+//
+// Extend paragraphs with `.lead` for larger introductory text.
+
+.lead {
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+// --------------------------------------------------------------------------
+// Syntax highlighting
+// --------------------------------------------------------------------------
+
+.highlight .hll { background-color: #ffc; }
+.highlight .c { color: #999; } /* Comment */
+.highlight .err { color: #a00; background-color: #faa } /* Error */
+.highlight .k { color: #069; } /* Keyword */
+.highlight .o { color: #555 } /* Operator */
+.highlight .cm { color: #09f; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #099 } /* Comment.Preproc */
+.highlight .c1 { color: #999; } /* Comment.Single */
+.highlight .cs { color: #999; } /* Comment.Special */
+.highlight .gd { background-color: #fcc; border: 1px solid #c00 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .gr { color: #f00 } /* Generic.Error */
+.highlight .gh { color: #030; } /* Generic.Heading */
+.highlight .gi { background-color: #cfc; border: 1px solid #0c0 } /* Generic.Inserted */
+.highlight .go { color: #aaa } /* Generic.Output */
+.highlight .gp { color: #009; } /* Generic.Prompt */
+.highlight .gs { } /* Generic.Strong */
+.highlight .gu { color: #030; } /* Generic.Subheading */
+.highlight .gt { color: #9c6 } /* Generic.Traceback */
+.highlight .kc { color: #069; } /* Keyword.Constant */
+.highlight .kd { color: #069; } /* Keyword.Declaration */
+.highlight .kn { color: #069; } /* Keyword.Namespace */
+.highlight .kp { color: #069 } /* Keyword.Pseudo */
+.highlight .kr { color: #069; } /* Keyword.Reserved */
+.highlight .kt { color: #078; } /* Keyword.Type */
+.highlight .m { color: #f60 } /* Literal.Number */
+.highlight .s { color: #d44950 } /* Literal.String */
+.highlight .na { color: #4f9fcf } /* Name.Attribute */
+.highlight .nb { color: #366 } /* Name.Builtin */
+.highlight .nc { color: #0a8; } /* Name.Class */
+.highlight .no { color: #360 } /* Name.Constant */
+.highlight .nd { color: #99f } /* Name.Decorator */
+.highlight .ni { color: #999; } /* Name.Entity */
+.highlight .ne { color: #c00; } /* Name.Exception */
+.highlight .nf { color: #c0f } /* Name.Function */
+.highlight .nl { color: #99f } /* Name.Label */
+.highlight .nn { color: #0cf; } /* Name.Namespace */
+.highlight .nt { color: #2f6f9f; } /* Name.Tag */
+.highlight .nv { color: #033 } /* Name.Variable */
+.highlight .ow { color: #000; } /* Operator.Word */
+.highlight .w { color: #bbb } /* Text.Whitespace */
+.highlight .mf { color: #f60 } /* Literal.Number.Float */
+.highlight .mh { color: #f60 } /* Literal.Number.Hex */
+.highlight .mi { color: #f60 } /* Literal.Number.Integer */
+.highlight .mo { color: #f60 } /* Literal.Number.Oct */
+.highlight .sb { color: #c30 } /* Literal.String.Backtick */
+.highlight .sc { color: #c30 } /* Literal.String.Char */
+.highlight .sd { color: #c30; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #c30 } /* Literal.String.Double */
+.highlight .se { color: #c30; } /* Literal.String.Escape */
+.highlight .sh { color: #c30 } /* Literal.String.Heredoc */
+.highlight .si { color: #a00 } /* Literal.String.Interpol */
+.highlight .sx { color: #c30 } /* Literal.String.Other */
+.highlight .sr { color: #3aa } /* Literal.String.Regex */
+.highlight .s1 { color: #c30 } /* Literal.String.Single */
+.highlight .ss { color: #fc3 } /* Literal.String.Symbol */
+.highlight .bp { color: #366 } /* Name.Builtin.Pseudo */
+.highlight .vc { color: #033 } /* Name.Variable.Class */
+.highlight .vg { color: #033 } /* Name.Variable.Global */
+.highlight .vi { color: #033 } /* Name.Variable.Instance */
+.highlight .il { color: #f60 } /* Literal.Number.Integer.Long */
+
+.css .o,
+.css .o + .nt,
+.css .nt + .nt { color: #999; }
+
+// Dark mode: the palette above is tuned for a light background, so remap it to lighter tones.
+html.night .highlight {
+  .hll { background-color: rgba(248, 231, 28, .15); }
+  .c, .cm, .cp, .c1, .cs { color: #8b95a3; }
+  .err, .gr, .ne { color: #ff7b7b; background-color: transparent; }
+  .k, .kc, .kd, .kn, .kp, .kr, .nt, .na { color: #7ec3ff; }
+  .kt, .nc, .nb, .bp, .nn { color: #5fd7c0; }
+  .m, .mf, .mh, .mi, .mo, .il { color: #ffb067; }
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .sx, .s1, .sr { color: #f0a08a; }
+  .si { color: #ff9e9e; }
+  .ss { color: #ffd866; }
+  .nf { color: #e0a8ff; }
+  .nd, .nl { color: #b4b4ff; }
+  .no, .nv, .vc, .vg, .vi { color: #9fd8c0; }
+  .ni, .go { color: #8b95a3; }
+  .o, .ow { color: var(--text); }
+  .w { color: #6b7380; }
+  .gh, .gu { color: #9fd8c0; }
+  .gp { color: #8aa0ff; }
+  .gt { color: #c9e08a; }
+  .gd { background-color: rgba(255, 80, 80, .18); border-color: #c0392b; }
+  .gi { background-color: rgba(80, 200, 80, .18); border-color: #2e8b3d; }
+}
+
+// --------------------------------------------------------------------------
+// Code
+// --------------------------------------------------------------------------
+
+// Code
+//
+// Inline and block-level code snippets. Includes tweaks to syntax highlighted
+// snippets from Pygments/Rouge and Gist embeds.
+
+code,
+pre {
+  font-family: $code-font-family;
+}
+
+code {
+  padding: .25em .5em;
+  font-size: 85%;
+  color: var(--text);
+  background-color: var(--code-bg);
+  border-radius: 4px;
+}
+
+pre {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  background-color: var(--code-bg);
+  border-radius: 8px;
+}
+
+pre code {
+  padding: 0;
+  font-size: 100%;
+  color: inherit;
+  background-color: transparent;
+}
+
+// Pygments via Jekyll
+.highlight {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: .8rem;
+  line-height: 1.4;
+  background-color: var(--code-bg);
+  border-radius: 8px;
+
+  pre {
+    margin-bottom: 0;
+    overflow-x: auto;
+  }
+
+  .lineno {
+    display: inline-block; // Ensures the null space also isn't selectable
+    padding-right: .75rem;
+    padding-left: .25rem;
+    color: var(--muted);
+    // Make sure numbers aren't selectable
+    -webkit-user-select: none;
+       -moz-user-select: none;
+            user-select: none;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Images
+// --------------------------------------------------------------------------
+
+// Images
+//
+// Content images are centred blocks with a soft shadow and a hairline border.
+// Radius and shadow tokens are set in _variables.scss; emoji and icons opt out in _components.scss.
+
+img {
+  display: block;
+  margin: 2rem auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }

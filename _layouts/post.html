@@ -2,78 +2,39 @@
 layout: default
 ---
 
+<div class="post-layout">
+<div class="post-main">
 <article id='posts-content' class="post post-detail-{{ page.id | replace: '/', '' }}">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <p class="added-hostname"><time style="display: inline;margin-right: 15px;" datetime="{{ page.date | date_to_xmlschema }}" class="post-date">{{ page.date | date_to_string }}</time>
-  {% include social-button.html %}
-  </p>
-
-  <form class="filter-box">
-  <input name="query" placeholder="type to filter" class="input-box title-filter">
-  </form>
+  <header class="post-head">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="added-hostname post-meta"><time datetime="{{ page.date | date_to_xmlschema }}" class="post-date">{{ page.date | date_to_string }}</time>
+    {% assign issue_words = content | strip_html | number_of_words %}
+    {% assign issue_minutes = issue_words | plus: 219 | divided_by: 220 %}
+    {% assign issue_links = content | split: '<li>' | size | minus: 1 %}
+    <span class="post-stat">{{ issue_minutes }} min read</span>
+    <span class="post-stat">{{ issue_links }} links</span>
+    {% include social-button.html %}
+    </p>
+    <form class="filter-box">
+    <input name="query" placeholder="Type to filter links" class="input-box title-filter" aria-label="Filter links">
+    </form>
+  </header>
   {{ content }}
 
-  <div id="dialog-{{ page.id | replace: '/', '' }}" style="display:none;"></div>
-
-  <script class="inf-detail">
-    function onHostClick{{ page.id | replace: '/', '' | replace: '-', '_' }}(evt) {
-      console.log(evt.dataset.desc);
-      $("#dialog-{{ page.id | replace: '/', '' }}").text(evt.dataset.desc);
-      $("#dialog-{{ page.id | replace: '/', '' }}").dialog({
-        width: "80%",
-        maxWidth: 600,
-        maxHeight: 600,
-      });
-    }
-
-    setTimeout(function () {
-      $.ajax({
-        dataType: "json",
-        url: "https://live.rweekly.org/post-{{page.id | replace: '/', ''}}.json",
-        success: function (data) {
-          console.log(data);
-          if (typeof data === 'object') {
-            $(".post-detail-{{page.id | replace: '/', ''}} .added-hostname").each(function (index, elt) {
-              const href = $('a', elt).attr('href');
-              if (data[href]) {
-                $('.tooltiptext', elt).attr('data-desc', data[href]);
-                $('a', elt).attr('data-desc', data[href]);
-                $('.tooltiptext', elt).attr('onclick', "onHostClick{{ page.id | replace: '/', '' | replace: '-', '_' }}(this)");
-
-                $('a', elt).tooltip(
-                  {
-                    items: '[data-desc]',
-                    content: function () {
-                      var element = $(this);
-                      return '<div class="link-desc">' + element.attr("data-desc") + '</div>';
-                    },
-                    position: {
-                      collision: "none",
-                    }
-                  }
-                );
-              }
-            });
-          }
-        }
-      });
-    }, 1000);
-  </script>
 
   <!--<p><small id="page_view">&nbsp;</small></p>-->
-  <div class="pagination">
-  {% if page.previous.url %}
-
-  <a id="next-page" class="pagination-item older" href="{{ page.previous.url }}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
+  <nav class="pagination pagination-post" aria-label="Pagination">
   {% if page.next.url %}
-    <a class="pagination-item newer" href="{{  page.next.url  }}">Newer</a>
+    <a class="pagination-item newer" rel="prev" href="{{ page.next.url }}"><small>&lsaquo; Newer</small>{{ page.next.title | truncate: 48 }}</a>
   {% else %}
-    <span class="pagination-item newer">Newer</span>
+    <span class="pagination-item newer"><small>&lsaquo; Newer</small></span>
   {% endif %}
-  </div>
+  {% if page.previous.url %}
+    <a id="next-page" class="pagination-item older" rel="next" href="{{ page.previous.url }}"><small>Older &rsaquo;</small>{{ page.previous.title | truncate: 48 }}</a>
+  {% else %}
+    <span class="pagination-item older"><small>Older &rsaquo;</small></span>
+  {% endif %}
+  </nav>
 </article>
 
 {% if site.related_posts != empty %}
@@ -91,4 +52,7 @@ layout: default
   </ul>
 </aside>
 {% endif %}
+</div>
 
+{% include toc.html %}
+</div>

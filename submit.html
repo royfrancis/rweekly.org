@@ -1,177 +1,94 @@
 ---
-layout: purecss-page
+layout: page
 title: Submit
+subtitle: Share an R link, post or feed with R Weekly
+wide: true
 ---
 
-<!-- 
+<div class="about submit">
 
-<script>
-var global_notdone = false;
-</script>
+  <div class="about-intro">
+    <p class="about-lead">Found a great free resource about R, or made with R? Send it our way. Blog posts, tutorials, screencasts, slide decks and new packages are all welcome.</p>
+    <div class="about-stats">
+      <span class="stat"><strong>Mon–Fri</strong> best time to submit</span>
+      <span class="stat"><strong>Friday</strong> highlights poll</span>
+      <span class="stat"><strong>Sunday</strong> post is frozen</span>
+    </div>
+  </div>
 
-<div class="post">
-{% raw %}
+  <div class="about-grid">
 
-<form id="submit-form-1" class="pure-form">
+    <section class="about-card">
+      <h2>Open a pull request</h2>
+      <p>The easiest way for us to review and merge. Add your link to the <a href="/draft">current draft</a> under the section that fits best, then open a pull request against <code>gh-pages</code>.</p>
+      <pre class="submit-snippet"><code>+ [Title of the post](https://example.com/post) - optional description</code></pre>
+      <ul class="submit-notes">
+        <li>Escape a <code>|</code> in the title as <code>\|</code>.</li>
+        <li>Leave the Highlight section alone, the editors vote on it.</li>
+        <li>Want an image? Suggest it in the PR comment. Please don't add images to the repo.</li>
+      </ul>
+      <p class="submit-actions">
+        <a class="cta" href="https://github.com/rweekly/rweekly.org/edit/gh-pages/draft.md">Edit the draft</a>
+        <a class="cta cta-ghost" href="https://www.youtube.com/watch?v=oNcW5xeV1bw">Watch the short screencast</a>
+      </p>
+      <p class="about-note">Screencast by Sina Rüeger shows how to contribute a link via a GitHub pull request.</p>
+    </section>
 
-    <fieldset class="pure-group">
-        <input id="submit-url-1" type="url" value='https://' required style="width: 90%" class="pure-input-1 submit-form-90 " placeholder="URL" text="https://">
-        <textarea id="submit-desc-1" required style="width: 90%" class="pure-input-1 submit-form-90 " placeholder="Short Description"></textarea>
-        <input id="submit-email-1" style="width: 90%" class="pure-input-1 submit-form-90" placeholder="Contact or Twitter ID">
-    </fieldset>
+    <section class="about-card">
+      <h2>Pick a section</h2>
+      <p>Don't worry about getting it perfect, editors can reshuffle.</p>
+      <div class="chips">
+        <span class="chip">Insights</span>
+        <span class="chip">R in the Real World</span>
+        <span class="chip">R in Organizations</span>
+        <span class="chip">R in Academia</span>
+        <span class="chip">Tutorials</span>
+        <span class="chip">Resources</span>
+        <span class="chip">New Packages</span>
+        <span class="chip">Updated Packages</span>
+        <span class="chip">Videos and Podcasts</span>
+        <span class="chip">Gist &amp; Cookbook</span>
+        <span class="chip">Shiny Apps</span>
+        <span class="chip">Upcoming Events</span>
+      </div>
+    </section>
 
-    <button id="link-submit" style="margin:0 0 0 0 ;width: 44.5%; display: inline-block;" type="submit" class="pure-button pure-input-1-2 pure-button-primary">Submit</button>
-    <form style="display: inline-block;"><button id="list-links" style="width: 44.5%; display: inline-block;" class="pure-button pure-input-1-2 pure-button">Latest</button></form>
+    <section class="about-card">
+      <h2>Add your blog's RSS feed</h2>
+      <p>Posts from feeds are fetched automatically every week. Open a pull request that adds a row to <a href="https://github.com/rweekly/rweekly.org/blob/gh-pages/rss_feeds.csv"><code>rss_feeds.csv</code></a> with <code>ENABLE=1</code>. See which feeds we already follow in the <a href="/feedlist">feed list</a>.</p>
+      <ul class="submit-notes">
+        <li>The feed should be mainly about R. Make a dedicated R feed if you mix topics.</li>
+        <li>Titles and links are enough, a full-content feed isn't needed.</li>
+        <li>Prefer <code>https</code> over <code>http</code>.</li>
+      </ul>
+      <p class="about-note">Check your feed with the <a href="https://validator.w3.org/feed/">W3C Feed Validation Service</a>.</p>
+    </section>
 
-</form>
+    <section class="about-card">
+      <h2>Before you submit</h2>
+      <ul class="submit-checks">
+        <li>It's a <strong>free</strong> resource. For books, only if there's a free online version.</li>
+        <li>In posts and tutorials, the R code is visible or easy to find.</li>
+        <li>It isn't already in a recent post, see the <a href="/archive">archive</a>.</li>
+      </ul>
+    </section>
 
-<p></p>
+    <section class="about-card">
+      <h2>Not comfortable with GitHub?</h2>
+      <p>Open a pull request anyway and we'll help you through it. Or reach us on social media.</p>
+      <div class="social-links">
+        <a class="social-link" href="https://fosstodon.org/@rweekly"><svg class="icon" aria-hidden="true"><use href="#i-mastodon"/></svg><span>Mastodon</span></a>
+        <a class="social-link" href="https://x.com/rweekly_submit"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>@rweekly_submit</span></a>
+      </div>
+      <p class="about-note">On X, tag <a href="https://x.com/rweekly_submit">@rweekly_submit</a> in a reply to a post linking to the content, and we'll consider it for the next post.</p>
+    </section>
 
-<p>💡 Please link back <a href="https://rweekly.org">https://rweekly.org</a> on your blog.</p>
+    <section class="about-card">
+      <h2>Spread the word</h2>
+      <p>Please link back to <a href="https://rweekly.org">rweekly.org</a> on your blog when you're featured.</p>
+      <p>Updates and changes on R Weekly are on the <a href="https://blog.rweekly.org">blog</a>.</p>
+    </section>
 
-<p><a href="https://rweekly.org/feedlist">https://rweekly.org/feedlist</a> is the list of feeds for R Weekly Live</p>
-
-<p>You can submit links or feeds for blog posts and podcasts. Use <a href="https://validator.w3.org/feed/">W3C Feed Validation</a> Service to checks the syntax of Atom or RSS feeds.</p>.
-
-<div style="margin-top: 20px;" id="app"></div>
-
-<h3>Submit with R</h3>
-
-<div style="width:90%" class="language-r highlighter-rouge"><pre class="highlight"><code><span class="n">rweekly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">function</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="n">text</span><span class="p">,</span><span class="n">contact</span><span class="p">){</span><span class="n">a</span><span class="o">=</span><span class="n">URLencode</span><span class="p">;</span><span class="n">readLines</span><span class="p">(</span><span class="n">url</span><span class="p">(</span><span class="w">
-</span><span class="n">sprintf</span><span class="p">(</span><span class="s2">"https://api.rweekly.org/submit?url=%s&amp;desc=%s&amp;email=%s"</span><span class="p">,</span><span class="w">
-</span><span class="n">a</span><span class="p">(</span><span class="n">url</span><span class="p">),</span><span class="n">a</span><span class="p">(</span><span class="n">text</span><span class="p">),</span><span class="n">a</span><span class="p">(</span><span class="n">contact</span><span class="p">))))}</span><span class="w">
-</span></code></pre>
-
-
-
-</div>
-
-<p></p>
-
-<div style="display: none;" id="dialog-1" title="Submission Status">
-  <p></p>
-</div>
-
-<p></p>
-
-<p></p>
-
--->
-
-<p>You can submit posts by creating pull requests on GitHub. <a href="https://github.com/rweekly/rweekly.org">https://github.com/rweekly/rweekly.org</a></p>
-
-<p>If you're not sure how to do this you can watch <a href="https://www.youtube.com/watch?v=oNcW5xeV1bw">this short screencast</a> created by Sina Rüeger demonstrating how you can contribute a new link to the R-Weekly issue via a GitHub pull request.</p>
-
-<p>Alternatively you can suggest #rstats content you come across on Twitter by tagging @rweekly_submit in a reply as illustrated below:</p>
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Found a link on Twitter you want to submit to <a href="https://twitter.com/rweekly_org?ref_src=twsrc%5Etfw">@rweekly_org</a>? It&#39;s now even easier! Just tag <a href="https://twitter.com/rweekly_submit?ref_src=twsrc%5Etfw">@rweekly_submit</a> in a direct reply to the tweet linking to the post and we&#39;ll consider it for the next issue. <a href="https://t.co/yiLyM9RD6S">pic.twitter.com/yiLyM9RD6S</a></p>&mdash; R Weekly Submit (@rweekly_submit) <a href="https://twitter.com/rweekly_submit/status/1265250240753328128?ref_src=twsrc%5Etfw">May 26, 2020</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-<!--
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById( "submit-form-1" ).addEventListener( "submit", function(e) {
-    e.preventDefault();
-    var final_url = "https://api.rweekly.org/submit?url=" + encodeURIComponent(document.getElementById('submit-url-1').value) + '&desc=' + encodeURIComponent(document.getElementById('submit-desc-1').value) + '&email=' + encodeURIComponent(document.getElementById('submit-email').value);
-    console.log(final_url);
-    var xhr = new XMLHttpRequest();
-    var time_xhr = (new Date()).getTime();
-    xhr.open("GET", final_url);
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState == 4 && ( xhr.status == 200 || xhr.status == 304 )) {
-            var xhr_res = JSON.parse(xhr.responseText);
-            if (xhr_res.hasOwnProperty('error')){
-                document.getElementById('dialog-1').firstElementChild.innerHTML = 'Error: ' + xhr_res.error + '. See you tomorrow!';
-                _paq.push(['trackEvent', "submit-link", "error", xhr_res.error, (new Date()).getTime() - time_xhr]);
-            } else {
-                _paq.push(['trackEvent', "submit-link", "done", xhr_res.url, (new Date()).getTime() - time_xhr]);
-                var words;
-                if(xhr_res > 1){
-                    words = 'links';
-                }else{
-                    words = 'link';
-                }
-
-                document.getElementById('dialog-1').firstElementChild.innerHTML = 'Thanks! You submited ' + xhr_res.num_today + ' ' + words + ' today.';
-                document.getElementById('submit-url-1').value = 'https://'
-                document.getElementById('submit-desc-1').value = ''
-            }
-            $( "#dialog-1" ).dialog({
-                show: {
-                    effect: "fade",
-                    duration: 300
-                },
-                hide: {
-                    effect: "fade",
-                    duration: 300
-                }
-            });
-        }
-    }
-    xhr.send();
-    _paq.push(['trackEvent', "submit-link", "begin", document.getElementById('submit-url-1').value]);
-    });
-
-    document.getElementById( "list-links" ).addEventListener( "click", function(e) {
-    e.preventDefault();
-    var xhr = new XMLHttpRequest();
-    var time_xhr = (new Date()).getTime();
-    xhr.open("GET","https://api.rweekly.org/list-latest-links");
-      xhr.onreadystatechange = function() {
-        if (xhr.readyState == 4 && ( xhr.status == 200 || xhr.status == 304 )) {
-
-            var links_array = JSON.parse(xhr.responseText);
-            if (links_array.hasOwnProperty('error')){
-                links_array = [{DESC: 'Sorry, there is no updates.', REALTIME: new Date(), URL: '#' }];
-            }
-
-            var new_ul = document.createElement('ul');
-            for(var ii = 0; ii< links_array.length; ii++){
-                var new_li = document.createElement('li');
-                var new_p = document.createElement('p');
-                var new_a = document.createElement('a');
-
-                new_a.innerText = (new Date(links_array[ii].REALTIME)).toLocaleString() + ' - ' + links_array[ii].DESC;
-                new_a.href = links_array[ii].URL;
-                new_p.appendChild(new_a);
-                new_li.appendChild(new_p);
-                new_ul.appendChild(new_li);
-            }
-            var lists_app = document.getElementById('app');
-            lists_app.innerHTML = '';
-            lists_app.appendChild(new_ul);
-            _paq.push(['trackEvent', "list-latest-links", "done", (new Date()).getTime() - time_xhr]);
-        }
-      };
-
-    xhr.send();
-    _paq.push(['trackEvent', "list-latest-links", "begin"]);
-    });
-});
-
-// Vue.config.devtools = true;
-
-</script>
-
-
-
-{% endraw %}
+  </div>
 
 </div>
-
--->
-
-<!-- <h1 class="page-title">More on R Weekly</h1> -->
-
-<!-- <h3 id="r-conferences--meetups">R conferences &amp; meetups</h3> -->
-
-<!-- <p><a href="https://conf.rweekly.org">https://conf.rweekly.org</a></p>
-
-<p>A collection of presentation slides/materials released on various R conferences and meetups.</p> -->
-
-<h3 id="blog">Blog</h3>
-
-<p><a href="https://blog.rweekly.org">https://blog.rweekly.org</a></p>
-
-<p>Updates and changes on R Weekly.</p>
-
-

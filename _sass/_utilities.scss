@@ -1,0 +1,102 @@
+// Utilities
+//
+// Accessibility helpers and print styles (kept last so they win).
+
+// --------------------------------------------------------------------------
+// Accessibility
+// --------------------------------------------------------------------------
+
+// Accessibility
+//
+// Skip link and a consistent keyboard focus indicator.
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 300;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top .15s;
+}
+
+html body .skip-link, html body .skip-link:visited {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skip-link:focus { top: 1rem; text-decoration: none; }
+
+// Programmatic focus target for the skip link; no ring needed.
+main:focus { outline: 0; }
+
+// Keyboard focus ring (mouse clicks do not trigger :focus-visible).
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+// On the dark purple banners / footer the plum ring would vanish: use the icon's yellow.
+.post-head :focus-visible, .hero :focus-visible, .site-footer :focus-visible {
+  outline-color: #f8e71c;
+}
+
+// Text fields draw their own ring (box-shadow) and keep a transparent outline for forced-colors mode.
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offset: 0; }
+
+// Visually hidden, still read by screen readers (live regions, extra labels).
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// --------------------------------------------------------------------------
+// Print
+// --------------------------------------------------------------------------
+
+// Print
+//
+// Issues print as a clean single-column document: no chrome, no dark theme, URLs spelled out.
+
+@media print {
+  // dark mode must not leak onto paper
+  html, html.night, html body, html.night body { background: #fff !important; color: #000 !important; }
+
+  .masthead, .site-footer, .skip-link, .page-toc, .toc-fab, .pagination,
+  .filter-box, .post-socials, .post-stat, .heading-anchor, .icon-btn, .hero-actions,
+  .related, .nav-search, .night-toggle, .support-rweekly { display: none !important; }
+
+  .container { max-width: none; padding: 0; }
+  main > .post-layout { display: block !important; max-width: none !important; }
+
+  #posts-content, html.night #posts-content {
+    padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  }
+
+  // banner -> plain title block
+  .post-head, #posts-content .post-head {
+    margin: 0 0 1rem; padding: 0; border-radius: 0; background: none !important; color: #000 !important;
+    &:before { display: none; }
+  }
+  html body .post-head .post-title { color: #000; font-size: 1.8rem; }
+  html body .post-head .post-date { padding: 0; background: none; color: #444; }
+
+  .post h3 { margin-top: 1.25rem; border-left: 0; padding-left: 0; break-after: avoid; }
+  .post li { padding: .15rem 0; break-inside: avoid; }
+  .post li:hover { background: none; }
+
+  // spell out where links go
+  .post a[href^="http"]:after { content: " (" attr(href) ")"; color: #555; font-size: .8em; overflow-wrap: anywhere; }
+  .post a { color: #000 !important; text-decoration: underline; }
+  .externalLink .spantext, .tooltiptext { display: none !important; }
+
+  img { max-width: 100%; box-shadow: none; break-inside: avoid; }
+}

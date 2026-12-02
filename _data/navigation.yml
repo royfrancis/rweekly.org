@@ -1,0 +1,57 @@
+# Masthead navigation, rendered in _layouts/default.html. `class` is optional.
+# An entry with `links:` becomes a dropdown (its own `url` is not used); `latest: true` points at the newest post.
+# Search and the dark-mode toggle sit between/after these lists and live in the layout.
+links:
+  - { title: Home, url: / }
+  - title: Read
+    links:
+      - { title: Latest post, latest: true }
+      - { title: Liked,       url: /liked }
+      - { title: Random,      url: /random }
+      - { title: Archive,     url: /archive }
+  - title: Contribute
+    links:
+      - { title: Submit,      url: /submit }
+      - { title: Draft,       url: /draft }
+      - { title: Feedlist,    url: /feedlist }
+  - { title: About, url: /about }
+
+# External links shown beside the logo on the left of the masthead (not part of `links`).
+brand_links:
+  - { title: Podcast, url: "https://serve.podhome.fm/r-weekly-highlights" }
+
+# Icon buttons: `icon` names a symbol in _includes/icon-sprite.html (i-<icon>).
+icons:
+  - { title: Edit latest draft on GitHub, url: "https://github.com/rweekly/rweekly.org/blob/gh-pages/draft.md", icon: github }
+  - { title: RSS feed,              url: /atom.xml, icon: rss }
+
+# Footer link columns. `latest: true` points at the newest post instead of `url`.
+footer:
+  - title: Tune in
+    links:
+      - { title: Podcast,      url: "https://serve.podhome.fm/r-weekly-highlights" }
+  - title: Read
+    links:
+      - { title: Latest post, latest: true }
+      - { title: Archive,      url: /archive }
+      - { title: Random,       url: /random }
+      - { title: Liked,      url: /liked }
+      - { title: Search,     url: /search.html }
+  - title: Contribute
+    links:
+      - { title: Submit a link,  url: /submit }
+      - { title: Current draft,  url: /draft }
+      - { title: Feedlist,       url: /feedlist }
+      - { title: About,          url: /about }
+      - { title: GitHub,         url: "https://github.com/rweekly/rweekly.org" }
+
+# Footer round buttons under the tagline. `icon` names a symbol in _includes/icon-sprite.html.
+social:
+  - { title: RSS feed,  url: /atom.xml, icon: rss }
+  - { title: Mastodon,  url: "https://fosstodon.org/@rweekly", icon: mastodon }
+  - { title: X, url: "https://x.com/rweekly_org", icon: x }
+  - { title: LinkedIn,  url: "https://www.linkedin.com/company/rweekly", icon: linkedin }
+  - { title: YouTube,   url: "https://www.youtube.com/channel/UCVRffxCKJd2qQ6gDcoMPxJQ", icon: youtube }
+  - { title: Facebook,  url: "https://facebook.com/rweekly", icon: facebook }
+  - { title: GitHub,    url: "https://github.com/rweekly/rweekly.org", icon: github }
+  - { title: Patreon,   url: "https://www.patreon.com/rweekly", icon: patreon }

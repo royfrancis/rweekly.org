@@ -1,0 +1,42 @@
+{% comment %}
+  One homepage card: date + star, title, the issue's Highlight links, share button + socials.
+  Highlights are cut out of the rendered post HTML (heading id starts with "highlight",
+  covering Highlight / Highlights / "Highlight - ..."); issues without one show none.
+{% endcomment %}
+{% assign issue_url = post.url | prepend: site.url %}
+{% assign share_url = issue_url | url_encode %}
+{% assign share_title = post.title | url_encode %}
+{% assign hl_parts = post.content | split: 'id="highlight' %}
+{% assign highlights = '' %}
+{% if hl_parts.size > 1 %}
+  {% assign hl_section = hl_parts[1] | split: '<h' | first %}
+  {% assign hl_list = hl_section | split: '<ul' %}
+  {% if hl_list.size > 1 %}
+    {% assign highlights = hl_list[1] | split: '</ul>' | first | prepend: '<ul' | append: '</ul>' %}
+  {% endif %}
+{% endif %}
+<article class="issue-card">
+  <div class="issue-meta">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+    {% include like-button.html url=post.url title=post.title date=post.date %}
+  </div>
+  <h2 class="issue-title"><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
+
+  {% if highlights != '' %}
+  <div class="issue-highlights">
+    <span class="issue-highlights-label">Highlights</span>
+    {{ highlights | replace: '<a href', '<a target="_blank" rel="noopener" href' }}
+  </div>
+  {% endif %}
+
+  <footer class="issue-actions">
+    <button type="button" class="icon-btn share-btn" data-url="{{ issue_url }}" data-title="{{ post.title | escape }}" aria-label="Share this post" title="Share"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+    <span class="issue-socials">
+      <a class="icon-btn" href="https://bsky.app/intent/compose?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg></a>
+      <a class="icon-btn" href="https://mastodon.social/share?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share on Mastodon" title="Share on Mastodon"><svg class="icon" aria-hidden="true"><use href="#i-mastodon"/></svg></a>
+      <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+      <a class="icon-btn" href="https://twitter.com/intent/tweet?text={{ share_title }}&amp;url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a>
+    </span>
+    <a class="btn-read" href="{{ site.baseurl }}{{ post.url }}">Read post</a>
+  </footer>
+</article>

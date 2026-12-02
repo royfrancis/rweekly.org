@@ -2,12 +2,19 @@
 layout: default
 ---
 
-<article class="post">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <form class="filter-box">
-  <input name="query" class="title-filter input-box" placeholder="type to filter">
-  </form>
-  <p></p>
+<div class="post-layout">
+<div class="post-main">
+<article id="posts-content" class="post">
+  <header class="post-head">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">
+    {% assign draft_links = content | split: '<li>' | size | minus: 1 %}
+    <span class="post-stat">{{ draft_links }} links so far</span>
+    </p>
+    <form class="filter-box">
+    <input name="query" class="title-filter input-box" placeholder="Type to filter links" aria-label="Filter links">
+    </form>
+  </header>
   {{ content }}
 </article>
 
@@ -26,52 +33,7 @@ layout: default
   </ul>
 </aside>
 {% endif %}
+</div>
 
-
-<div id="preview-content" style="display: none;"></div>
-<script>
-function onHostClick(evt) {
-  console.log(evt.dataset.desc);
-  $('#preview-content').text(evt.dataset.desc);
-  $('#preview-content').dialog({
-    width: "80%",
-    maxWidth: 600,
-    maxHeight: 600,
-  });
-}
-
-document.addEventListener("DOMContentLoaded", function(){
-    setTimeout(function () {
-      $.ajax({
-        dataType: "json",
-        url: "https://live.rweekly.org/draft.json",
-        success: function (data) {
-          console.log(data);
-          if (typeof data === 'object') {
-            $('.added-hostname').each(function (index, elt) {
-              const href = $('a', elt).attr('href');
-              if (data[href]) {
-                $('.tooltiptext', elt).attr('data-desc', data[href]);
-                $('a', elt).attr('data-desc', data[href]);
-                $('.tooltiptext', elt).attr('onclick', 'onHostClick(this)');
-
-                $('a', elt).tooltip(
-                  {
-                    items: '[data-desc]',
-                    content: function () {
-                      var element = $(this);
-                      return '<div class="link-desc">' + element.attr("data-desc") + '</div>';
-                    },
-                    position: {
-                      collision: "none",
-                    }
-                  }
-                );
-              }
-            });
-          }
-        }
-      });
-    }, 1000);
-  });
-</script>
+{% include toc.html %}
+</div>

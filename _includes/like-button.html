@@ -1,0 +1,5 @@
+{% comment %}
+  Star button that stars a post (state lives in the browser, see "liked posts" in assets/js/site.js).
+  Params: url (post path), title, date.
+{% endcomment %}
+<button type="button" class="icon-btn like-btn" data-url="{{ site.baseurl }}{{ include.url }}" data-title="{{ include.title | escape }}" data-date="{{ include.date | date_to_xmlschema }}" aria-pressed="false" aria-label="Star this post" title="Star"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button>
