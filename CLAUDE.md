@@ -8,7 +8,9 @@ This is the source for [rweekly.org](https://rweekly.org), a weekly community-cu
 
 ## Site Architecture
 
-- **Jekyll site**: `_config.yml` configures the site, `_layouts/` holds HTML templates, `_includes/` holds partials and static assets (CSS/JS vendored inline).
+- **Jekyll site**: `_config.yml` configures the site, `_layouts/` holds HTML templates, `_includes/` holds partials. Styles are Sass partials in `_sass/` (`_variables` = Sass vars, light/dark theme tokens and the Epilogue `@font-face`; `_base` = reset, typography, code, images; `_layout`; `_components`; `_pages` = live/about/submit/search; `_utilities` = a11y and print), compiled once by `assets/css/site.scss` into a cached `/assets/css/site.css`. There is no CSS framework: the small reset at the top of `_base.scss` replaces Pure.css/normalize. Shared behaviour lives in `assets/js/site.js`; page scripts are plain files in `assets/js/` (`toc.js`, `archive.js`, `random.js`, `search.js`); vendored libraries (Vue, moment, twemoji, markdown, minisearch) and the self-hosted Epilogue font (`assets/fonts/`) are plain files under `assets/`. No page carries inline `<style>`; the only inline script hook left in the shared head is the tiny theme-before-paint script in `_includes/head.html`. The footer's about blurb and feedback form are `_includes/footer-extras.html`. Pages that need the Live helpers set `body_class: page-live` in their front matter (styles in `_sass/_pages.scss`). **Liked posts**: the star buttons (`_includes/like-button.html`, used by `issue-card.html` and `social-button.html`) store stars in `localStorage` (`liked-posts`, logic at the end of `assets/js/site.js`); `liked.html` + `assets/js/liked.js` list them as cards; the About "Likes" option (`feature-likes`) hides the stars via `body.no-likes`. The class names, `liked-posts` key and `/liked` URL keep the old "like" naming so saved stars and links keep working. Liked stars are purple (`--star`).
+- **Navbar items**: defined in `_data/navigation.yml` (text links and dropdowns under `links`, icon buttons under `icons`, and external links shown beside the logo under `brand_links` — the Podcast link, marked with a ↗ icon), rendered by `_layouts/default.html`.
+- **Search**: client-side, no external service. `search.json` is a Liquid template that turns every issue, every link line in every issue (the Highlight, Connect and social-embed sections are skipped) and the pages listed in `indexed_pages` into a compact index. `assets/js/search.js` lazy-loads it plus the vendored `assets/js/minisearch.min.js` on first use, and drives the navbar dropdown and `search.html`. It parses the *rendered* post HTML (`<h3>` sections, `<li><a href>` items), so a new post format needs a check of `search.json`. New top-level pages must be added to `indexed_pages` in `search.json`; styles are in the Search section of `_sass/_pages.scss`.
 - **Published posts**: `_posts/` — one Markdown file per weekly issue, named `YYYY-MM-DD-<issue>.md`.
 - **Current draft**: `draft.md` — the live working draft for the next issue. Contributors submit PRs adding links here.
 - **RSS feed list**: `rss_feeds.csv` — CSV with columns `URL`, `ENABLE`, `TWITTER`. New blog feeds are added here (set `ENABLE=1`).
@@ -33,7 +35,7 @@ Images must be HTTPS and hosted at `https://raw.githubusercontent.com/`. Do not 
 
 ### Social embeds (rtistry, Quotes of the Week)
 
-The `### rtistry` and `### Quotes of the Week` sections use raw social embed HTML — not `+ [Title](URL)` links. Paste the full embed blockquote code from Bluesky, Mastodon, or Twitter directly into the section. Each platform uses a different blockquote class:
+The `### rtistry` and `### Quotes of the Week` sections use raw social embed HTML — not `+ [Title](URL)` links. Paste the full embed blockquote code from Bluesky, Mastodon, or X directly into the section. Each platform uses a different blockquote class:
 
 - **Bluesky**: `<blockquote class="bluesky-embed" ...>` with `<script async src="https://embed.bsky.app/static/embed.js">`
 - **Mastodon**: `<blockquote class="mastodon-embed" ...>` with `<script data-allowed-prefixes="https://fosstodon.org/" async src="https://fosstodon.org/embed.js">`
@@ -50,8 +52,8 @@ All scripts are run from the repo root directory.
 | `scripts/curate_prep.R` | Builds `/tmp/curate_digest.md` for the `/curate` skill: RSS posts not yet in `draft.md` or the last 20 posts (with a page excerpt), CRAN packages ranked by last-week downloads, and a staleness check of `curatinator_latest.md` |
 | `scripts/parse_curinator.R` | Parses `curatinator_latest.md` into a tidy data frame |
 | `scripts/process_curinator.R` | Uses `ellmer` + OpenAI to classify RSS posts as R-related |
-| `scripts/gen_json.R` | Parses `_posts/` into JSON files in `temp_json/` for the live index |
-| `check_url.R` | URL health check — used by Travis CI to verify links in posts and draft |
+| `scripts/gen_json.R` | Legacy (2016). Writes JSON files to `temp_json/`; nothing on the site uses its output (the Random page reads the committed `json/` archive) |
+| `check_url.R` | Legacy URL health check (was run by Travis CI, which is no longer used). Can still be run by hand: `Rscript check_url.R` |
 | `scripts/build.R` | Generates `default.nix` via the `rix` package for a Nix-based dev environment |
 
 Run the curatinator to collect content for a new issue:
@@ -84,7 +86,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-CI (Travis) runs `Rscript check_url.R` on `gh-pages` branch commits to validate links. Fails if more than 300 broken links are found.
+`.travis.yml` is inactive. No CI builds or link-checks the site; the only workflow is `.github/workflows/actions.yml` (weekly curatinator). To check links, run `Rscript check_url.R` by hand (it fails if more than 300 links are broken).
 
 ## Fetching Website Content
 
