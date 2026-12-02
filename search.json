@@ -41,7 +41,7 @@ layout, so repo docs such as CLAUDE.md would otherwise be picked up. Add new pag
 {%- endfor -%}
 ],"pages":[
 {%- assign started = false -%}
-{%- assign indexed_pages = 'about.md archive.md submit.html privacy.html feedlist.html liked.html live.html' | split: ' ' -%}
+{%- assign indexed_pages = 'about.md archive.md submit.html privacy.html feedlist.html liked.html' | split: ' ' -%}
 {%- for pg in site.pages -%}
   {%- unless indexed_pages contains pg.path -%}{%- continue -%}{%- endunless -%}
   {%- assign text = pg.subtitle | default: pg.description -%}

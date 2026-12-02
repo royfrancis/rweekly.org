@@ -1,132 +1,10 @@
 // Pages
 //
-// Page-specific styles: live/feed list, about, submit and search.
+// Page-specific styles: feed list, about, submit and search.
 
 // --------------------------------------------------------------------------
-// Live and feed list
+// Feed list
 // --------------------------------------------------------------------------
-
-// Live pages
-//
-// The homepage "Live" strip and the /live and /feedlist pages. They are driven by
-// Vue + XHR (see index.html, live.html), so the show/hide helpers used by those scripts live here too.
-
-.inner-app-hide,
-.top-4-hide,
-.live-hide { display: none; }
-
-// Short / long label for the "Show DS" switch on /live
-.long-ds { display: none; }
-@media (min-width: 650px) {
-  .long-ds { display: inline; }
-  .short-ds { display: none; }
-}
-
-.post-hide-ds .is-ds { display: none; }
-
-// ---------------------------------------------------------------- Homepage strip
-.live-strip {
-  display: none; // needs scripts; html.js is set in head.html
-  margin: 0 0 1.5rem;
-  padding: 1rem 1.25rem 1.1rem;
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-
-  html.js & { display: block; }
-
-  // The full list reuses the generic .latest-app card; inside the strip it must not become a card of its own.
-  .latest-app { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-}
-
-.live-title {
-  margin: 0 0 .5rem;
-  font-size: 1.05rem;
-
-  span { margin-left: .5rem; color: var(--muted); font-size: .85rem; font-weight: 400; }
-}
-
-.live-date { margin: 1rem 0 .25rem; font-size: 1rem; }
-
-.live-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li { margin: 0; padding: .55rem 0; border-top: 1px solid var(--border); }
-  li:first-child { border-top: 0; }
-  p { margin: 0; }
-  a:visited { color: var(--visited); }
-  img { max-width: 100%; max-height: 14rem; width: auto; margin: .5rem 0 0; }
-}
-
-.live-host {
-  display: block;
-  color: var(--muted);
-  font-size: .8rem;
-}
-
-.live-more {
-  margin-top: .5rem;
-  padding: .4rem 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: .9rem;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:hover { background: var(--accent-soft); }
-}
-
-// Placeholder that holds the strip's height until the feed arrives (no layout shift).
-.live-skeleton {
-  display: grid;
-  gap: .9rem;
-  align-content: start;
-  min-height: 9rem;
-  padding-top: .35rem;
-
-  span {
-    height: 1rem;
-    border-radius: 6px;
-    background: linear-gradient(90deg, var(--code-bg) 25%, var(--border) 37%, var(--code-bg) 63%);
-    background-size: 400% 100%;
-    animation: live-shimmer 1.4s ease infinite;
-
-    &:nth-child(2) { width: 82%; }
-    &:nth-child(3) { width: 64%; }
-  }
-}
-.live-strip:not(.is-loading) .live-skeleton { display: none; }
-
-@keyframes live-shimmer {
-  0% { background-position: 100% 50%; }
-  100% { background-position: 0 50%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .live-skeleton span { animation: none; }
-}
-
-// ---------------------------------------------------------------- /live toolbar
-.live-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem .75rem;
-  margin: 0 0 1.25rem;
-  color: var(--muted);
-  font-size: .9rem;
-
-  #ds-status { font-weight: 600; }
-}
-
-.link-detail { cursor: help; }
 
 // ---------------------------------------------------------------- /feedlist table
 // Built by assets/js/feedlist.js from rss_feeds.csv. Search box, select and pager are the archive's.
@@ -206,17 +84,8 @@ th[aria-sort="descending"] .feed-sort { color: var(--accent); }
 
 // About page
 //
-// Banner (shared .post-head), intro, a grid of cards and a preferences list.
+// Banner (shared .title-block), intro, a grid of cards and a preferences list.
 // Markup lives in about.md; its scripts and element ids are unchanged.
-
-.page-head {
-  .page-subtitle {
-    max-width: 38rem;
-    margin: 0;
-    color: #e6d0f3;
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-  }
-}
 
 .about { max-width: 100%; }
 
@@ -433,7 +302,7 @@ html .cta, html .cta:visited {
 // Random
 // --------------------------------------------------------------------------
 
-// random.html and 404.html: five archive links as cards (the card look is .issue-card).
+// random.html and 404.html: six archive links as cards (the card look is .issue-card).
 .random-heading { margin: 2.5rem 0 0; }
 .random-grid { margin-bottom: 1.5rem; }
 
