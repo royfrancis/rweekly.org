@@ -1,6 +1,6 @@
 // Components
 //
-// Reusable pieces: feature styles, cards, hero, buttons, forms, the brand layer and the table of contents.
+// Reusable pieces: feature styles, cards, title block, buttons, forms, the brand layer and the table of contents.
 
 // --------------------------------------------------------------------------
 // Features (read-more, origin, star, support)
@@ -95,7 +95,7 @@ a.non-visited:visited {
 
 // Modern layer
 //
-// The visual layer over the base styles: cards, hero, buttons, forms, archive, issue grid.
+// The visual layer over the base styles: cards, title block, buttons, forms, archive, issue grid.
 // Dark mode is the `night` class on <html> (set before first paint in head.html, from localStorage
 // or prefers-color-scheme); the colours it changes are the tokens in _variables.scss.
 
@@ -123,18 +123,9 @@ a:visited { color: var(--accent); }
 a:hover, a:focus { text-decoration: underline; text-underline-offset: 2px; }
 article a:hover, article a:hover:visited { color: var(--heading); }
 
-// Issue card
-#posts-content {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  padding: 1.5rem 1.5rem 1rem;
-  margin-bottom: 2rem;
-}
-
-.post-title { font-size: 1.75rem; line-height: 1.2; margin-bottom: .75rem; }
-.post-date { color: var(--muted); font-size: .9rem; margin-top: 0; }
+// Page body: issues, text pages and the home grid share it; the title block sits above.
+.page-main { min-width: 0; }
+.page-body { margin-bottom: 2rem; }
 
 // Section headings inside an issue get an accent bar
 .post h3 {
@@ -157,16 +148,6 @@ article a:hover, article a:hover:visited { color: var(--heading); }
 
 // Filter box
 .filter-box { margin: 0 0 1rem; }
-
-// Live "latest" card
-.latest-app {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
-}
 
 
 
@@ -322,36 +303,36 @@ article a:hover, article a:hover:visited { color: var(--heading); }
   li p { margin: 0; }
 }
 
-// Readable measure for single issues and text pages; the grid and archive use the full width.
-main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related {
+// Readable measure for single issues and text pages; wide pages (home grid, archive) use the full width.
+.page-layout:not(.page-wide) {
   margin-left: auto;
   margin-right: auto;
 }
 
 @media (min-width: 768px) {
-  main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related { max-width: 46rem; }
+  .page-layout:not(.page-wide) { max-width: 46rem; }
 }
 
 @media (min-width: 992px) {
-  main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related { max-width: 58rem; }
+  .page-layout:not(.page-wide) { max-width: 58rem; }
   .archive-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
 }
 
 @media (min-width: 1200px) {
-  main > .post-layout, main > article.post, main > article.page:not(.page-wide), main > aside.related { max-width: 68rem; }
+  .page-layout:not(.page-wide) { max-width: 68rem; }
 }
 
-// Breathing room between the navbar and the page content (all pages).
+// Breathing room between the title block and the page content (all pages).
 .container { padding-top: 2rem; }
 
-// Sticky footer: on short pages (e.g. /live while its feed loads) the content grows to push the footer to the bottom of the viewport.
+// Sticky footer: on short pages the content grows to push the footer to the bottom of the viewport.
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
 }
-body > .content { flex: 1 0 auto; }
+body > main { flex: 1 0 auto; }
 body > .site-footer { flex-shrink: 0; }
 
 // Class rules above set `display`, which would otherwise beat the hidden attribute.
@@ -380,19 +361,6 @@ img.emoji {
   p { margin: 0; }
 }
 
-// Native <dialog> used by the live page's link-description preview
-dialog.link-preview {
-  max-width: min(40rem, calc(100vw - 2rem));
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow);
-  &::backdrop { background: rgba(0, 0, 0, .45); }
-  p { margin: 0 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-}
-
 // Heading anchors on issue pages (added by assets/js/site.js)
 .heading-anchor {
   margin-left: .5rem;
@@ -418,10 +386,10 @@ dialog.link-preview {
   color: var(--muted);
   font-size: .85rem;
 }
-.post-head .filter-count { color: #e6d0f3; }
+.title-block .filter-count { color: #e6d0f3; }
 
-// Reading time / link count next to the date in the issue banner
-html body .post-head .post-stat {
+// Reading time / link count next to the date in the issue title block
+html body .title-block .post-stat {
   display: inline-flex;
   align-items: center;
   padding: .25rem .8rem;
@@ -449,79 +417,125 @@ $star-stripe: linear-gradient(90deg, #f5a623, #f8e71c, #7ed321, #50e3c2, #bd10e0
 // 160px tile of scattered five-pointed stars (colors URL-encoded: %23 is #).
 $star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f5a623' transform='translate(14 16) scale(1.5) rotate(15 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%2350e3c2' transform='translate(92 8) scale(1.1) rotate(-10 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f8e71c' transform='translate(58 52) scale(1.9) rotate(20 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23bd10e0' transform='translate(128 48) scale(1.3) rotate(-20 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23417505' transform='translate(10 86) scale(1) rotate(30 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%237ed321' transform='translate(84 96) scale(1.4) rotate(5 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f5a623' transform='translate(126 112) scale(1.7) rotate(-15 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23b8e986' transform='translate(40 124) scale(1.2) rotate(12 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23bd10e0' transform='translate(96 134) scale(.9) rotate(-8 10 10)'/%3E%3C/g%3E%3C/svg%3E");
 
-// ---------------------------------------------------------------- Hero
-.hero {
+// ---------------------------------------------------------------- Title block
+// Full-width banner directly under the navbar (_includes/title-block.html): title, subtitle,
+// action buttons and, on issues, the stats row and link filter. Same look in light and dark mode.
+// Left to right only: the navbar above uses it too, and at the join both show the same colour at every x.
+$banner-gradient: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
+
+.title-block {
   position: relative;
   overflow: hidden;
-  margin: 0 0 2rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border-radius: 20px;
   color: #f4e6fb;
-  background: linear-gradient(135deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
-  box-shadow: var(--shadow);
+  background: $banner-gradient;
 
   &:before {
     content: "";
     position: absolute;
     top: 0; right: 0; bottom: 0;
-    width: 65%;
+    width: 60%;
     background: $star-tile;
-    background-size: 140px;
-    opacity: .95;
+    background-size: 130px;
+    opacity: .9;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
     mask-image: linear-gradient(90deg, transparent, #000 70%);
+    pointer-events: none;
   }
 
-  > * { position: relative; }
-
-  h1 {
-    margin: 0 0 .5rem;
-    color: #fff;
-    font-size: clamp(2rem, 5vw, 3.4rem);
-    line-height: 1.05;
-    letter-spacing: -.03em;
-  }
-
-  p {
-    max-width: 34rem;
-    margin: 0 0 1.25rem;
-    font-size: clamp(1rem, 1.6vw, 1.2rem);
-    color: #e6d0f3;
+  // Star-colour stripe along the bottom edge (the footer has the same one on its top edge).
+  &:after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: $star-stripe;
+    pointer-events: none;
   }
 }
-.hero-actions {
+
+.title-block-inner {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter);
+}
+// No trailing gap under whichever element ends the block.
+.title-block .title-block-inner > :last-child { margin-bottom: 0; }
+
+.title-block .title-block-title {
+  margin: 0 0 .5rem;
+  color: #fff;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+.title-block .title-block-subtitle {
+  max-width: 38rem;
+  margin: 0 0 1.1rem;
+  color: #e6d0f3;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+// `hero: true` (home page): bigger title and subtitle.
+.title-block--hero {
+  .title-block-inner { padding-top: clamp(2rem, 6vw, 4rem); padding-bottom: clamp(2rem, 6vw, 4rem); }
+  .title-block-title { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.03em; }
+  .title-block-subtitle { max-width: 34rem; margin-bottom: 1.5rem; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+}
+
+// Issues: date, stats and socials row, then the filter box.
+.title-block-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin: 0 0 1.1rem;
+}
+.title-block .filter-box { margin: 0; }
+
+// Action buttons (front matter `actions`): outline pills, `primary` ones solid yellow.
+.title-actions {
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
-
-  a {
-    padding: .55rem 1.1rem;
-    border: 1px solid rgba(255, 255, 255, .45);
-    border-radius: 999px;
-    color: #fff;
-    font-weight: 600;
-    transition: background-color .15s, transform .15s;
-
-    &:hover { text-decoration: none; background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
-  }
-
-  a:nth-child(-n+2), a:nth-child(-n+2):visited {
-    border-color: #f8e71c;
-    background: #f8e71c;
-    color: #2b0a3d;
-    &:hover { background: #fff36b; }
-  }
 }
 
-// The generic `article a:hover` / `a:visited` colours (dark navy / brown) would otherwise win on hover,
-// so every state is pinned. The first two (yellow) buttons keep their dark text, the rest stay white.
-html body .hero .hero-actions {
+.title-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  transition: background-color .15s, transform .15s;
+
+  &:hover { text-decoration: none; background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
+}
+
+.title-action .icon { width: 1.1rem; height: 1.1rem; flex: none; }
+
+.title-action--primary, .title-action--primary:visited {
+  border-color: #f8e71c;
+  background: #f8e71c;
+  color: #2b0a3d;
+  &:hover { background: #fff36b; }
+}
+
+// The generic `a:visited` / `a:hover` colours would otherwise win, so every state is pinned.
+// Primary (yellow) buttons keep their dark text, the others stay white.
+html body .title-actions {
   a, a:visited, a:hover, a:focus, a:active { color: #fff; }
-  a:nth-child(-n+2), a:nth-child(-n+2):visited, a:nth-child(-n+2):hover, a:nth-child(-n+2):focus, a:nth-child(-n+2):active { color: #2b0a3d; }
+  a.title-action--primary, a.title-action--primary:visited, a.title-action--primary:hover,
+  a.title-action--primary:focus, a.title-action--primary:active { color: #2b0a3d; }
 }
 
 @media (max-width: 575px) {
-  .hero:before { width: 100%; opacity: .35; }
+  .title-block:before { width: 100%; opacity: .3; }
 }
 
 // ---------------------------------------------------------------- Cards
@@ -540,6 +554,73 @@ html body .hero .hero-actions {
 
   time:before { @include calendar-icon(var(--accent)); }
 
+}
+
+// ---------------------------------------------------------------- Navbar
+// Same gradient as the title block and no border or stripe, so the two read as one purple band.
+// Layout and behaviour are in _layout.scss; this is the colour layer.
+.masthead {
+  background: $banner-gradient;
+  border-bottom: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+// Only direct children of .nav-links are restyled, so the light search-results panel keeps its own colours.
+.masthead .masthead-title {
+  .brand { color: #fff; }
+  .brand-name span { color: #f8e71c; }
+
+  .brand-link, .nav-links > a, .nav-links > .night-toggle, .nav-links .nav-parent, .nav-links .nav-menu a {
+    color: #d9c2e8;
+
+    &:hover, &:focus { color: #fff; background: rgba(255, 255, 255, .14); }
+    &.active, &.active:visited { color: #fff; background: rgba(255, 255, 255, .16); }
+  }
+
+  .nav-item.open > .nav-parent,
+  .nav-item:hover > .nav-parent { color: #fff; background: rgba(255, 255, 255, .14); }
+
+  // Dropdown menus match the bar.
+  .nav-menu {
+    border-color: rgba(255, 255, 255, .15);
+    background: #1f0a2e;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  }
+
+  // Search box: translucent field with the yellow focus ring used on the title block.
+  .nav-search input[type=search] {
+    border-color: rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+
+    &::placeholder { color: #b79bd0; }
+    &:focus { border-color: #f8e71c; box-shadow: 0 0 0 3px rgba(248, 231, 28, .35); }
+  }
+
+  // Podcast pill: solid yellow, as the primary buttons in the title block.
+  .nav-links > a.nav-cta, .nav-links > a.nav-cta:visited {
+    background: #f8e71c;
+    color: #2b0a3d;
+
+    &:hover, &:focus { background: #fff36b; color: #2b0a3d; filter: none; }
+  }
+
+  .nav-links > a.nav-rss:hover, .nav-links > a.nav-rss:focus { color: #f5a623; background: rgba(245, 166, 35, .2); }
+
+  // Hamburger button (below 992px): translucent circle like the icon buttons.
+  .nav-toggle {
+    border: 1px solid rgba(255, 255, 255, .45);
+    background: transparent;
+    color: #fff;
+
+    &:hover, &:focus { background: rgba(255, 255, 255, .14); }
+  }
+}
+
+// In the collapsed panel the dropdown menus are plain indented lists, not floating cards.
+@media (max-width: 991px) {
+  .masthead .masthead-title .nav-menu { border: 0; background: transparent; box-shadow: none; }
 }
 
 // ---------------------------------------------------------------- Footer
@@ -790,61 +871,8 @@ article .issue-actions a.btn-read:hover, article .issue-actions a.btn-read:focus
   filter: brightness(1.15);
 }
 
-// ---------------------------------------------------------------- Post header
-// Title, date, socials and filter sit in a full-bleed banner at the top of the issue card.
-#posts-content {
-  --card-pad-x: 1.5rem;
-  --card-pad-top: 1.5rem;
-}
-
-@media (max-width: 575px) {
-  #posts-content { --card-pad-x: .75rem; --card-pad-top: 1rem; }
-}
-
-.post-head {
-  position: relative;
-  overflow: hidden;
-  margin: 0 0 1.75rem;
-  padding: clamp(1.25rem, 3vw, 2rem) var(--card-pad-x, 1.5rem);
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
-  color: #f4e6fb;
-
-  &:before {
-    content: "";
-    position: absolute;
-    top: 0; right: 0; bottom: 0;
-    width: 55%;
-    background: $star-tile;
-    background-size: 120px;
-    opacity: .8;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 75%);
-    mask-image: linear-gradient(90deg, transparent, #000 75%);
-    pointer-events: none;
-  }
-
-  > * { position: relative; }
-
-  .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .75rem 1rem;
-    margin: 0 0 1.1rem;
-  }
-
-  .filter-box { margin: 0; }
-}
-
-html body .post-head .post-title {
-  margin: 0 0 .75rem;
-  color: #fff;
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
-  line-height: 1.15;
-  letter-spacing: -.02em;
-}
-
-html body .post-head .post-date {
+// ---------------------------------------------------------------- Title block: issue controls
+html body .title-block .post-date {
   display: inline-flex;
   align-items: center;
   margin: 0;
@@ -858,13 +886,7 @@ html body .post-head .post-date {
   &:before { @include calendar-icon(currentColor, .95em, .4rem); }
 }
 
-// Inside the issue card the banner bleeds to the card edges.
-#posts-content .post-head {
-  margin: calc(-1 * var(--card-pad-top)) calc(-1 * var(--card-pad-x)) 1.75rem;
-  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
-}
-
-.post-head .post-socials { display: inline-flex; gap: .4rem; }
+.title-block .post-socials { display: inline-flex; gap: .4rem; }
 
 // "Link copied" bubble for the copy-link button (class set by the click handler in site.js).
 .post-socials .copy-link-btn {
@@ -885,7 +907,7 @@ html body .post-head .post-date {
 }
 
 // Socials on the dark banner: translucent circles, filled on hover.
-html .post-head .icon-btn, html .post-head a.icon-btn:visited {
+html .title-block .icon-btn, html .title-block a.icon-btn:visited {
   border-color: rgba(255, 255, 255, .45);
   background: transparent;
   color: #fff;
@@ -894,9 +916,9 @@ html .post-head .icon-btn, html .post-head a.icon-btn:visited {
 }
 
 // Liked star on the dark banner: the brand yellow so it stays visible.
-html .post-head .like-btn.liked:not(:hover):not(:focus) { border-color: #f8e71c; color: #f8e71c; }
+html .title-block .like-btn.liked:not(:hover):not(:focus) { border-color: #f8e71c; color: #f8e71c; }
 
-html body .post-head .title-filter {
+html body .title-block .title-filter {
   display: block;
   width: 100%;
   max-width: 28rem;
@@ -921,9 +943,7 @@ html body .post-head .title-filter {
 // Below that: a floating "Contents" button that opens the same card as a popover.
 // The list is filled in by _includes/toc.html.
 
-.post-main { min-width: 0; }
-
-#posts-content h2, #posts-content h3 { scroll-margin-top: 5rem; }
+#posts-content h2, #posts-content h3 { scroll-margin-top: 6rem; }
 
 // ---- popover (default, < 1200px)
 .page-toc {
@@ -965,10 +985,6 @@ html body .post-head .title-filter {
 // ---- the card
 .toc-card {
   padding: 1rem 1rem .75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .toc-head {
@@ -1026,7 +1042,7 @@ html .toc-list .toc-sub a { padding-left: 1.5rem; font-size: .82rem; }
 
 // ---- sidebar layout from 992px up: two columns with a sticky card
 @media (min-width: 992px) {
-  main > .post-layout {
+  .page-layout.has-toc {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 14rem;
     gap: 1.5rem;
@@ -1036,7 +1052,7 @@ html .toc-list .toc-sub a { padding-left: 1.5rem; font-size: .82rem; }
 
   .page-toc {
     position: sticky;
-    top: 5.5rem;
+    top: 6rem;
     right: auto;
     bottom: auto;
     z-index: auto;
@@ -1050,7 +1066,7 @@ html .toc-list .toc-sub a { padding-left: 1.5rem; font-size: .82rem; }
 
 // ---- 1200px up: wider card and gap (width is capped by .container / --page-max)
 @media (min-width: 1200px) {
-  main > .post-layout {
+  .page-layout.has-toc {
     grid-template-columns: minmax(0, 1fr) 16rem;
     gap: 2rem;
   }

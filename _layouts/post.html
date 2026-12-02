@@ -1,58 +1,18 @@
 ---
-layout: default
+layout: page
 ---
 
-<div class="post-layout">
-<div class="post-main">
-<article id='posts-content' class="post post-detail-{{ page.id | replace: '/', '' }}">
-  <header class="post-head">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <p class="added-hostname post-meta"><time datetime="{{ page.date | date_to_xmlschema }}" class="post-date">{{ page.date | date_to_string }}</time>
-    {% assign issue_words = content | strip_html | number_of_words %}
-    {% assign issue_minutes = issue_words | plus: 219 | divided_by: 220 %}
-    {% assign issue_links = content | split: '<li>' | size | minus: 1 %}
-    <span class="post-stat">{{ issue_minutes }} min read</span>
-    <span class="post-stat">{{ issue_links }} links</span>
-    {% include social-button.html %}
-    </p>
-    <form class="filter-box">
-    <input name="query" placeholder="Type to filter links" class="input-box title-filter" aria-label="Filter links">
-    </form>
-  </header>
-  {{ content }}
-
-
-  <!--<p><small id="page_view">&nbsp;</small></p>-->
-  <nav class="pagination pagination-post" aria-label="Pagination">
-  {% if page.next.url %}
-    <a class="pagination-item newer" rel="prev" href="{{ page.next.url }}"><small>&lsaquo; Newer</small>{{ page.next.title | truncate: 48 }}</a>
-  {% else %}
-    <span class="pagination-item newer"><small>&lsaquo; Newer</small></span>
-  {% endif %}
-  {% if page.previous.url %}
-    <a id="next-page" class="pagination-item older" rel="next" href="{{ page.previous.url }}"><small>Older &rsaquo;</small>{{ page.previous.title | truncate: 48 }}</a>
-  {% else %}
-    <span class="pagination-item older"><small>Older &rsaquo;</small></span>
-  {% endif %}
-  </nav>
-</article>
-
-{% if site.related_posts != empty %}
-<aside class="related">
-  <h3>Related posts</h3>
-  <ul class="related-posts">
-    {% for post in site.related_posts limit:3 %}
-      <li>
-        <a href="{{ site.baseurl }}{{ post.url }}">
-          {{ post.title }}
-          <small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time></small>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-</aside>
+{{ content }}
+<!--page-body-end-->
+<nav class="pagination pagination-post" aria-label="Pagination">
+{% if page.next.url %}
+  <a class="pagination-item newer" rel="prev" href="{{ page.next.url }}"><small>&lsaquo; Newer</small>{{ page.next.title | truncate: 48 }}</a>
+{% else %}
+  <span class="pagination-item newer"><small>&lsaquo; Newer</small></span>
 {% endif %}
-</div>
-
-{% include toc.html %}
-</div>
+{% if page.previous.url %}
+  <a id="next-page" class="pagination-item older" rel="next" href="{{ page.previous.url }}"><small>Older &rsaquo;</small>{{ page.previous.title | truncate: 48 }}</a>
+{% else %}
+  <span class="pagination-item older"><small>Older &rsaquo;</small></span>
+{% endif %}
+</nav>

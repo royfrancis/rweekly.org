@@ -1,7 +1,7 @@
 {% comment %}
-  Floating table of contents for issue pages. The list is built client-side from the
+  Floating table of contents (issues, and pages with `toc: true`). The list is built client-side from the
   h2/h3 headings of #posts-content, so it follows whatever sections an issue has.
-  >= 1200px: sticky card beside the issue. Below: a floating "Contents" button + popover.
+  >= 992px: sticky card beside the content, below the title block. Below: a floating "Contents" button + popover.
 {% endcomment %}
 <aside class="page-toc" id="page-toc" aria-label="Table of contents" hidden>
   <div class="toc-card">

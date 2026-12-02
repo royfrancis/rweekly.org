@@ -1,4 +1,4 @@
-/* Floating table of contents for issue pages (markup: _includes/toc.html). */
+/* Floating table of contents for issues and pages with `toc: true` (markup: _includes/toc.html). */
 (function () {
   var article = document.getElementById('posts-content');
   var toc = document.getElementById('page-toc');
@@ -7,7 +7,7 @@
   if (!article || !toc || !list) return;
 
   var heads = Array.prototype.slice.call(article.querySelectorAll('h2, h3')).filter(function (h) {
-    return h.textContent.trim() && !h.closest('.post-head, blockquote, .pagination');
+    return h.textContent.trim() && !h.closest('blockquote, .pagination');
   });
   if (heads.length < 2) { toc.remove(); fab.remove(); return; }
 

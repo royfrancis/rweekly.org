@@ -47,7 +47,7 @@ wide: true
     <section class="about-card">
       <h2>Get involved</h2>
       <ul class="about-links">
-        <li><a href="https://rweekly.org/submit">Submit</a><span>Submit your links and scripts for R Weekly posts and podcasts.</span></li>
+        <li><a href="/submit">Submit</a><span>Submit your links and scripts for R Weekly posts and podcasts.</span></li>
         <li><a href="https://github.com/rweekly/rweekly.org/blob/gh-pages/draft.md">Pull requests</a><span>Update the draft post, and create a pull request.</span></li>
         <li><a href="/draft">Current draft</a><span>See what is lined up for the next post.</span></li>
       </ul>

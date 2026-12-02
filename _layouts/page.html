@@ -2,14 +2,28 @@
 layout: default
 ---
 
-<article class="page{% if page.wide %} page-wide{% endif %}">
-  {% if page.subtitle %}
-  <header class="post-head page-head">
-    <h1 class="page-title post-title">{{ page.title }}</h1>
-    <p class="page-subtitle">{{ page.subtitle }}</p>
-  </header>
-  {% else %}
-  <h1 class="page-title">{{ page.title }}</h1>
-  {% endif %}
-  {{ content }}
-</article>
+{% comment %}
+  Base layout for every page. Front matter it understands:
+    title, heading (H1 override), subtitle, actions (buttons, see _includes/title-block.html),
+    hero (larger title block, used by the home page), wide (full-width body),
+    toc (floating table of contents), body_class.
+  post and draft extend this layout; they are "issues" (link lists with a TOC and filter).
+{% endcomment %}
+{% assign is_issue = false %}
+{% if page.layout == 'post' or page.layout == 'draft' %}{% assign is_issue = true %}{% endif %}
+{% assign has_toc = page.toc %}
+{% if is_issue %}{% assign has_toc = true %}{% endif %}
+
+{% include title-block.html %}
+
+<div class="container content">
+  <div class="page-layout{% if page.wide %} page-wide{% endif %}{% if has_toc %} has-toc{% endif %}">
+    <div class="page-main">
+      <article class="page-body {% if is_issue %}post{% else %}page{% endif %}"{% if has_toc %} id="posts-content"{% endif %}>
+        {{ content }}
+      </article>
+      {% if page.layout == 'post' %}{% include related-posts.html %}{% endif %}
+    </div>
+    {% if has_toc %}{% include toc.html %}{% endif %}
+  </div>
+</div>

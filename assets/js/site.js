@@ -145,10 +145,6 @@ function gen_read_more_btn(){
       var night = document.documentElement.classList.contains('night');
       var t = document.querySelector('.night-toggle');
       if (t) t.setAttribute('aria-pressed', night ? 'true' : 'false');
-      // Browser chrome follows the chosen theme, not only the OS preference the <meta media> tags assume.
-      Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) {
-        m.setAttribute('content', night ? '#14171c' : '#fbfbfd');
-      });
     }
     document.addEventListener("DOMContentLoaded",function(){
       syncNightToggle();
@@ -303,7 +299,7 @@ for(var i = sid.length-1; i>=0; i--){
     if (!todo_box.classList.contains('added-events')){
         todo_box.classList.add('added-events');
         todo_box.addEventListener('change', function(e){
-            _paq.push(['trackEvent', 'filter-li', this.parentElement.querySelector('.post-title').innerText, this.querySelector(".input-box").value]);
+            _paq.push(['trackEvent', 'filter-li', this.parentElement.querySelector('.title-block-title').innerText, this.querySelector(".input-box").value]);
             }.bind(sid[i])
         );
     }
@@ -322,7 +318,7 @@ if(hash_regex.test(temp_url_hash)){
     var temp_query = decodeURIComponent(temp_url_hash.replace('#get-', ''));
     document.querySelector(".input-box").value = temp_query;
     (run_filter.bind(document.body.querySelector('.post')))(document.body);
-    _paq.push(['trackEvent', 'filter-li', document.querySelector('.post-title').innerText, temp_query]);
+    _paq.push(['trackEvent', 'filter-li', document.querySelector('.title-block-title').innerText, temp_query]);
 }
 });
 
@@ -424,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   var heads = Array.prototype.filter.call(article.querySelectorAll('h2, h3'), function (h) {
-    return h.id && !h.closest('.post-head, blockquote, .pagination');
+    return h.id && !h.closest('blockquote, .pagination');
   });
 
   // Issues jump from h1 straight to h3: expose them as level 2 to assistive tech.
@@ -520,9 +516,39 @@ document.addEventListener('click', function (e) {
   window.rweeklyLikes = { read: read, sync: sync };
 })();
 
+// ---- navbar hamburger (below 992px, see _layout.scss): the toggle adds .nav-open to the masthead.
+// Closes on outside click, Escape (focus returns to the toggle) and when the window grows past the breakpoint.
+// Registered before the dropdown handlers so an open dropdown gets the first Escape.
+// site.js loads in <head>, so the navbar is only looked up once the DOM is ready.
+document.addEventListener('DOMContentLoaded', function () {
+  var bar = document.querySelector('.masthead');
+  var btn = document.getElementById('nav-toggle');
+  if (!bar || !btn) return;
+  function setOpen(on, returnFocus) {
+    bar.classList.toggle('nav-open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on && returnFocus) btn.focus();
+  }
+  btn.addEventListener('click', function () { setOpen(!bar.classList.contains('nav-open')); });
+  document.addEventListener('click', function (e) {
+    if (bar.classList.contains('nav-open') && !bar.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !bar.classList.contains('nav-open')) return;
+    if (document.querySelector('.nav-item.open')) return;
+    setOpen(false, true);
+  });
+  var wide = window.matchMedia('(min-width: 992px)');
+  function onChange() { if (wide.matches) setOpen(false); }
+  if (wide.addEventListener) wide.addEventListener('change', onChange); else wide.addListener(onChange);
+  // search.js uses this so the "/" shortcut can reveal the search box inside the collapsed panel.
+  window.rweeklyNav = { reveal: function () { if (!wide.matches) setOpen(true); } };
+});
+
 // ---- navbar dropdowns: .nav-parent buttons toggle their .nav-item (hover also opens them on mouse devices, see _layout.scss).
 // Closes on outside click, Escape (focus returns to the button) and when focus leaves the group.
-(function () {
+// Runs on DOMContentLoaded: site.js loads in <head>, before the navbar exists.
+document.addEventListener('DOMContentLoaded', function () {
   var items = document.querySelectorAll('.nav-item');
   if (!items.length) return;
   function setOpen(item, on) {
@@ -551,4 +577,4 @@ document.addEventListener('click', function (e) {
       if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(item, false);
     });
   });
-})();
+});

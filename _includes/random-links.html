@@ -1,14 +1,12 @@
----
-layout: page
----
-
-{{ content }}
-
+{% comment %}
+  Six random links from the archive, filled in by assets/js/random.js.
+  Optional parameter: heading (shown above the grid).
+{% endcomment %}
 <section class="random" aria-label="Random links from the archive">
-  {% if page.random_heading %}<h2 class="random-heading">{{ page.random_heading }}</h2>{% endif %}
+  {% if include.heading %}<h2 class="random-heading">{{ include.heading }}</h2>{% endif %}
 
   <div id="random-content" class="issue-grid random-grid" data-post-max="{{ site.post_max }}" data-base="{{ site.baseurl }}" aria-busy="true">
-    {% for i in (1..5) %}<article class="issue-card random-skeleton" aria-hidden="true"><span class="sk sk-host"></span><span class="sk sk-title"></span><span class="sk sk-title sk-short"></span></article>
+    {% for i in (1..6) %}<article class="issue-card random-skeleton" aria-hidden="true"><span class="sk sk-host"></span><span class="sk sk-title"></span><span class="sk sk-title sk-short"></span></article>
     {% endfor %}
   </div>
 
@@ -18,7 +16,7 @@ layout: page
     <button id="random-button" type="button" class="cta" disabled>
       <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Shuffle</span>
     </button>
-    <p class="random-note">Spotted a dead link, or want to add a post? <a href="https://github.com/rweekly/rweekly.org/edit/gh-pages/draft.md">Edit the draft on GitHub</a>.</p>
+    <p class="random-note">Spotted a dead link? Get in touch on <a href="https://github.com/rweekly/rweekly.org/">GitHub</a>.</p>
   </div>
 </section>
 

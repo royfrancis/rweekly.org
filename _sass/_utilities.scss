@@ -37,8 +37,8 @@ main:focus { outline: 0; }
   outline-offset: 2px;
 }
 
-// On the dark purple banners / footer the plum ring would vanish: use the icon's yellow.
-.post-head :focus-visible, .hero :focus-visible, .site-footer :focus-visible {
+// On the dark purple navbar / title block / footer the plum ring would vanish: use the icon's yellow.
+.masthead :focus-visible, .title-block :focus-visible, .site-footer :focus-visible {
   outline-color: #f8e71c;
 }
 
@@ -71,23 +71,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
   html, html.night, html body, html.night body { background: #fff !important; color: #000 !important; }
 
   .masthead, .site-footer, .skip-link, .page-toc, .toc-fab, .pagination,
-  .filter-box, .post-socials, .post-stat, .heading-anchor, .icon-btn, .hero-actions,
+  .filter-box, .post-socials, .post-stat, .heading-anchor, .icon-btn, .title-actions,
   .related, .nav-search, .night-toggle, .support-rweekly { display: none !important; }
 
   .container { max-width: none; padding: 0; }
-  main > .post-layout { display: block !important; max-width: none !important; }
+  .page-layout { display: block !important; max-width: none !important; }
 
-  #posts-content, html.night #posts-content {
-    padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
-  }
-
-  // banner -> plain title block
-  .post-head, #posts-content .post-head {
-    margin: 0 0 1rem; padding: 0; border-radius: 0; background: none !important; color: #000 !important;
-    &:before { display: none; }
-  }
-  html body .post-head .post-title { color: #000; font-size: 1.8rem; }
-  html body .post-head .post-date { padding: 0; background: none; color: #444; }
+  // title block -> plain heading
+  .title-block { background: none !important; color: #000 !important; }
+  .title-block:before, .title-block:after { display: none; }
+  .title-block .title-block-inner { max-width: none; padding: 0 0 1rem; }
+  html body .title-block .title-block-title { color: #000; font-size: 1.8rem; }
+  html body .title-block .title-block-subtitle { color: #444; }
+  html body .title-block .post-date { padding: 0; background: none; color: #444; }
 
   .post h3 { margin-top: 1.25rem; border-left: 0; padding-left: 0; break-after: avoid; }
   .post li { padding: .15rem 0; break-inside: avoid; }

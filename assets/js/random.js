@@ -1,14 +1,14 @@
 /*
- * Random page and 404: shows five random links from the /json archive as cards (needs markdown.min.js).
+ * Random page and 404: shows six random links from the /json archive as cards (needs markdown.min.js).
  * The archive is split into files (/json/N.r, an array of {title, href, des?, img?}). Files are fetched at random
- * into a pool; "Shuffle" shows five links from the pool and tops it up in the background.
+ * into a pool; "Shuffle" shows six links from the pool and tops it up in the background.
  */
 (function () {
   var grid = document.getElementById('random-content');
   var button = document.getElementById('random-button');
   if (!grid || !button) return;
 
-  var SIZE = 5;
+  var SIZE = 6;
   var base = grid.getAttribute('data-base') || '';
   var postMax = parseInt(grid.getAttribute('data-post-max'), 10) || 1;
   var label = button.querySelector('span');

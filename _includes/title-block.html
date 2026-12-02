@@ -1,0 +1,48 @@
+{% comment %}
+  Full-width purple title block under the navbar (used by _layouts/page.html).
+  Front matter:
+    heading   H1 text; defaults to the page title
+    subtitle  line under the H1
+    hero      true = larger title and subtitle (home page)
+    actions   list of buttons: { text, url | latest: true, primary: true, icon: <sprite name> }
+              url starting with "/" gets site.baseurl; "latest: true" links to the newest post.
+  Issues (post, draft) also get the stats row and the link filter box.
+{% endcomment %}
+<section class="title-block title-block--{{ page.layout }}{% if page.hero %} title-block--hero{% endif %}">
+  <div class="title-block-inner">
+    <h1 class="title-block-title">{{ page.heading | default: page.title }}</h1>
+    {% if page.subtitle %}<p class="title-block-subtitle">{{ page.subtitle }}</p>{% endif %}
+
+    {% if page.layout == 'post' or page.layout == 'draft' %}
+    {% comment %} Stats cover the issue body only: post.html puts a marker before its prev/next nav. {% endcomment %}
+    {% assign issue_body = content | split: '<!--page-body-end-->' | first %}
+    {% assign issue_links = issue_body | split: '<li>' | size | minus: 1 %}
+    <p class="title-block-meta">
+      {% if page.layout == 'post' %}
+      {% assign issue_words = issue_body | strip_html | number_of_words %}
+      {% assign issue_minutes = issue_words | plus: 219 | divided_by: 220 %}
+      <time datetime="{{ page.date | date_to_xmlschema }}" class="post-date">{{ page.date | date_to_string }}</time>
+      <span class="post-stat">{{ issue_minutes }} min read</span>
+      <span class="post-stat">{{ issue_links }} links</span>
+      {% include social-button.html %}
+      {% else %}
+      <span class="post-stat">{{ issue_links }} links so far</span>
+      {% endif %}
+    </p>
+    <form class="filter-box">
+      <input name="query" class="title-filter input-box" placeholder="Type to filter links" aria-label="Filter links">
+    </form>
+    {% endif %}
+
+    {% if page.actions %}
+    <div class="title-actions">
+      {% for action in page.actions %}
+      {% if action.latest %}{% assign action_href = site.posts.first.url | prepend: site.baseurl %}
+      {% elsif action.url contains '//' %}{% assign action_href = action.url %}
+      {% else %}{% assign action_href = action.url | prepend: site.baseurl %}{% endif %}
+      <a class="title-action{% if action.primary %} title-action--primary{% endif %}" href="{{ action_href }}">{% if action.icon %}<svg class="icon" aria-hidden="true"><use href="#i-{{ action.icon }}"/></svg>{% endif %}{{ action.text }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

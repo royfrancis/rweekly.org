@@ -318,6 +318,7 @@
       var t = e.target;
       if (t && (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable)) return;
       e.preventDefault();
+      if (window.rweeklyNav) window.rweeklyNav.reveal();
       input.focus();
       input.select();
     });
