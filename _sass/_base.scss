@@ -393,6 +393,14 @@ code {
   color: var(--text);
   background-color: var(--code-bg);
   border-radius: 4px;
+  // A long unbroken identifier wraps instead of pushing the page sideways on narrow screens.
+  overflow-wrap: anywhere;
+}
+
+// Gist embeds (jekyll-gist) bring their own wide table: scroll inside the box, never the page.
+.gist {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 // Long code lines wrap instead of scrolling or overflowing.

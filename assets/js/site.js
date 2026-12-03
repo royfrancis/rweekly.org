@@ -119,7 +119,8 @@ function gen_read_more_btn(){
           shorturl = targetlink.hostname.replace(shortregex,"")
           newNode.innerHTML = ' (&nbsp;' + shorturl +'&nbsp;)&nbsp;';
           var parentelt = targetlink.parentElement;
-          if (!parentelt.classList.contains("added-hostname")){
+          // Only list items get the "( host )" label; a link inside a paragraph (author credit, intro text) reads as prose.
+          if (parentelt.tagName === 'LI' && !parentelt.classList.contains("added-hostname")){
               parentelt.classList.add("added-hostname");
               links[i].parentElement.appendChild(newNode);
           }

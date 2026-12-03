@@ -7,4 +7,11 @@ wide: true
 permalink: 404.html
 ---
 
-<p>{% include button.html text="Go to the home page" url="/" %}</p>
+<p>{% include button.html text="Go to the home page" url="/" %} {% include button.html text="Search" url="/search" style="outline" %}</p>
+
+<h2>Or start with the latest post</h2>
+
+<div class="issue-grid not-found-latest">
+  {% assign post = site.posts.first %}
+  {% include issue-card.html %}
+</div>
