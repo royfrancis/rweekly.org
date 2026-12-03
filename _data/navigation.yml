@@ -6,9 +6,9 @@ links:
   - title: Read
     links:
       - { title: Latest post, latest: true }
-      - { title: Liked,       url: /liked }
-      - { title: Random,      url: /random }
       - { title: Archive,     url: /archive }
+      - { title: Random,      url: /random }
+      - { title: Liked,       url: /liked }
   - title: Contribute
     links:
       - { title: Submit,      url: /submit }
@@ -36,7 +36,7 @@ footer:
       - { title: Archive,      url: /archive }
       - { title: Random,       url: /random }
       - { title: Liked,      url: /liked }
-      - { title: Search,     url: /search.html }
+      - { title: Search,     url: /search }
   - title: Contribute
     links:
       - { title: Submit a link,  url: /submit }

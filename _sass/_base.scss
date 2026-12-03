@@ -143,6 +143,14 @@ th {
   text-align: left;
 }
 
+// Markdown tables in a page or post: scroll sideways on a phone instead of widening the page.
+@media (max-width: 38em) {
+  .page-body > table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 tbody tr:nth-child(odd) td,
 tbody tr:nth-child(odd) th {
   background-color: var(--code-bg);

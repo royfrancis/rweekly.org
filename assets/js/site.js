@@ -117,7 +117,7 @@ function gen_read_more_btn(){
           var newNode = document.createElement('text');
           newNode.className += "tooltiptext";
           shorturl = targetlink.hostname.replace(shortregex,"")
-          newNode.innerHTML = '&nbsp;(&nbsp;' + shorturl +'&nbsp;)&nbsp;';
+          newNode.innerHTML = ' (&nbsp;' + shorturl +'&nbsp;)&nbsp;';
           var parentelt = targetlink.parentElement;
           if (!parentelt.classList.contains("added-hostname")){
               parentelt.classList.add("added-hostname");
@@ -225,12 +225,13 @@ console.log(`%c               ..     .
         +.. ..             :+....=
         .,...               .+...
 
-Join us! https://rweekly.org/about.html `, "font-family:monospace")
+Join us! ${new URL("../../about", document.currentScript ? document.currentScript.src : location.href).href} `, "font-family:monospace")
 
 // ---- link filter
 function run_filter(e){
     var reg_string = this.querySelector(".input-box").value;
-    window.location.hash = encodeURIComponent('get-' + reg_string);
+    // replaceState: no history entry per keystroke, and an empty filter leaves no stray "#get-" behind.
+    history.replaceState(null, '', reg_string ? '#' + encodeURIComponent('get-' + reg_string) : location.pathname + location.search);
     var regexp;
     try {
         regexp = new RegExp(reg_string, 'i');
@@ -288,7 +289,7 @@ for(var i = sid.length-1; i>=0; i--){
             e.preventDefault();
         });
 
-        sid[i].addEventListener('keyup', run_filter.bind(sid[i]));
+        sid[i].addEventListener('input', run_filter.bind(sid[i]));
     }
     if (!sid[i].querySelector('.filter-count')) {
         var live = document.createElement('span');

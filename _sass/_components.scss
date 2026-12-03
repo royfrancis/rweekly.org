@@ -131,6 +131,14 @@ article a:hover, article a:hover:visited { color: var(--heading); }
 // Width only: the iframe cannot scroll, so a max-height would cut the post off.
 .bluesky-embed { max-width: 550px !important; }
 
+// Social embeds (Mastodon, X, Bluesky): a little room above and below. !important because the embed scripts set margins inline.
+.mastodon-embed,
+.bluesky-embed,
+.twitter-tweet {
+  margin-top: .75rem !important;
+  margin-bottom: .75rem !important;
+}
+
 // Filter box
 .filter-box { margin: 0 0 1rem; }
 
@@ -260,7 +268,7 @@ article a:hover, article a:hover:visited { color: var(--heading); }
   }
 
   .issue-title {
-    margin: 0;
+    margin: .5rem 0;
     font-size: 1.1rem;
     line-height: 1.35;
 
@@ -512,7 +520,7 @@ $star-opacity: .6;
     -webkit-filter: blur(40px);
     filter: blur(40px);
     // Slightly see-through so a few stars still show faintly behind the text.
-    opacity: .85;
+    opacity: .90;
     pointer-events: none;
   }
 }
@@ -1027,6 +1035,15 @@ html body .title-block .title-filter {
 
   .icon { width: 1.1rem; height: 1.1rem; }
   &:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+  // Phones: a smaller button tucked into the corner hides less of the text beneath it.
+  @media (max-width: 38em) {
+    bottom: 1rem;
+    gap: .4rem;
+    padding: .45rem .8rem .45rem .65rem;
+    font-size: .8rem;
+    .icon { width: 1rem; height: 1rem; }
+  }
 }
 
 // ---- the card

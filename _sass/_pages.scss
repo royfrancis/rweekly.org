@@ -49,11 +49,10 @@ th[aria-sort="descending"] .feed-sort::after { content: "\2193"; opacity: 1; }
 th[aria-sort="ascending"] .feed-sort,
 th[aria-sort="descending"] .feed-sort { color: var(--accent); }
 
+// The host stays whole (it only breaks if it is wider than the screen); the long path may break anywhere.
 .feed-url {
-  overflow-wrap: anywhere;
-
-  .feed-host { font-weight: 600; }
-  .feed-path { color: var(--muted); }
+  .feed-host { font-weight: 600; overflow-wrap: break-word; }
+  .feed-path { color: var(--muted); overflow-wrap: anywhere; }
 }
 
 .feed-state {
