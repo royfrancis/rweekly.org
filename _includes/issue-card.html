@@ -3,7 +3,7 @@
   Highlights are cut out of the rendered post HTML (heading id starts with "highlight",
   covering Highlight / Highlights / "Highlight - ..."); issues without one show none.
 {% endcomment %}
-{% assign issue_url = post.url | prepend: site.url %}
+{% assign issue_url = post.url | relative_url | prepend: site.url %}
 {% assign share_url = issue_url | url_encode %}
 {% assign share_title = post.title | url_encode %}
 {% assign hl_parts = post.content | split: 'id="highlight' %}
@@ -35,8 +35,8 @@
       <a class="icon-btn" href="https://bsky.app/intent/compose?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg></a>
       <a class="icon-btn" href="https://mastodon.social/share?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share on Mastodon" title="Share on Mastodon"><svg class="icon" aria-hidden="true"><use href="#i-mastodon"/></svg></a>
       <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-      <a class="icon-btn" href="https://twitter.com/intent/tweet?text={{ share_title }}&amp;url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a>
+      <a class="icon-btn" href="https://x.com/intent/post?text={{ share_title }}&amp;url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share on X" title="Share on X"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a>
     </span>
-    <a class="btn-read" href="{{ site.baseurl }}{{ post.url }}">Read post</a>
+    {% include button.html text="Read post" url=post.url size="sm" %}
   </footer>
 </article>

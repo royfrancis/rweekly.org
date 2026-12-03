@@ -9,7 +9,7 @@ sitemap: false
 <div id="search-page" class="search-page">
   <form id="search-page-form" class="search-page-form" action="{{ site.baseurl }}/search.html" method="get" role="search">
     <input type="search" id="search-page-input" name="q" class="search-page-input" placeholder="Search packages, tutorials, topics&hellip;" aria-label="Search R Weekly" autocomplete="off">
-    <button type="submit" class="search-page-submit">Search</button>
+    {% include button.html text="Search" type="submit" class="search-page-submit" %}
   </form>
 
   <noscript>
@@ -35,7 +35,7 @@ sitemap: false
   <p id="search-page-status" class="search-page-status" role="status" aria-live="polite"></p>
 
   <ol id="search-page-list" class="sr-list"></ol>
-  <button type="button" id="search-page-more" class="sr-more" hidden>Show more</button>
+  {% include button.html text="Show more" id="search-page-more" class="sr-more" style="outline" hidden=true %}
 
   <div id="search-page-empty" class="sr-empty" hidden>
     <p>Nothing matched. Try fewer or shorter words, or check the spelling.</p>

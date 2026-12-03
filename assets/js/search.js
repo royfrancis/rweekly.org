@@ -17,6 +17,7 @@
   var DROPDOWN_MAX = 8;
   var PAGE_SIZE = 20;
   var KIND_LABEL = { i: 'Post', l: 'Link', p: 'Page' };
+  var BADGE_CLASS = { i: 'badge--filled', l: '', p: 'badge--muted' };
   var STOP = { a: 1, an: 1, the: 1, of: 1, and: 1, or: 1, in: 1, on: 1, to: 1, for: 1, with: 1, is: 1, are: 1 };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -53,7 +54,7 @@
   }
 
   function issueLabel(url) {
-    return url.replace(/^\//, '').replace(/\.html$/, '');
+    return url.replace(/^.*\//, '').replace(/\.html$/, '');
   }
 
   function processTerm(term) {
@@ -265,7 +266,7 @@
         var external = doc.k === 'l';
         html += '<a class="sr-item" role="option" id="sr-opt-' + i + '" href="' + esc(doc.u) + '"' +
           (external ? ' target="_blank" rel="noopener"' : '') + '>' +
-          '<span class="sr-badge sr-badge-' + doc.k + '">' + KIND_LABEL[doc.k] + '</span>' +
+          '<span class="badge ' + BADGE_CLASS[doc.k] + ' sr-badge">' + KIND_LABEL[doc.k] + '</span>' +
           '<span class="sr-main"><span class="sr-title">' + mark(doc.t, res.re) + '</span>' +
           '<span class="sr-meta">' + (metaLine(doc, false) || esc(doc.d.slice(0, 80))) + '</span></span></a>';
       });
@@ -423,7 +424,7 @@
       var doc = r.doc;
       var external = doc.k === 'l';
       var desc = doc.d ? '<p class="sr-desc">' + mark(doc.d, re) + '</p>' : '';
-      return '<li class="sr-result"><div class="sr-head"><span class="sr-badge sr-badge-' + doc.k + '">' + KIND_LABEL[doc.k] + '</span>' +
+      return '<li class="sr-result"><div class="sr-head"><span class="badge ' + BADGE_CLASS[doc.k] + ' sr-badge">' + KIND_LABEL[doc.k] + '</span>' +
         '<a class="sr-link" href="' + esc(doc.u) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + mark(doc.t, re) + '</a></div>' +
         desc + '<div class="sr-meta">' + metaLine(doc, true) + '</div></li>';
     }

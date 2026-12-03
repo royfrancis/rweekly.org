@@ -1,6 +1,6 @@
 <div class="footer-about">
-  <p><a href="https://www.r-project.org/">R</a> is a free software environment for statistical computing and graphics. <strong>R Weekly</strong> is openly developed <a href="https://github.com/rweekly/rweekly.org">on GitHub</a>. Send us <a href="https://rweekly.org/about.html#communication">feedback</a> or <a href="/submit">submit a link</a>.</p>
-  <p class="footer-note">This website uses <a href="/privacy">cookies</a>.</p>
+  <p><a href="https://www.r-project.org/">R</a> is a free software environment for statistical computing and graphics. <strong>R Weekly</strong> is openly developed <a href="https://github.com/rweekly/rweekly.org">on GitHub</a>. Send us <a href="https://rweekly.org/about.html#communication">feedback</a> or <a href="{{ '/submit' | relative_url }}">submit a link</a>.</p>
+  <p class="footer-note">This website uses <a href="{{ '/privacy' | relative_url }}">cookies</a>.</p>
 </div>
 
 <div class="footer-side">
@@ -17,7 +17,7 @@
         <input id="submit-email" placeholder="contact">
     </fieldset>
 
-    <button id="link-submit" type="submit">Submit</button>
+    {% include button.html text="Submit" id="link-submit" type="submit" dark=true %}
 </form>
   <div style="display: none;" id="dialog" class="form-status" role="status" aria-live="polite">
   <p></p>

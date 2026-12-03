@@ -128,7 +128,7 @@ th[aria-sort="descending"] .feed-sort { color: var(--accent); }
   background: var(--surface);
   box-shadow: var(--shadow);
 
-  h2 { margin: 0 0 .5rem; font-size: 1.15rem; letter-spacing: -.01em; }
+  h2 { margin: 0 0 .5rem; letter-spacing: -.01em; }
   p { margin: 0 0 .75rem; }
   p:last-child { margin-bottom: 0; }
 
@@ -137,20 +137,6 @@ th[aria-sort="descending"] .feed-sort { color: var(--accent); }
 
 .about-team,
 .about-options { grid-column: 1 / -1; }
-
-.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-
-.chip {
-  padding: .3rem .85rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text);
-  font-size: .9rem;
-  transition: border-color .15s, color .15s, background-color .15s;
-
-  &:hover, &:focus { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); text-decoration: none; }
-}
 
 .about-links {
   margin: 0;
@@ -252,10 +238,6 @@ html .status-pill, html .status-pill:visited {
 //
 // Builds on the About page cards (_about.scss); markup lives in submit.html.
 
-.submit {
-  .chip { cursor: default; }
-  .chip:hover { border-color: var(--border); background: var(--bg); color: var(--text); }
-}
 
 .submit-snippet {
   margin: 0 0 .75rem;
@@ -265,7 +247,7 @@ html .status-pill, html .status-pill:visited {
   border-radius: 8px;
   background: var(--bg);
   font-size: .85rem;
-  code { background: none; padding: 0; white-space: pre; }
+  code { background: none; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 
 .submit-notes, .submit-checks {
@@ -283,28 +265,104 @@ html .status-pill, html .status-pill:visited {
 
 .submit-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
-html .cta, html .cta:visited {
-  display: inline-block;
-  padding: .5rem 1.25rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-  text-align: center;
-
-  &:hover, &:focus { text-decoration: none; opacity: .9; }
-  &.cta-ghost { background: transparent; color: var(--accent); }
-  &.cta-ghost:hover, &.cta-ghost:focus { background: var(--accent-soft); opacity: 1; }
-}
-
 // --------------------------------------------------------------------------
 // Random
 // --------------------------------------------------------------------------
 
-// random.html and 404.html: six archive links as cards (the card look is .issue-card).
-.random-heading { margin: 2.5rem 0 0; }
+// random.html: six archive links as cards (the card look is .issue-card).
 .random-grid { margin-bottom: 1.5rem; }
+
+// Two-handle year slider: a pair of range inputs stacked on one track. The inputs themselves ignore the
+// pointer (only their thumbs take it), so either handle can be grabbed. random.js sets --from and --to
+// (0 to 1) for the filled part, and `.on-top` raises the first handle when both sit at the right end.
+.year-range {
+  --thumb: 1.25rem;
+  max-width: 28rem;
+  margin: 0 0 1.5rem;
+
+  .year-range-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-weight: 600;
+
+    output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  }
+
+  .year-range-track {
+    position: relative;
+    height: 2rem;
+
+    &:before, &:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 3px;
+    }
+    &:before { left: 0; right: 0; background: var(--border); }
+    &:after {
+      left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--from, 0));
+      right: calc(var(--thumb) / 2 + (100% - var(--thumb)) * (1 - var(--to, 1)));
+      background: var(--accent);
+    }
+  }
+
+  input[type=range] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: none;
+
+    &.on-top { z-index: 1; }
+
+    &::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+    &::-moz-range-track { height: 100%; background: transparent; }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: var(--thumb);
+      height: var(--thumb);
+      margin-top: calc((2rem - var(--thumb)) / 2);
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+      cursor: grab;
+      pointer-events: auto;
+    }
+    &::-moz-range-thumb {
+      width: calc(var(--thumb) - 4px);
+      height: calc(var(--thumb) - 4px);
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+      cursor: grab;
+      pointer-events: auto;
+    }
+    &:focus { outline: none; }
+    &:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accent-soft); }
+    &:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--accent), 0 0 0 5px var(--accent-soft); }
+  }
+
+  .year-range-ends {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
 
 .random-host {
   color: var(--muted);
@@ -318,17 +376,12 @@ html .cta, html .cta:visited {
 }
 
 .random-desc {
+  margin: 0;
   font-size: .95rem;
   line-height: 1.5;
-  p { margin: 0; }
 }
 
-.random-img {
-  margin: .25rem 0 0;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: none;
-}
+.random-from { margin: auto 0 0; color: var(--muted); font-size: .85rem; }
 
 .random-actions {
   display: flex;
@@ -336,16 +389,6 @@ html .cta, html .cta:visited {
   align-items: center;
   gap: .75rem 1.25rem;
 
-  // The Shuffle button is the shared .cta pill with an icon; it dims while links load.
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    cursor: pointer;
-
-    .icon { width: 1.1rem; height: 1.1rem; }
-    &[disabled] { opacity: .6; cursor: progress; }
-  }
 }
 
 .random-note { margin: 0; color: var(--muted); font-size: .9rem; }
@@ -392,19 +435,8 @@ html .cta, html .cta:visited {
 
 // ---- shared bits
 
-.sr-badge {
-  flex: none;
-  padding: .1rem .45rem;
-  border-radius: 999px;
-  font-size: .68rem;
-  font-weight: 700;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.sr-badge-i { background: var(--accent); color: var(--on-accent); }
-.sr-badge-p { background: var(--code-bg); color: var(--muted); }
+// Result-type badge (`.badge`): only its width is set here.
+.sr-badge { min-width: 2.9rem; justify-content: center; }
 
 mark {
   background: var(--accent-soft);
@@ -448,7 +480,7 @@ mark {
     text-decoration: none;
 
     &:hover, &.is-active { background: var(--accent-soft); text-decoration: none; }
-    .sr-badge { margin-top: .15rem; min-width: 2.9rem; text-align: center; }
+    .sr-badge { margin-top: .15rem; }
   }
   .sr-main { display: flex; flex-direction: column; min-width: 0; }
   .sr-title {
@@ -509,19 +541,6 @@ mark {
     box-shadow: 0 0 0 3px var(--accent-soft);
   }
 }
-.search-page-submit {
-  padding: .6rem 1.3rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-
-  &:hover, &:focus-visible { filter: brightness(1.12); }
-}
-
 .search-page-tools {
   display: flex;
   flex-wrap: wrap;
@@ -587,20 +606,12 @@ mark {
 .sr-desc { margin: .3rem 0 0; font-size: .92rem; color: var(--text); overflow-wrap: anywhere; }
 .sr-result .sr-meta { margin-top: .3rem; }
 
-.sr-more {
-  display: block;
+// "Show more" is a `.btn.btn--outline`; this is only its placement.
+html .sr-more {
+  display: flex;
   margin: 1rem auto;
-  padding: .5rem 1.4rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--accent);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
 
   &[hidden] { display: none; }
-  &:hover { border-color: var(--accent); }
 }
 .sr-empty { color: var(--muted); &[hidden] { display: none; } }
 

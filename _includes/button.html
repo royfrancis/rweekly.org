@@ -1,0 +1,32 @@
+{% comment %}
+  The site's pill button (styles: `.btn` in _sass/_components.scss). Filled by default.
+  Params:
+    text      label (required)
+    url       site-relative link ("/submit" gets site.baseurl); a URL with "//" is left alone and opens in a new tab
+    href      link used exactly as given (for callers that already built it); wins over url
+    style     "outline" for the quiet variant
+    size      "sm" for a smaller button (cards)
+    dark      true on the purple title block / footer (yellow filled, white outline)
+    icon      sprite id from _includes/icon-sprite.html without the `i-`
+    type      with no url/href a <button> is rendered: "button" (default) or "submit"
+    id, class extra id / classes;  disabled, hidden  true to set the attribute on a <button>
+  Example (in braces-percent tags): include button.html text="Submit a link" url="/submit" style="outline"
+  The output is a single line so the include is safe inside Markdown.
+{% endcomment %}
+{%- assign btn_class = 'btn' -%}
+{%- if include.style == 'outline' -%}{%- assign btn_class = btn_class | append: ' btn--outline' -%}{%- endif -%}
+{%- if include.size == 'sm' -%}{%- assign btn_class = btn_class | append: ' btn--sm' -%}{%- endif -%}
+{%- if include.dark -%}{%- assign btn_class = btn_class | append: ' btn--on-dark' -%}{%- endif -%}
+{%- if include.class -%}{%- assign btn_class = btn_class | append: ' ' | append: include.class -%}{%- endif -%}
+{%- assign btn_href = include.href -%}
+{%- assign btn_external = false -%}
+{%- if btn_href == nil and include.url -%}
+  {%- if include.url contains '//' -%}{%- assign btn_href = include.url -%}{%- assign btn_external = true -%}
+  {%- else -%}{%- assign btn_href = include.url | prepend: site.baseurl -%}{%- endif -%}
+{%- endif -%}
+{%- capture btn_inner -%}{%- if include.icon -%}<svg class="icon" aria-hidden="true"><use href="#i-{{ include.icon }}"/></svg>{%- endif -%}<span>{{ include.text }}</span>{%- endcapture -%}
+{%- if btn_href -%}
+<a class="{{ btn_class }}"{% if include.id %} id="{{ include.id }}"{% endif %} href="{{ btn_href }}"{% if btn_external %} target="_blank" rel="noopener"{% endif %}>{{ btn_inner }}</a>
+{%- else -%}
+<button class="{{ btn_class }}" type="{{ include.type | default: 'button' }}"{% if include.id %} id="{{ include.id }}"{% endif %}{% if include.disabled %} disabled{% endif %}{% if include.hidden %} hidden{% endif %}>{{ btn_inner }}</button>
+{%- endif -%}

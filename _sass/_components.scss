@@ -111,15 +111,15 @@ body {
   line-height: 1.6;
 }
 
-h1 { font-size: 1.9rem; letter-spacing: -.02em; }
+h1 { letter-spacing: -.02em; }
 
 button, input, select, textarea { font-family: inherit; }
-h2 { font-size: 1.5rem; letter-spacing: -.01em; }
+h2 { letter-spacing: -.01em; }
 
 // Links
 a { color: var(--accent); }
 a:visited { color: var(--accent); }
-.post li a:visited, .page li a:visited { color: var(--visited); }
+.page-body li a:visited { color: var(--visited); }
 a:hover, a:focus { text-decoration: underline; text-underline-offset: 2px; }
 article a:hover, article a:hover:visited { color: var(--heading); }
 
@@ -127,24 +127,9 @@ article a:hover, article a:hover:visited { color: var(--heading); }
 .page-main { min-width: 0; }
 .page-body { margin-bottom: 2rem; }
 
-// Section headings inside an issue get an accent bar
-.post h3 {
-  margin-top: 2.25rem;
-  padding-left: .75rem;
-  border-left: 4px solid var(--accent);
-  font-size: 1.2rem;
-}
-
-// Link rows
-.post ul { list-style: none; padding-left: 0; }
-.post li {
-  padding: .5rem .75rem;
-  border-radius: 8px;
-  transition: background-color .15s;
-}
-.post li + li { margin-top: .15rem; }
-.post li:hover { background: var(--accent-soft); }
-.post li ul { margin-top: .5rem; margin-bottom: 0; }
+// Bluesky embeds: the embed script sets an inline max-width of 600px on its wrapper, so the cap needs !important.
+// Width only: the iframe cannot scroll, so a max-height would cut the post off.
+.bluesky-embed { max-width: 550px !important; }
 
 // Filter box
 .filter-box { margin: 0 0 1rem; }
@@ -204,7 +189,7 @@ article a:hover, article a:hover:visited { color: var(--heading); }
   padding: 1rem 0;
   color: var(--muted);
 
-  h2 { margin: 0 0 .5rem; color: var(--heading); font-size: 1.1rem; }
+  h2 { margin: 0 0 .5rem; color: var(--heading); }
   p { margin: 0 0 .75rem; }
   .icon-inline { display: inline-block; vertical-align: -.2em; fill: none; color: var(--accent); }
 }
@@ -388,16 +373,54 @@ img.emoji {
 }
 .title-block .filter-count { color: #e6d0f3; }
 
-// Reading time / link count next to the date in the issue title block
-html body .title-block .post-stat {
+// ---------------------------------------------------------------- Badges
+// The small pill label of the site: a soft accent tint by default, `.badge--filled` (solid), `--muted`
+// (grey) and `--outline` as variants, `--lg` for a larger sentence-case size and `--on-dark` on the
+// purple title block. Markup comes from _includes/badge.html (search.js builds the same classes).
+.badge {
   display: inline-flex;
   align-items: center;
-  padding: .25rem .8rem;
+  flex: none;
+  gap: .3rem;
+  padding: .15rem .6rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .08);
-  color: #f0e1fa;
-  font-size: .85rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  .icon { width: 1em; height: 1em; flex: none; }
 }
+.badge--filled { background: var(--accent); color: var(--on-accent); }
+.badge--muted { background: var(--code-bg); color: var(--muted); }
+.badge--outline { border-color: var(--border); background: var(--bg); color: var(--text); }
+.badge--lg {
+  padding: .25rem .85rem;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+// Link badges tint on hover like the other interactive pills.
+a.badge { transition: border-color .15s, background-color .15s, color .15s; }
+html a.badge--outline, html a.badge--outline:visited { color: var(--text); }
+html a.badge:hover, html a.badge:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+.badge--date:before { @include calendar-icon(currentColor, .95em, .4rem); }
+// Over the purple title block: a translucent white pill, brighter when filled.
+.badge--on-dark { border-color: transparent; background: rgba(255, 255, 255, .08); color: #f0e1fa; }
+.badge--on-dark.badge--filled { background: rgba(255, 255, 255, .14); color: #fff; }
+// `.badge-row` lays several badges out in a wrapping row.
+.badge-row { display: flex; flex-wrap: wrap; gap: .4rem; }
 
 // --------------------------------------------------------------------------
 // Brand layer
@@ -423,6 +446,10 @@ $star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 // Left to right only: the navbar above uses it too, and at the join both show the same colour at every x.
 $banner-gradient: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
 
+// Star field brightness. The stars cover the whole block evenly; legibility comes from the
+// feathered backing behind the content (.title-block-content:before), not from fading the stars.
+$star-opacity: .6;
+
 .title-block {
   position: relative;
   overflow: hidden;
@@ -432,13 +459,10 @@ $banner-gradient: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
   &:before {
     content: "";
     position: absolute;
-    top: 0; right: 0; bottom: 0;
-    width: 60%;
+    top: 0; right: 0; bottom: 0; left: 0;
     background: $star-tile;
     background-size: 130px;
-    opacity: .9;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%);
-    mask-image: linear-gradient(90deg, transparent, #000 70%);
+    opacity: $star-opacity;
     pointer-events: none;
   }
 
@@ -456,13 +480,44 @@ $banner-gradient: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
 }
 
 .title-block-inner {
+  // Viewport x of the content's left edge (the inner box is centred, max-width, with a gutter on each side).
+  --content-left: calc(max(0px, (100vw - var(--page-max)) / 2) + var(--gutter));
   position: relative;
   max-width: var(--page-max);
   margin: 0 auto;
   padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter);
 }
+
+// The content shrinks to its own width, so the backing below is exactly as big as the content and
+// grows with it (a long subtitle, the filter box or extra buttons). `isolation` keeps the backing
+// above the star field but below the text.
+.title-block-content {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+
+  // Feathered backing that hides the stars behind the content. It paints the same gradient as the
+  // block, aligned to the viewport, so it never shows as a patch or as a seam against the navbar above.
+  // The backing reaches well past the content (7rem sideways, 4rem up and down) and is blurred by 40px, so
+  // the edge fades over a wide zone and the text, which sits more than one blur radius inside, is fully backed.
+  &:before {
+    content: "";
+    position: absolute;
+    top: -4rem; bottom: -4rem; left: -7rem; right: -7rem;
+    z-index: -1;
+    background: $banner-gradient;
+    background-size: 100vw 100%;
+    background-position: calc(7rem - var(--content-left)) 0;
+    -webkit-filter: blur(40px);
+    filter: blur(40px);
+    // Slightly see-through so a few stars still show faintly behind the text.
+    opacity: .85;
+    pointer-events: none;
+  }
+}
 // No trailing gap under whichever element ends the block.
-.title-block .title-block-inner > :last-child { margin-bottom: 0; }
+.title-block .title-block-content > :last-child { margin-bottom: 0; }
 
 .title-block .title-block-title {
   margin: 0 0 .5rem;
@@ -494,48 +549,82 @@ $banner-gradient: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
   gap: .75rem 1rem;
   margin: 0 0 1.1rem;
 }
-.title-block .filter-box { margin: 0; }
+// An explicit width: a percentage width would collapse inside the shrink-to-fit .title-block-content.
+.title-block .filter-box { width: 28rem; max-width: 100%; margin: 0; }
 
-// Action buttons (front matter `actions`): outline pills, `primary` ones solid yellow.
+// Action buttons in the title block (front matter `actions`, see _includes/title-block.html).
 .title-actions {
   display: flex;
   flex-wrap: wrap;
   gap: .6rem;
 }
 
-.title-action {
+// ---------------------------------------------------------------- Buttons
+// `.btn-row` lays a few buttons out in a wrapping row.
+.btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+
+// The one pill button of the site: filled by default, `.btn--outline` for the quiet alternative,
+// `.btn--sm` for cards and `.btn--on-dark` on the purple title block and footer. Markup comes from
+// _includes/button.html. The `html` prefix and pinned states keep the generic `a:visited` / `a:hover`
+// colours from winning.
+html .btn, html .btn:visited {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: .45rem;
-  padding: .55rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, .45);
+  padding: .5rem 1.25rem;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
   font-weight: 600;
-  transition: background-color .15s, transform .15s;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: filter .15s, background-color .15s;
 
-  &:hover { text-decoration: none; background: rgba(255, 255, 255, .16); transform: translateY(-1px); }
+  .icon { width: 1.1rem; height: 1.1rem; flex: none; }
+}
+html .btn:hover, html .btn:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  filter: brightness(1.12);
+}
+html .btn[disabled] { opacity: .6; cursor: progress; filter: none; }
+
+html .btn.btn--outline, html .btn.btn--outline:visited {
+  background: transparent;
+  color: var(--accent);
+}
+html .btn.btn--outline:hover, html .btn.btn--outline:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  filter: none;
 }
 
-.title-action .icon { width: 1.1rem; height: 1.1rem; flex: none; }
+html .btn.btn--sm { padding: .4rem 1rem; font-size: .85rem; }
 
-.title-action--primary, .title-action--primary:visited {
+// On the dark purple surfaces: yellow when filled, white when outlined.
+html .btn.btn--on-dark, html .btn.btn--on-dark:visited {
   border-color: #f8e71c;
   background: #f8e71c;
   color: #2b0a3d;
-  &:hover { background: #fff36b; }
 }
-
-// The generic `a:visited` / `a:hover` colours would otherwise win, so every state is pinned.
-// Primary (yellow) buttons keep their dark text, the others stay white.
-html body .title-actions {
-  a, a:visited, a:hover, a:focus, a:active { color: #fff; }
-  a.title-action--primary, a.title-action--primary:visited, a.title-action--primary:hover,
-  a.title-action--primary:focus, a.title-action--primary:active { color: #2b0a3d; }
+html .btn.btn--on-dark:hover, html .btn.btn--on-dark:focus-visible {
+  background: #fff36b;
+  color: #2b0a3d;
+  filter: none;
 }
-
-@media (max-width: 575px) {
-  .title-block:before { width: 100%; opacity: .3; }
+html .btn.btn--on-dark.btn--outline, html .btn.btn--on-dark.btn--outline:visited {
+  border-color: rgba(255, 255, 255, .45);
+  background: transparent;
+  color: #fff;
+}
+html .btn.btn--on-dark.btn--outline:hover, html .btn.btn--on-dark.btn--outline:focus-visible {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
 }
 
 // ---------------------------------------------------------------- Cards
@@ -719,7 +808,7 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
 }
 
 .footer-feedback {
-  h4 { margin: 0 0 .5rem; font-size: 1.05rem; font-style: normal; }
+  h4 { margin: 0 0 .5rem; font-style: normal; }
   .rating { margin: 0 0 .5rem; color: #f8e71c; font-size: 28px; line-height: 1; }
   #res-text { margin: 0 0 .75rem; color: #f8e71c; }
 
@@ -743,18 +832,6 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
   }
   textarea { min-height: 5.5rem; resize: vertical; }
 
-  button {
-    width: auto;
-    padding: .55rem 1.25rem;
-    border: 0;
-    border-radius: 999px;
-    background: #f8e71c;
-    color: #2b0a3d;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    &:hover { background: #fff36b; }
-  }
 }
 
 .footer-copy {
@@ -853,39 +930,9 @@ body.no-likes:not(.page-liked) .like-btn { display: none; }
   }
 }
 
-article .issue-actions a.btn-read, article .issue-actions a.btn-read:visited {
-  margin-left: auto;
-  padding: .4rem 1rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: .85rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition: filter .15s, transform .15s;
-}
-article .issue-actions a.btn-read:hover, article .issue-actions a.btn-read:focus {
-  color: var(--on-accent);
-  text-decoration: none;
-  filter: brightness(1.15);
-}
+.issue-actions .btn { margin-left: auto; white-space: nowrap; }
 
 // ---------------------------------------------------------------- Title block: issue controls
-html body .title-block .post-date {
-  display: inline-flex;
-  align-items: center;
-  margin: 0;
-  padding: .25rem .85rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .14);
-  color: #fff;
-  font-size: .85rem;
-  font-weight: 600;
-
-  &:before { @include calendar-icon(currentColor, .95em, .4rem); }
-}
-
 .title-block .post-socials { display: inline-flex; gap: .4rem; }
 
 // "Link copied" bubble for the copy-link button (class set by the click handler in site.js).
@@ -985,6 +1032,8 @@ html body .title-block .title-filter {
 // ---- the card
 .toc-card {
   padding: 1rem 1rem .75rem;
+  background-color: var(--bg);
+  border-radius: 8px;
 }
 
 .toc-head {

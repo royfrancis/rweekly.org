@@ -47,7 +47,9 @@
     art.appendChild(h);
 
     var actions = el('footer', 'issue-actions');
-    var read = el('a', 'btn-read', 'Read post');
+    var read = el('a', 'btn btn--sm');
+    var readText = el('span', '', 'Read post');
+    read.appendChild(readText);
     read.href = url;
     actions.appendChild(read);
     art.appendChild(actions);
