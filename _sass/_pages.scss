@@ -226,7 +226,8 @@ html .status-pill, html .status-pill:visited {
   font-weight: 700;
   text-align: center;
 
-  &:hover { background: var(--accent); color: var(--on-accent); text-decoration: none; }
+  &:hover, &:focus-visible { background: var(--accent); color: var(--on-accent); text-decoration: none; }
+  &:active { background: var(--accent); color: var(--on-accent); filter: brightness(.94); }
 }
 
 // --------------------------------------------------------------------------

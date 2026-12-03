@@ -635,6 +635,10 @@ Without `url` the include renders a real `<button>` (`type` is `button` or `subm
 
 <div class="btn-row" style="padding: 1rem; border-radius: 8px; background: linear-gradient(90deg, #240a35, #5a1380);">{% include button.html text="Filled on dark" url="/" dark=true %} {% include button.html text="Outlined on dark" url="/" dark=true style="outline" %}</div>
 
+### States
+
+Every variant defines hover, keyboard focus (`:focus-visible`), pressed (`:active`) and, for `<button>`, disabled. A visited link button takes a muted tone (the `--visited` purple, a dull khaki on the yellow dark-surface buttons), and hover, focus and press switch back to the full colour, so the two states differ. Fragment links such as "Back to top" are not marked visited. Visited cannot be forced in static HTML: click the "Filled button" above, then compare it with the others.
+
 ## Badges
 
 Badges are small pill labels from one template, `_includes/badge.html`. The default is a soft accent tint.

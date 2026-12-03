@@ -119,9 +119,11 @@ h2 { letter-spacing: -.01em; }
 // Links
 a { color: var(--accent); }
 a:visited { color: var(--accent); }
-.page-body li a:visited { color: var(--visited); }
+// Buttons, pills and badges set their own colours for every state; `:where()` keeps them out of these
+// two rules without adding any specificity.
+.page-body li a:not(:where(.btn, .status-pill, .badge)):visited { color: var(--visited); }
 a:hover, a:focus { text-decoration: underline; text-underline-offset: 2px; }
-article a:hover, article a:hover:visited { color: var(--heading); }
+article a:not(:where(.btn, .status-pill, .badge)):hover { color: var(--heading); }
 
 // Page body: issues, text pages and the home grid share it; the title block sits above.
 .page-main { min-width: 0; }
@@ -579,6 +581,12 @@ $star-opacity: .6;
 // `.btn--sm` for cards and `.btn--on-dark` on the purple title block and footer. Markup comes from
 // _includes/button.html. The `html` prefix and pinned states keep the generic `a:visited` / `a:hover`
 // colours from winning.
+// States. A visited link keeps its shape but takes a muted tone (the same `--visited` as text links,
+// a dull khaki on the yellow buttons); hover, focus and press snap back to the full colour, so a
+// visited button is never mistaken for a hovered one. Browsers only honour plain opaque colours
+// inside `:visited`, so the hover and press rules never name it: they win on specificity instead
+// (`:is(a, button)` counts as an element, like the `a.btn` in the visited rules). Fragment links such
+// as "Back to top" are not visited pages and keep the normal colours.
 html .btn, html .btn:visited {
   display: inline-flex;
   align-items: center;
@@ -598,23 +606,35 @@ html .btn, html .btn:visited {
 
   .icon { width: 1.1rem; height: 1.1rem; flex: none; }
 }
-html .btn:hover, html .btn:focus-visible {
+html a.btn:where(:not([href^="#"])):visited {
+  border-color: var(--visited);
+  background-color: var(--visited);
+}
+html :is(a, button).btn:hover, html :is(a, button).btn:focus-visible {
+  border-color: var(--accent);
   background: var(--accent);
   color: var(--on-accent);
   text-decoration: none;
   filter: brightness(1.12);
 }
-html .btn[disabled] { opacity: .6; cursor: progress; filter: none; }
+html :is(a, button).btn:active { filter: brightness(.94); }
+html .btn[disabled], html .btn[disabled]:hover, html .btn[disabled]:active { opacity: .6; cursor: progress; filter: none; }
 
 html .btn.btn--outline, html .btn.btn--outline:visited {
   background: transparent;
   color: var(--accent);
 }
-html .btn.btn--outline:hover, html .btn.btn--outline:focus-visible {
+html a.btn.btn--outline:where(:not([href^="#"])):visited {
+  border-color: var(--visited);
+  color: var(--visited);
+}
+html :is(a, button).btn.btn--outline:hover, html :is(a, button).btn.btn--outline:focus-visible {
+  border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
   filter: none;
 }
+html :is(a, button).btn.btn--outline:active { background: var(--accent-soft); filter: brightness(.92); }
 
 html .btn.btn--sm { padding: .4rem 1rem; font-size: .85rem; }
 
@@ -624,19 +644,36 @@ html .btn.btn--on-dark, html .btn.btn--on-dark:visited {
   background: #f8e71c;
   color: #2b0a3d;
 }
-html .btn.btn--on-dark:hover, html .btn.btn--on-dark:focus-visible {
+html a.btn.btn--on-dark:where(:not([href^="#"])):visited {
+  border-color: #d6cc6e;
+  background-color: #d6cc6e;
+}
+html :is(a, button).btn.btn--on-dark:hover, html :is(a, button).btn.btn--on-dark:focus-visible {
+  border-color: #f8e71c;
   background: #fff36b;
   color: #2b0a3d;
   filter: none;
 }
+html :is(a, button).btn.btn--on-dark:active { border-color: #f8e71c; background: #e6d62a; color: #2b0a3d; }
 html .btn.btn--on-dark.btn--outline, html .btn.btn--on-dark.btn--outline:visited {
   border-color: rgba(255, 255, 255, .45);
   background: transparent;
   color: #fff;
 }
-html .btn.btn--on-dark.btn--outline:hover, html .btn.btn--on-dark.btn--outline:focus-visible {
+html a.btn.btn--on-dark.btn--outline:where(:not([href^="#"])):visited {
+  border-color: #9a7bb3;
+  color: #d9c2e8;
+}
+html :is(a, button).btn.btn--on-dark.btn--outline:hover, html :is(a, button).btn.btn--on-dark.btn--outline:focus-visible {
+  border-color: rgba(255, 255, 255, .45);
   background: rgba(255, 255, 255, .16);
   color: #fff;
+}
+html :is(a, button).btn.btn--on-dark.btn--outline:active {
+  border-color: rgba(255, 255, 255, .45);
+  background: rgba(255, 255, 255, .24);
+  color: #fff;
+  filter: none;
 }
 
 // ---------------------------------------------------------------- Cards
@@ -706,6 +743,8 @@ html .btn.btn--on-dark.btn--outline:hover, html .btn.btn--on-dark.btn--outline:f
 
     &:hover, &:focus { background: #fff36b; color: #2b0a3d; filter: none; }
   }
+  // Visited: the dull yellow of the visited `.btn--on-dark`; the hover above still wins.
+  .nav-links > a.nav-cta:visited { background: #d6cc6e; }
 
   .nav-links > a.nav-rss:hover, .nav-links > a.nav-rss:focus { color: #f5a623; background: rgba(245, 166, 35, .2); }
 
