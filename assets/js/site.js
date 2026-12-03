@@ -112,6 +112,8 @@ function gen_read_more_btn(){
           var targetlink = links[i];
           targetlink.target = '_blank';
           targetlink.classList.add('externalLink');
+          // Social embeds (Bluesky, Mastodon, X) have their own look: no "( host )" label or hover tooltip.
+          if (targetlink.closest('.bluesky-embed, .mastodon-embed, .twitter-tweet')) continue;
           var newNode = document.createElement('text');
           newNode.className += "tooltiptext";
           shorturl = targetlink.hostname.replace(shortregex,"")
@@ -492,7 +494,7 @@ document.addEventListener('click', function (e) {
       var on = !!liked[b.getAttribute('data-url')];
       b.classList.toggle('liked', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('aria-label', on ? 'Unstar this post' : 'Star this post');
+      b.setAttribute('aria-label', on ? 'Remove like' : 'Like this post');
       b.title = on ? 'Liked' : 'Star';
     });
   }
