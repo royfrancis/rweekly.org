@@ -6,12 +6,12 @@ layout: page
 <!--page-body-end-->
 <nav class="pagination pagination-post" aria-label="Pagination">
 {% if page.next.url %}
-  <a class="pagination-item newer" rel="prev" href="{{ page.next.url }}"><small>&lsaquo; Newer</small>{{ page.next.title | truncate: 48 }}</a>
+  <a class="pagination-item newer" rel="prev" href="{{ page.next.url | relative_url }}"><small>&lsaquo; Newer</small>{{ page.next.title | truncate: 48 }}</a>
 {% else %}
   <span class="pagination-item newer"><small>&lsaquo; Newer</small></span>
 {% endif %}
 {% if page.previous.url %}
-  <a id="next-page" class="pagination-item older" rel="next" href="{{ page.previous.url }}"><small>Older &rsaquo;</small>{{ page.previous.title | truncate: 48 }}</a>
+  <a id="next-page" class="pagination-item older" rel="next" href="{{ page.previous.url | relative_url }}"><small>Older &rsaquo;</small>{{ page.previous.title | truncate: 48 }}</a>
 {% else %}
   <span class="pagination-item older"><small>Older &rsaquo;</small></span>
 {% endif %}

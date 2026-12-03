@@ -46,7 +46,7 @@
             </a>
             <p>A weekly, community-curated roundup of what's new in the R world.</p>
             <span class="footer-socials">
-              {% for item in site.data.navigation.social %}<a class="icon-btn{% if item.url contains '//' %} externalLink" target="_blank" rel="noopener{% endif %}" href="{{ item.url }}" aria-label="{{ item.title }}" title="{{ item.title }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg></a>
+              {% for item in site.data.navigation.social %}<a class="icon-btn{% if item.url contains '//' %} externalLink" target="_blank" rel="noopener{% endif %}" href="{% if item.url contains '//' %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}" aria-label="{{ item.title }}" title="{{ item.title }}"><svg class="icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg></a>
               {% endfor %}
             </span>
           </div>

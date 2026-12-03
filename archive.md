@@ -13,7 +13,7 @@ wide: true
 {% for post in site.posts %}
   <li data-year="{{ post.date | date: '%Y' }}" data-text="{{ post.title | downcase | escape }} {{ post.date | date: '%Y-%m-%d' }}">
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
-    <a href="{{ post.url }}">{{ post.title }}</a>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
   </li>
 {% endfor %}
 </ol>

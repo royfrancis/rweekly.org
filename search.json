@@ -16,7 +16,7 @@ layout, so repo docs such as CLAUDE.md would otherwise be picked up. Add new pag
 {"issues":[
 {%- for post in site.posts -%}
 {%- if forloop.first == false -%},{%- endif -%}
-[{{ post.title | replace: 'R Weekly ', '' | jsonify }},{{ post.url | jsonify }},"{{ post.date | date: '%Y-%m-%d' }}"]
+[{{ post.title | replace: 'R Weekly ', '' | jsonify }},{{ post.url | relative_url | jsonify }},"{{ post.date | date: '%Y-%m-%d' }}"]
 {%- endfor -%}
 ],"items":[
 {%- for post in site.posts -%}
@@ -47,6 +47,6 @@ layout, so repo docs such as CLAUDE.md would otherwise be picked up. Add new pag
   {%- assign text = pg.subtitle | default: pg.description -%}
   {%- if pg.name contains '.md' -%}{%- assign text = pg.content | strip_html | strip_newlines | strip | truncate: 300 -%}{%- endif -%}
   {%- if started -%},{%- endif -%}{%- assign started = true -%}
-[{{ pg.title | jsonify }},{{ pg.url | jsonify }},{{ text | jsonify }}]
+[{{ pg.title | jsonify }},{{ pg.url | relative_url | jsonify }},{{ text | jsonify }}]
 {%- endfor -%}
 ]}
