@@ -2,7 +2,7 @@
 layout: draft
 title: R Weekly 2026-W50
 description: Draft of the R Weekly
-image: /public/seo.png
+image: /public/seo.webp
 noindex: true
 sitemap: false
 ---

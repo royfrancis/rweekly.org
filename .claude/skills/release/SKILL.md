@@ -111,7 +111,7 @@ The post consists of:
 ---
 title: R Weekly YEARWEEK WORD1 WORD2 WORD3
 description: Weekly News in the R Community
-image: /public/seo.png
+image: /public/seo.webp
 ---
 ```
 

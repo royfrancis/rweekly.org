@@ -12,7 +12,7 @@ baseurl:             "/rweekly.org" # TEST DEPLOY: revert to ""
 nav-baseurl:         "https://rweekly.org"
 ampdir: amp
 # Social preview image (Open Graph / Twitter) for every page and post without its own `image:` front matter
-image:               /public/seo.png
+image:               /public/seo.webp
 description: Learn R, R tutorials, R resources, blog posts and the latest updates about the statistical programming R language.
 
 incremental: false
