@@ -2,7 +2,7 @@
 name: release
 description: Publish the current R Weekly draft as a new weekly post. Use when an editor invokes /release or asks to "release", "publish", or "create the weekly post" from draft.md. Validates the draft before creating the file in _posts/.
 disable-model-invocation: true
-allowed-tools: Read, Write, Bash
+allowed-tools: Read, Write, Edit, Bash
 ---
 
 # R Weekly Release
@@ -11,7 +11,7 @@ Publish `draft.md` as a new weekly issue in `_posts/`. Run pre-flight checks fir
 
 ## Pre-flight Checks
 
-Read `draft.md` and verify all three conditions. Report every failure found before stopping.
+Read `draft.md` and run all five checks: Checks 1-3 are hard failures, Check 4 (duplicates) is advisory, and Check 5 (pipes) is fixed automatically. Report every failure found before stopping.
 
 ### Check 1: Non-empty Highlight section
 
@@ -38,7 +38,7 @@ Run the duplicate checker:
 Rscript -e 'source("scripts/find_duplicates.R"); get_dups()'
 ```
 
-This compares draft.md links against the last ~20 published posts. **Do not hard-fail on duplicates** — present the results to the editor for a judgment call. Some duplicates are intentional and fine to keep:
+This compares draft.md links against the last ~20 published posts and prints the duplicate URLs only (no issue labels). To name the issue, `grep -l` each URL in `_posts/`. **Do not hard-fail on duplicates** — present the results to the editor for a judgment call. Some duplicates are intentional and fine to keep:
 - Recurring events, conferences, and meetup listings
 - Standing resources (workshops, community links)
 - Anything the editor explicitly wants to repeat
@@ -111,7 +111,7 @@ The post consists of:
 ---
 title: R Weekly YEARWEEK WORD1 WORD2 WORD3
 description: Weekly News in the R Community
-image: https://rweekly.org/public/facebook.png
+image: /public/seo.png
 ---
 ```
 
@@ -123,7 +123,7 @@ Use the Write tool to create `_posts/DATE-YEARWEEK.md` with the composed content
 
 ### Step 6: Reset the draft
 
-Read `for-editor-only-draft.txt` and overwrite `draft.md` with its contents, but update the title with the next week number. For example, if you just released `2026-W15`, change the title from `R Weekly 2026-W00` to `R Weekly 2026-W16` before writing.
+Read `for-editor-only-draft.txt` and overwrite `draft.md` with its contents, but update the title with the next week number. For example, if you just released `2026-W15`, change the title from `R Weekly 2026-W00` to `R Weekly 2026-W16` before writing. After the last ISO week of a year (W52 or W53), the next draft is `YEAR+1-W01`, e.g. `2026-W53` → `2027-W01`.
 
 ### Step 7: Confirm
 

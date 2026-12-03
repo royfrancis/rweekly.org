@@ -16,7 +16,7 @@ There are three human review gates — **do not skip them**:
 
 ## Prerequisites
 
-- `rweekly-image` repo cloned at `/Users/sam/Documents/01-projects/rweekly-image`
+- `rweekly/image` repo cloned locally. Its path is `IMAGE_REPO` below: use `$RWEEKLY_IMAGE_REPO` if set, otherwise ask the editor and check the directory exists (`git -C "$IMAGE_REPO" status`)
 - `scripts/img_raw/` directory exists (create if not: `mkdir -p scripts/img_raw`)
 - `rweekly.tools` R package installed
 
@@ -25,10 +25,10 @@ There are three human review gates — **do not skip them**:
 ### Step 1: Get issue week and highlight links
 
 Read `draft.md`:
-- Extract issue week from `title:` front matter (e.g. `R Weekly 2026-W25` → `W25`)
+- Extract the year and week from `title:` front matter (e.g. `R Weekly 2026-W25` → `YEAR` = `2026`, `WEEK` = `W25`). If the title still has the `W00` placeholder, resolve the week as `/highlights-poll` does.
 - Extract all three links from the `### Highlight` section (lines matching `+ [Title](URL)`)
 
-The image repo target dir will be `2026/{WEEK}` (e.g. `2026/W25`).
+The image repo target dir will be `{YEAR}/{WEEK}` (e.g. `2026/W25`).
 
 ### Step 2: For each highlight link, find a good image
 
@@ -111,8 +111,8 @@ upload_image(
   file = "scripts/img_raw/{slug}.{ext}",
   caption = "",
   width = "600",
-  issue = "2026/{WEEK}",
-  image_repo = "/Users/sam/Documents/01-projects/rweekly-image",
+  issue = "{YEAR}/{WEEK}",
+  image_repo = "{IMAGE_REPO}",
   push = FALSE
 )
 cat("done\n")
@@ -123,7 +123,7 @@ Note: `upload_image()` appends `_600` to the filename (e.g. `ulam-prime-spiral.p
 
 Run all three sequentially. Then list the result:
 ```bash
-ls -lh /Users/sam/Documents/01-projects/rweekly-image/2026/{WEEK}/
+ls -lh {IMAGE_REPO}/{YEAR}/{WEEK}/
 ```
 
 ---
@@ -133,7 +133,7 @@ ls -lh /Users/sam/Documents/01-projects/rweekly-image/2026/{WEEK}/
 Tell the editor:
 
 ```
-Resized images are ready in /Users/sam/Documents/01-projects/rweekly-image/2026/{WEEK}/:
+Resized images are ready in {IMAGE_REPO}/{YEAR}/{WEEK}/:
   {slug}_600.{ext}  ({size})
   {slug}_600.{ext}  ({size})
   {slug}_600.{ext}  ({size})
@@ -151,7 +151,7 @@ Ready to push to the rweekly/image GitHub repo?
 Once the editor confirms, push the image repo:
 
 ```bash
-cd /Users/sam/Documents/01-projects/rweekly-image && git add 2026/{WEEK}/ && git commit -m "Add W{WEEK} highlight images" && git push
+cd {IMAGE_REPO} && git add {YEAR}/{WEEK}/ && git commit -m "Add {YEAR}/{WEEK} highlight images" && git push
 ```
 
 Check for errors. If push fails due to auth, let the editor know they should push manually from the image repo.
@@ -165,9 +165,9 @@ Show the editor the three embed lines that will be inserted, noting which sectio
 ```
 Ready to insert into draft.md (in each link's original section, not in ### Highlight):
 
-[Insights] ![A brief and biased history of...](https://raw.githubusercontent.com/rweekly/image/master/2026/{WEEK}/{slug1}_600.{ext})
-[Tutorials] ![Three small dots for...](https://raw.githubusercontent.com/rweekly/image/master/2026/{WEEK}/{slug2}_600.{ext})
-[Gist & Cookbook] ![Little useless-useful...](https://raw.githubusercontent.com/rweekly/image/master/2026/{WEEK}/{slug3}_600.{ext})
+[Insights] ![A brief and biased history of...](https://raw.githubusercontent.com/rweekly/image/master/{YEAR}/{WEEK}/{slug1}_600.{ext})
+[Tutorials] ![Three small dots for...](https://raw.githubusercontent.com/rweekly/image/master/{YEAR}/{WEEK}/{slug2}_600.{ext})
+[Gist & Cookbook] ![Little useless-useful...](https://raw.githubusercontent.com/rweekly/image/master/{YEAR}/{WEEK}/{slug3}_600.{ext})
 
 OK to insert?
 ```
@@ -184,14 +184,14 @@ For each highlight link, find its duplicate in the original section and insert t
 
 ```
 + [Title](article-url)
-![Title](https://raw.githubusercontent.com/rweekly/image/master/2026/{WEEK}/{slug}_600.{ext})
+![Title](https://raw.githubusercontent.com/rweekly/image/master/{YEAR}/{WEEK}/{slug}_600.{ext})
 ```
 
 Use the Edit tool. Image alt text should match the link title exactly.
 
 ### Step 7: Verify
 
-Read back the `### Highlight` section of `draft.md` to confirm all three embeds are in place and correctly formatted.
+Read back `draft.md` to confirm all three embeds sit directly under their links in the original sections and are correctly formatted, and that `### Highlight` still holds only bare links (no image lines).
 
 ## Notes
 
@@ -199,4 +199,4 @@ Read back the `### Highlight` section of `draft.md` to confirm all three embeds 
 - Image filenames: short, lowercase, kebab-case slugs — no dates or issue numbers.
 - `upload_image()` always appends `_600` to the resized output filename.
 - `scripts/img_raw/` is gitignored — safe to use as temporary staging.
-- If `upload_image()` is unavailable, fall back to: `cp scripts/img_raw/{slug}.png /Users/sam/Documents/01-projects/rweekly-image/2026/{WEEK}/` then push manually.
+- If `upload_image()` is unavailable, fall back to: `cp scripts/img_raw/{slug}.png {IMAGE_REPO}/{YEAR}/{WEEK}/` then push manually.

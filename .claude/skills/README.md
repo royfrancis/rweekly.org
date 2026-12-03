@@ -26,8 +26,8 @@ Fills `draft.md` with this week's content.
 - Checks open PRs first and waits if there are any.
 - Runs `scripts/curate_prep.R`, which drops links already in the draft or the last 20 issues, fetches a text excerpt of every remaining RSS post, and ranks CRAN packages by last-week downloads (top ~40 new, ~25 updated). Output: `/tmp/curate_digest.md`.
 - Re-runs `scripts/curatinator.R` only if the digest reports `curatinator_latest.md` as stale or a CRANberries section as failed. Outside the Nix env, this needs `tidyRSS`, `RCurl` and `pkgsearch`.
-- Classifies each post from its page content before adding it.
-- Never touches `### Highlight` or `### Quotes of the Week`.
+- Classifies each post from its page content before adding it, and escapes any `|` in link titles as `\|`.
+- Never touches `### Highlight`, `### rtistry` or `### Quotes of the Week`.
 
 **Needs:** `gh` CLI, R.
 
@@ -48,14 +48,25 @@ Adds images for the 3 chosen highlights. It has three review gates:
 Embeds go under each link's **original section**, not under `### Highlight`.
 
 **Needs:**
-- The `rweekly/image` repo cloned locally. The path is currently hardcoded to `/Users/sam/Documents/01-projects/rweekly-image` in `SKILL.md`, so update it for your machine.
+- The `rweekly/image` repo cloned locally. Set `RWEEKLY_IMAGE_REPO` to its path, or the skill asks for it each run (see below).
 - The `rweekly.tools` R package (for `upload_image()`) and `magick` (for SVG conversion).
 - Push access to `rweekly/image`.
+
+**Setting `RWEEKLY_IMAGE_REPO`:** the path differs per machine, so define it outside the repo. Don't put it in `.claude/settings.local.json`: that file is tracked in this repo, so the path would be committed for everyone. Use either:
+- `~/.claude/settings.json` (user-level, applies to all projects). Restart Claude Code after editing:
+  ```json
+  { "env": { "RWEEKLY_IMAGE_REPO": "/path/to/rweekly-image" } }
+  ```
+- your shell profile (`~/.zshrc`), then start `claude` from a shell that has loaded it:
+  ```sh
+  export RWEEKLY_IMAGE_REPO="$HOME/path/to/rweekly-image"
+  ```
 
 ### `/release`
 Publishes the issue.
 - Hard checks: `### Highlight` isn't empty, no section is empty, and the draft has at least 3 images.
 - Advisory check: duplicate links. You decide whether to keep them.
+- Auto-fix: unescaped `|` in link titles is escaped as `\|` in `draft.md` before release.
 - Writes `_posts/YYYY-MM-DD-YYYY-Www.md` with a title summarizing the highlights, then resets `draft.md` from `for-editor-only-draft.txt` with the next week number.
 - Doesn't commit or push. Review the diff and commit yourself.
 
