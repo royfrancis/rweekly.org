@@ -113,16 +113,6 @@ p {
   text-rendering: optimizelegibility;
 }
 
-.post {
-  a {
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased;
-    -moz-font-smoothing: antialiased;
-    text-rendering: optimizelegibility;
-  }
-}
-
-
 .input-box {
   width: 70%;
   font-size: 15px;
@@ -382,6 +372,8 @@ html.night .masthead-title .night-toggle {
     .nav-search { order: -1; margin: .25rem 0 .5rem; }
     .nav-search input[type=search],
     .nav-search input[type=search]:focus { width: 100%; }
+    // Search fields are content-box (see _base), so 100% plus padding and border would overflow the panel.
+    .nav-search input[type=search] { box-sizing: border-box; }
     .search-dropdown { left: 0; right: 0; width: auto; max-width: none; }
   }
 
@@ -400,10 +392,9 @@ html.night .masthead-title .night-toggle {
 // Posts and pages
 //
 // Issues (post and draft layouts) are wrapped in `.post`, other pages in `.page`;
-// both sit in `article.page-body` (see _layouts/page.html).
-
-// (`.post` list rows get their spacing from _components.scss.)
-.page li + li {
+// both sit in `article.page-body` (see _layouts/page.html). Text formatting is not scoped to either
+// class, so a post and a page format the same Markdown identically; `.post` and `.page` are hooks only.
+.page-body li + li {
   margin-top: .7rem;
 }
 

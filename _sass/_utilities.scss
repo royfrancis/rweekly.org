@@ -79,13 +79,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 
   // title block -> plain heading
   .title-block { background: none !important; color: #000 !important; }
-  .title-block:before, .title-block:after { display: none; }
+  .title-block:before, .title-block:after, .title-block-content:before { display: none; }
   .title-block .title-block-inner { max-width: none; padding: 0 0 1rem; }
   html body .title-block .title-block-title { color: #000; font-size: 1.8rem; }
   html body .title-block .title-block-subtitle { color: #444; }
   html body .title-block .post-date { padding: 0; background: none; color: #444; }
 
-  .post h3 { margin-top: 1.25rem; border-left: 0; padding-left: 0; break-after: avoid; }
+  .post h3 { margin-top: 1.25rem; break-after: avoid; }
   .post li { padding: .15rem 0; break-inside: avoid; }
   .post li:hover { background: none; }
 
