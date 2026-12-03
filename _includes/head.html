@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/images/icons/favicon-32x32.png" sizes="32x32">
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/images/icons/favicon-16x16.png" sizes="16x16">
   <link rel="mask-icon" href="{{ site.baseurl }}/images/icons/safari-pinned-tab.svg" color="#3d0f5a">
-  <meta name="theme-color" content="#240a35">
+  <meta name="theme-color" content="#f3e8fb">
   <link rel="shortcut icon" href="{{ site.baseurl }}/images/icons/favicon.ico">
 
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ site.baseurl }}/atom.xml">
@@ -31,7 +31,7 @@
 
   {% comment %}
     Title, description, canonical, Open Graph, Twitter/X cards and JSON-LD (jekyll-seo-tag is not used).
-    Image: the page's own `image:` front matter, else `site.image` (public/seo.png).
+    Image: the page's own `image:` front matter, else `site.image`.
   {% endcomment %}
   {% assign seo_title = page.title | strip_html | strip_newlines %}
   {% assign seo_description = page.description | default: site.description | strip_html | strip_newlines %}

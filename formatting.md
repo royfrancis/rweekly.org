@@ -4,7 +4,7 @@ title: "Formatting"
 heading: "Formatting test page"
 subtitle: "Every text format and template feature available on this site, rendered once."
 description: "This is to test formatting"
-image: /public/seo.png
+image: /public/seo.webp
 noindex: true
 sitemap: false
 toc: true
@@ -626,18 +626,18 @@ Without `url` the include renders a real `<button>` (`type` is `button` or `subm
 
 ### On a dark surface
 
-`dark=true` is for the purple title block and footer: yellow when filled, white when outlined. The title block at the top of this page is built from the front matter `actions` list, which uses the same template.
+`dark=true` is for the title block and footer, which change with the theme: gold when filled and white when outlined in dark mode, the standard purple in light mode (switch the theme to compare). The title block at the top of this page is built from the front matter `actions` list, which uses the same template.
 
 ```
 {% raw %}{% include button.html text="Filled on dark" url="/" dark=true %}
 {% include button.html text="Outlined on dark" url="/" dark=true style="outline" %}{% endraw %}
 ```
 
-<div class="btn-row" style="padding: 1rem; border-radius: 8px; background: linear-gradient(90deg, #240a35, #5a1380);">{% include button.html text="Filled on dark" url="/" dark=true %} {% include button.html text="Outlined on dark" url="/" dark=true style="outline" %}</div>
+<div class="btn-row" style="padding: 1rem; border-radius: 8px; background: var(--banner-bg);">{% include button.html text="Filled on dark" url="/" dark=true %} {% include button.html text="Outlined on dark" url="/" dark=true style="outline" %}</div>
 
 ### States
 
-Every variant defines hover, keyboard focus (`:focus-visible`), pressed (`:active`) and, for `<button>`, disabled. A visited link button takes a muted tone (the `--visited` purple, a dull khaki on the yellow dark-surface buttons), and hover, focus and press switch back to the full colour, so the two states differ. Fragment links such as "Back to top" are not marked visited. Visited cannot be forced in static HTML: click the "Filled button" above, then compare it with the others.
+Every variant defines hover, keyboard focus (`:focus-visible`), pressed (`:active`) and, for `<button>`, disabled. A visited link button looks the same as an unvisited one.
 
 ## Badges
 
@@ -689,14 +689,14 @@ With `href` the badge is a link that tints on hover, as the team members on the 
 
 ### On a dark surface
 
-`dark=true` is for the purple title block (it is how the date, reading time and link count are drawn on a post).
+`dark=true` is for the title block, in either theme (it is how the date, reading time and link count are drawn on a post).
 
 ```
 {% raw %}{% include badge.html text="12 min read" size="lg" dark=true %}
 {% include badge.html tag="time" datetime="2026-12-03" text="3 Dec 2026" date=true style="filled" size="lg" dark=true %}{% endraw %}
 ```
 
-<div class="badge-row" style="padding: 1rem; border-radius: 8px; background: linear-gradient(90deg, #240a35, #5a1380);">{% include badge.html text="12 min read" size="lg" dark=true %} {% include badge.html tag="time" datetime="2026-12-03" text="3 Dec 2026" date=true style="filled" size="lg" dark=true %}</div>
+<div class="badge-row" style="padding: 1rem; border-radius: 8px; background: var(--banner-bg);">{% include badge.html text="12 min read" size="lg" dark=true %} {% include badge.html tag="time" datetime="2026-12-03" text="3 Dec 2026" date=true style="filled" size="lg" dark=true %}</div>
 
 ## Embeds and media
 

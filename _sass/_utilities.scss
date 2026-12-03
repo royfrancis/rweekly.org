@@ -37,9 +37,10 @@ main:focus { outline: 0; }
   outline-offset: 2px;
 }
 
-// On the dark purple navbar / title block / footer the plum ring would vanish: use the icon's yellow.
+// On the navbar / title block / footer the default ring can vanish against the banner: use the banner highlight
+// (the icon's yellow in dark mode, the accent purple on lavender in light mode).
 .masthead :focus-visible, .title-block :focus-visible, .site-footer :focus-visible {
-  outline-color: #f8e71c;
+  outline-color: var(--banner-hi);
 }
 
 // Text fields draw their own ring (box-shadow) and keep a transparent outline for forced-colors mode.

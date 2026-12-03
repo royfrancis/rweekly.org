@@ -385,12 +385,12 @@ img.emoji {
   color: var(--muted);
   font-size: .85rem;
 }
-.title-block .filter-count { color: #e6d0f3; }
+.title-block .filter-count { color: var(--banner-subtle); }
 
 // ---------------------------------------------------------------- Badges
 // The small pill label of the site: a soft accent tint by default, `.badge--filled` (solid), `--muted`
 // (grey) and `--outline` as variants, `--lg` for a larger sentence-case size and `--on-dark` on the
-// purple title block. Markup comes from _includes/badge.html (search.js builds the same classes).
+// title block. Markup comes from _includes/badge.html (search.js builds the same classes).
 .badge {
   display: inline-flex;
   align-items: center;
@@ -429,10 +429,15 @@ html a.badge:hover, html a.badge:focus-visible {
   color: var(--accent);
   text-decoration: none;
 }
-.badge--date:before { @include calendar-icon(currentColor, .95em, .4rem); }
-// Over the purple title block: a translucent white pill, brighter when filled.
-.badge--on-dark { border-color: transparent; background: rgba(255, 255, 255, .08); color: #f0e1fa; }
-.badge--on-dark.badge--filled { background: rgba(255, 255, 255, .14); color: #fff; }
+.badge--date:before {
+  @include calendar-icon(currentColor, .95em, .4rem);
+  // The badge is a flex row, so the mixin's vertical-align does not apply; lift the glyph to sit level with the text.
+  position: relative;
+  top: -.1em;
+}
+// Over the title block: a translucent pill, solid when filled (colours follow the theme, see `--banner-badge-*`).
+.badge--on-dark { border-color: transparent; background: var(--banner-badge-bg); color: var(--banner-badge-fg); }
+.badge--on-dark.badge--filled { background: var(--banner-badge-strong-bg); color: var(--banner-badge-strong-fg); }
 // `.badge-row` lays several badges out in a wrapping row.
 .badge-row { display: flex; flex-wrap: wrap; gap: .4rem; }
 
@@ -446,19 +451,17 @@ html a.badge:hover, html a.badge:focus-visible {
 // (images/icons): orange #f5a623, yellow #f8e71c, lime #7ed321, light green
 // #b8e986, dark green #417505, teal #50e3c2, purple #bd10e0.
 // UI chrome (cards, borders, stars) uses the purple theme accent only; the full
-// palette appears in the star pattern and the stripe on top of the footer.
-
-// Stripe in the icon's star colors (top edge of the footer).
-$star-stripe: linear-gradient(90deg, #f5a623, #f8e71c, #7ed321, #50e3c2, #bd10e0, #f5a623);
+// palette appears in the star pattern.
 
 // 160px tile of scattered five-pointed stars (colors URL-encoded: %23 is #).
 $star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f5a623' transform='translate(14 16) scale(1.5) rotate(15 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%2350e3c2' transform='translate(92 8) scale(1.1) rotate(-10 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f8e71c' transform='translate(58 52) scale(1.9) rotate(20 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23bd10e0' transform='translate(128 48) scale(1.3) rotate(-20 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23417505' transform='translate(10 86) scale(1) rotate(30 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%237ed321' transform='translate(84 96) scale(1.4) rotate(5 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23f5a623' transform='translate(126 112) scale(1.7) rotate(-15 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23b8e986' transform='translate(40 124) scale(1.2) rotate(12 10 10)'/%3E%3Cpolygon points='10,0 12.9,6.9 20,7.6 14.6,12.4 16.2,19.4 10,15.7 3.8,19.4 5.4,12.4 0,7.6 7.1,6.9' fill='%23bd10e0' transform='translate(96 134) scale(.9) rotate(-8 10 10)'/%3E%3C/g%3E%3C/svg%3E");
 
 // ---------------------------------------------------------------- Title block
 // Full-width banner directly under the navbar (_includes/title-block.html): title, subtitle,
-// action buttons and, on issues, the stats row and link filter. Same look in light and dark mode.
-// Left to right only: the navbar above uses it too, and at the join both show the same colour at every x.
-$banner-gradient: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
+// action buttons and, on issues, the stats row and link filter. Light lavender in light mode, dark purple
+// and gold in dark mode; the colours are the `--banner-*` tokens in _variables.scss.
+// The gradient (`--banner-bg`) runs left to right only: the navbar above uses it too, and at the join both
+// show the same colour at every x.
 
 // Star field brightness. The stars cover the whole block evenly; legibility comes from the
 // feathered backing behind the content (.title-block-content:before), not from fading the stars.
@@ -467,8 +470,8 @@ $star-opacity: .6;
 .title-block {
   position: relative;
   overflow: hidden;
-  color: #f4e6fb;
-  background: $banner-gradient;
+  color: var(--banner-fg);
+  background: var(--banner-bg);
 
   &:before {
     content: "";
@@ -477,18 +480,6 @@ $star-opacity: .6;
     background: $star-tile;
     background-size: 130px;
     opacity: $star-opacity;
-    pointer-events: none;
-  }
-
-  // Star-colour stripe along the bottom edge (the footer has the same one on its top edge).
-  &:after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3px;
-    background: $star-stripe;
     pointer-events: none;
   }
 }
@@ -520,7 +511,7 @@ $star-opacity: .6;
     position: absolute;
     top: -4rem; bottom: -4rem; left: -7rem; right: -7rem;
     z-index: -1;
-    background: $banner-gradient;
+    background: var(--banner-bg);
     background-size: 100vw 100%;
     background-position: calc(7rem - var(--content-left)) 0;
     -webkit-filter: blur(40px);
@@ -535,7 +526,7 @@ $star-opacity: .6;
 
 .title-block .title-block-title {
   margin: 0 0 .5rem;
-  color: #fff;
+  color: var(--banner-title);
   font-size: clamp(1.6rem, 3.2vw, 2.4rem);
   line-height: 1.15;
   letter-spacing: -.02em;
@@ -544,7 +535,7 @@ $star-opacity: .6;
 .title-block .title-block-subtitle {
   max-width: 38rem;
   margin: 0 0 1.1rem;
-  color: #e6d0f3;
+  color: var(--banner-subtle);
   font-size: clamp(1rem, 1.6vw, 1.2rem);
 }
 
@@ -578,15 +569,12 @@ $star-opacity: .6;
 .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 
 // The one pill button of the site: filled by default, `.btn--outline` for the quiet alternative,
-// `.btn--sm` for cards and `.btn--on-dark` on the purple title block and footer. Markup comes from
+// `.btn--sm` for cards and `.btn--on-dark` on the title block and footer. Markup comes from
 // _includes/button.html. The `html` prefix and pinned states keep the generic `a:visited` / `a:hover`
 // colours from winning.
-// States. A visited link keeps its shape but takes a muted tone (the same `--visited` as text links,
-// a dull khaki on the yellow buttons); hover, focus and press snap back to the full colour, so a
-// visited button is never mistaken for a hovered one. Browsers only honour plain opaque colours
-// inside `:visited`, so the hover and press rules never name it: they win on specificity instead
-// (`:is(a, button)` counts as an element, like the `a.btn` in the visited rules). Fragment links such
-// as "Back to top" are not visited pages and keep the normal colours.
+// States. A visited button looks exactly like an unvisited one (`:visited` is only listed so the generic
+// `a:visited` colour cannot win). Hover, focus and press change the colour; their rules never name
+// `:visited` and win on specificity instead (`:is(a, button)` counts as an element).
 html .btn, html .btn:visited {
   display: inline-flex;
   align-items: center;
@@ -606,10 +594,6 @@ html .btn, html .btn:visited {
 
   .icon { width: 1.1rem; height: 1.1rem; flex: none; }
 }
-html a.btn:where(:not([href^="#"])):visited {
-  border-color: var(--visited);
-  background-color: var(--visited);
-}
 html :is(a, button).btn:hover, html :is(a, button).btn:focus-visible {
   border-color: var(--accent);
   background: var(--accent);
@@ -624,10 +608,6 @@ html .btn.btn--outline, html .btn.btn--outline:visited {
   background: transparent;
   color: var(--accent);
 }
-html a.btn.btn--outline:where(:not([href^="#"])):visited {
-  border-color: var(--visited);
-  color: var(--visited);
-}
 html :is(a, button).btn.btn--outline:hover, html :is(a, button).btn.btn--outline:focus-visible {
   border-color: var(--accent);
   background: var(--accent-soft);
@@ -638,41 +618,34 @@ html :is(a, button).btn.btn--outline:active { background: var(--accent-soft); fi
 
 html .btn.btn--sm { padding: .4rem 1rem; font-size: .85rem; }
 
-// On the dark purple surfaces: yellow when filled, white when outlined.
+// On the title block and footer (`--on-dark`, a name from when they were always dark): the highlight colour
+// when filled (gold in dark mode, the standard purple in light mode), a plain outline otherwise.
 html .btn.btn--on-dark, html .btn.btn--on-dark:visited {
-  border-color: #f8e71c;
-  background: #f8e71c;
-  color: #2b0a3d;
-}
-html a.btn.btn--on-dark:where(:not([href^="#"])):visited {
-  border-color: #d6cc6e;
-  background-color: #d6cc6e;
+  border-color: var(--banner-hi);
+  background: var(--banner-hi);
+  color: var(--banner-hi-text);
 }
 html :is(a, button).btn.btn--on-dark:hover, html :is(a, button).btn.btn--on-dark:focus-visible {
-  border-color: #f8e71c;
-  background: #fff36b;
-  color: #2b0a3d;
+  border-color: var(--banner-hi);
+  background: var(--banner-hi-hover);
+  color: var(--banner-hi-text);
   filter: none;
 }
-html :is(a, button).btn.btn--on-dark:active { border-color: #f8e71c; background: #e6d62a; color: #2b0a3d; }
+html :is(a, button).btn.btn--on-dark:active { border-color: var(--banner-hi); background: var(--banner-hi-active); color: var(--banner-hi-text); }
 html .btn.btn--on-dark.btn--outline, html .btn.btn--on-dark.btn--outline:visited {
-  border-color: rgba(255, 255, 255, .45);
+  border-color: var(--banner-outline);
   background: transparent;
-  color: #fff;
-}
-html a.btn.btn--on-dark.btn--outline:where(:not([href^="#"])):visited {
-  border-color: #9a7bb3;
-  color: #d9c2e8;
+  color: var(--banner-outline-fg);
 }
 html :is(a, button).btn.btn--on-dark.btn--outline:hover, html :is(a, button).btn.btn--on-dark.btn--outline:focus-visible {
-  border-color: rgba(255, 255, 255, .45);
-  background: rgba(255, 255, 255, .16);
-  color: #fff;
+  border-color: var(--banner-outline);
+  background: var(--banner-tint-active);
+  color: var(--banner-outline-fg);
 }
 html :is(a, button).btn.btn--on-dark.btn--outline:active {
-  border-color: rgba(255, 255, 255, .45);
-  background: rgba(255, 255, 255, .24);
-  color: #fff;
+  border-color: var(--banner-outline);
+  background: var(--banner-tint-strong);
+  color: var(--banner-outline-fg);
   filter: none;
 }
 
@@ -695,66 +668,64 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
 }
 
 // ---------------------------------------------------------------- Navbar
-// Same gradient as the title block and no border or stripe, so the two read as one purple band.
+// Same gradient as the title block and no border or stripe, so the two read as one band.
 // Layout and behaviour are in _layout.scss; this is the colour layer.
 .masthead {
-  background: $banner-gradient;
+  background: var(--banner-bg);
   border-bottom: 0;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-// Only direct children of .nav-links are restyled, so the light search-results panel keeps its own colours.
+// Only direct children of .nav-links are restyled, so the search-results panel keeps its own colours.
 .masthead .masthead-title {
-  .brand { color: #fff; }
-  .brand-name span { color: #f8e71c; }
+  .brand { color: var(--banner-title); }
+  .brand-name span { color: var(--banner-hi); }
 
   .brand-link, .nav-links > a, .nav-links > .night-toggle, .nav-links .nav-parent, .nav-links .nav-menu a {
-    color: #d9c2e8;
+    color: var(--banner-link);
 
-    &:hover, &:focus { color: #fff; background: rgba(255, 255, 255, .14); }
-    &.active, &.active:visited { color: #fff; background: rgba(255, 255, 255, .16); }
+    &:hover, &:focus { color: var(--banner-link-strong); background: var(--banner-tint); }
+    &.active, &.active:visited { color: var(--banner-link-strong); background: var(--banner-tint-active); }
   }
 
   .nav-item.open > .nav-parent,
-  .nav-item:hover > .nav-parent { color: #fff; background: rgba(255, 255, 255, .14); }
+  .nav-item:hover > .nav-parent { color: var(--banner-link-strong); background: var(--banner-tint); }
 
   // Dropdown menus match the bar.
   .nav-menu {
-    border-color: rgba(255, 255, 255, .15);
-    background: #1f0a2e;
+    border-color: var(--banner-menu-line);
+    background: var(--banner-menu-bg);
     box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
   }
 
-  // Search box: translucent field with the yellow focus ring used on the title block.
+  // Search box: translucent field with the highlight-coloured focus ring used on the title block.
   .nav-search input[type=search] {
-    border-color: rgba(255, 255, 255, .25);
-    background: rgba(255, 255, 255, .1);
-    color: #fff;
+    border-color: var(--banner-field-line);
+    background: var(--banner-field-bg);
+    color: var(--banner-title);
 
-    &::placeholder { color: #b79bd0; }
-    &:focus { border-color: #f8e71c; box-shadow: 0 0 0 3px rgba(248, 231, 28, .35); }
+    &::placeholder { color: var(--banner-placeholder); }
+    &:focus { border-color: var(--banner-hi); box-shadow: 0 0 0 3px var(--banner-ring); }
   }
 
-  // Podcast pill: solid yellow, as the primary buttons in the title block.
+  // Podcast pill: solid highlight colour, as the primary buttons in the title block.
   .nav-links > a.nav-cta, .nav-links > a.nav-cta:visited {
-    background: #f8e71c;
-    color: #2b0a3d;
+    background: var(--banner-hi);
+    color: var(--banner-hi-text);
 
-    &:hover, &:focus { background: #fff36b; color: #2b0a3d; filter: none; }
+    &:hover, &:focus { background: var(--banner-hi-hover); color: var(--banner-hi-text); filter: none; }
   }
-  // Visited: the dull yellow of the visited `.btn--on-dark`; the hover above still wins.
-  .nav-links > a.nav-cta:visited { background: #d6cc6e; }
 
-  .nav-links > a.nav-rss:hover, .nav-links > a.nav-rss:focus { color: #f5a623; background: rgba(245, 166, 35, .2); }
+  .nav-links > a.nav-rss:hover, .nav-links > a.nav-rss:focus { color: var(--banner-rss); background: rgba(245, 166, 35, .2); }
 
   // Hamburger button (below 992px): translucent circle like the icon buttons.
   .nav-toggle {
-    border: 1px solid rgba(255, 255, 255, .45);
+    border: 1px solid var(--banner-outline);
     background: transparent;
-    color: #fff;
+    color: var(--banner-outline-fg);
 
-    &:hover, &:focus { background: rgba(255, 255, 255, .14); }
+    &:hover, &:focus { background: var(--banner-tint); }
   }
 }
 
@@ -767,21 +738,11 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
 .site-footer {
   position: relative;
   margin-top: 4rem;
-  background: linear-gradient(180deg, #2a0b3d, #1a0727);
-  color: #d9c2e8;
+  background: var(--footer-bg);
+  color: var(--banner-link);
 
-  &:before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: $star-stripe;
-  }
-
-  a, a:visited { color: #f0d9ff; }
-  a:hover { color: #fff; text-decoration: underline; }
+  a, a:visited { color: var(--footer-link); }
+  a:hover { color: var(--banner-link-strong); text-decoration: underline; }
   p { margin-bottom: .75rem; }
   hr { display: none; }
   .brand-logo { margin: 0; border: 0; border-radius: 0; box-shadow: none; }
@@ -798,13 +759,13 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
   grid-template-columns: 2fr repeat(4, 1fr);
   gap: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  border-bottom: 1px solid var(--footer-line);
 }
 
 .footer-brand {
-  .brand { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.5rem; font-weight: 700; color: #fff !important; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.5rem; font-weight: 700; color: var(--banner-title) !important; }
   .brand:hover { text-decoration: none; }
-  .brand-name span { color: #f8e71c; }
+  .brand-name span { color: var(--banner-hi); }
   p { max-width: 22rem; margin-top: .75rem; }
 }
 
@@ -818,7 +779,7 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
 // Footer column labels are paragraphs, not headings: they would skip levels (h2 to h4) on most pages.
 .footer-col-title {
   margin: 0 0 .35rem;
-  color: #f8e71c;
+  color: var(--banner-hi);
   font-size: .8rem;
   font-weight: 600;
   line-height: 1.25;
@@ -838,15 +799,15 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
 
 // `html` prefix: keeps these above the generic `strong` / heading colour tokens in dark mode.
 html .site-footer {
-  strong, b, h1, h2, h3, h4, h5, h6, label { color: #fff; }
-  .footer-col-title { color: #f8e71c; }
-  .footer-feedback .footer-col-title { color: #fff; }
-  .footer-note { color: #b79bd0; }
+  strong, b, h1, h2, h3, h4, h5, h6, label { color: var(--banner-title); }
+  .footer-col-title { color: var(--banner-hi); }
+  .footer-feedback .footer-col-title { color: var(--banner-title); }
+  .footer-note { color: var(--footer-note); }
 }
 
 .footer-about p { max-width: 36rem; }
 
-// Social round buttons under the tagline: translucent circles, yellow fill on hover (as on the post banner).
+// Social round buttons under the tagline: outlined circles, filled with the highlight colour on hover (as on the post banner).
 .footer-socials {
   display: flex;
   flex-wrap: wrap;
@@ -855,18 +816,18 @@ html .site-footer {
 }
 
 html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
-  border-color: rgba(255, 255, 255, .45);
+  border-color: var(--banner-outline);
   background: transparent;
-  color: #fff;
+  color: var(--banner-outline-fg);
 
-  &:hover, &:focus { border-color: #f8e71c; background: #f8e71c; color: #2b0a3d; text-decoration: none; }
+  &:hover, &:focus { border-color: var(--banner-hi); background: var(--banner-hi); color: var(--banner-hi-text); text-decoration: none; }
 }
 
 .footer-feedback {
   // Same size and weight the old h4 had; it is a plain label, not a heading.
   .footer-col-title { margin: 0 0 .5rem; font-size: $h4-font-size; letter-spacing: 0; text-transform: none; }
-  .rating { margin: 0 0 .5rem; color: #f8e71c; font-size: 28px; line-height: 1; }
-  #res-text { margin: 0 0 .75rem; color: #f8e71c; }
+  .rating { margin: 0 0 .5rem; color: var(--banner-hi); font-size: 28px; line-height: 1; }
+  #res-text { margin: 0 0 .75rem; color: var(--banner-hi); }
 
   form { margin: 0; }
   fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
@@ -876,15 +837,15 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
     width: 100%;
     margin: 0 0 .6rem;
     padding: .6rem .8rem;
-    border: 1px solid rgba(255, 255, 255, .25);
+    border: 1px solid var(--banner-field-line);
     border-radius: 8px;
-    background: rgba(255, 255, 255, .08);
-    color: #fff;
+    background: var(--banner-field-bg);
+    color: var(--banner-title);
     font: inherit;
     box-sizing: border-box;
 
-    &::placeholder { color: #b79bd0; }
-    &:focus { outline: 2px solid transparent; border-color: #f8e71c; }
+    &::placeholder { color: var(--banner-placeholder); }
+    &:focus { outline: 2px solid transparent; border-color: var(--banner-hi); }
   }
   textarea { min-height: 5.5rem; resize: vertical; }
 
@@ -893,9 +854,12 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
 .footer-copy {
   margin: 0;
   padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-top: 1px solid var(--footer-line);
   font-size: .85rem;
-  color: #a98cc0;
+  color: var(--footer-copy);
+
+  // The © comes from CSS: written in the HTML, twemoji (inf.html) swaps it for a fixed-colour image.
+  &:before { content: "\00a9\00a0"; }
 }
 
 @media (max-width: 767px) {
@@ -951,7 +915,7 @@ html article a.icon-btn:hover, html article a.icon-btn:focus, .icon-btn:hover, .
 .like-btn .icon { fill: none; }
 .like-btn.liked { color: var(--star); border-color: var(--star); }
 .like-btn.liked .icon { fill: currentColor; }
-// In cards (homepage and Liked page) a liked star is purple; yellow is kept for the dark post banner.
+// In cards (homepage and Liked page) a liked star is purple; the post banner uses its own highlight colour.
 .issue-card .like-btn.liked { color: var(--accent); border-color: var(--accent); }
 // The Stars option (About) hides the stars everywhere except the Liked page itself.
 body.no-likes:not(.page-liked) .like-btn { display: none; }
@@ -1014,17 +978,17 @@ body.no-likes:not(.page-liked) .like-btn { display: none; }
   }
 }
 
-// Socials on the dark banner: translucent circles, filled on hover.
+// Socials on the banner: outlined circles, filled with the highlight colour on hover.
 html .title-block .icon-btn, html .title-block a.icon-btn:visited {
-  border-color: rgba(255, 255, 255, .45);
+  border-color: var(--banner-outline);
   background: transparent;
-  color: #fff;
+  color: var(--banner-outline-fg);
 
-  &:hover, &:focus { border-color: #f8e71c; background: #f8e71c; color: #2b0a3d; }
+  &:hover, &:focus { border-color: var(--banner-hi); background: var(--banner-hi); color: var(--banner-hi-text); }
 }
 
-// Liked star on the dark banner: the brand yellow so it stays visible.
-html .title-block .like-btn.liked:not(:hover):not(:focus) { border-color: #f8e71c; color: #f8e71c; }
+// Liked star on the banner: the highlight colour (gold in dark mode) so it stays visible.
+html .title-block .like-btn.liked:not(:hover):not(:focus) { border-color: var(--banner-hi); color: var(--banner-hi); }
 
 html body .title-block .title-filter {
   display: block;
@@ -1038,7 +1002,7 @@ html body .title-block .title-filter {
   font-size: .95rem;
 
   &::placeholder { color: #7a6a86; }
-  &:focus { width: 100%; border-color: #f8e71c; box-shadow: 0 0 0 3px rgba(248, 231, 28, .35); }
+  &:focus { width: 100%; border-color: var(--banner-hi); box-shadow: 0 0 0 3px var(--banner-ring); }
 }
 
 // --------------------------------------------------------------------------

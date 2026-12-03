@@ -348,7 +348,7 @@ html.night .masthead-title .night-toggle {
       padding-top: .5rem;
       justify-content: flex-start;
       gap: .15rem .25rem;
-      border-top: 1px solid rgba(255, 255, 255, .15);
+      border-top: 1px solid var(--banner-line);
     }
 
     // Text links, groups and search take a full row; the icon buttons and theme switch stay in one row at the end.

@@ -148,6 +148,9 @@ function gen_read_more_btn(){
       var night = document.documentElement.classList.contains('night');
       var t = document.querySelector('.night-toggle');
       if (t) t.setAttribute('aria-pressed', night ? 'true' : 'false');
+      // Browser chrome colour: the navbar's left edge in each theme (head.html has the light one).
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', night ? '#240a35' : '#f3e8fb');
     }
     document.addEventListener("DOMContentLoaded",function(){
       syncNightToggle();

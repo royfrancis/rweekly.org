@@ -42,6 +42,48 @@ $code-font-family: Menlo, Monaco, "Courier New", monospace;
   --code-bg: #f1f3f6;
   --radius: 12px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 4px 16px rgba(16, 24, 40, .06);
+
+  // Navbar, title block and footer ("banner" surfaces). Light mode: lavender with dark text and the
+  // standard purple accent. The dark purple and gold version is in `html.night` below.
+  // Surfaces
+  --banner-bg: linear-gradient(90deg, #f3e8fb 0%, #e8d6f6 55%, #dcc3f0 100%);  // left to right only, see the title block
+  --footer-bg: linear-gradient(180deg, #ecdcf8, #dfc8f2);
+  --banner-menu-bg: var(--surface);
+  --banner-menu-line: var(--border);
+  // Text
+  --banner-fg: var(--text);
+  --banner-title: var(--heading);
+  --banner-subtle: var(--text);
+  --banner-link: var(--text);
+  --banner-link-strong: var(--heading);
+  --footer-link: var(--accent);
+  --footer-note: var(--muted);
+  --footer-copy: var(--muted);
+  --banner-rss: #b45f06;
+  // Hover and press fills, dividers
+  --banner-tint: rgba(109, 42, 143, .12);
+  --banner-tint-active: rgba(109, 42, 143, .16);
+  --banner-tint-strong: rgba(109, 42, 143, .22);
+  --banner-line: rgba(109, 42, 143, .2);
+  --footer-line: rgba(109, 42, 143, .2);
+  // Highlight (gold in dark mode): filled buttons, brand ".org", footer labels, liked and rating stars, focus
+  --banner-hi: var(--accent);
+  --banner-hi-text: var(--on-accent);
+  --banner-hi-hover: #8a3cb0;
+  --banner-hi-active: #5a1f78;
+  --banner-ring: var(--accent-soft);
+  // Outline buttons and round icon buttons
+  --banner-outline: var(--accent);
+  --banner-outline-fg: var(--accent);
+  // Text fields (navbar search, footer feedback form)
+  --banner-field-bg: rgba(255, 255, 255, .7);
+  --banner-field-line: rgba(109, 42, 143, .3);
+  --banner-placeholder: var(--muted);
+  // Badges (stats row)
+  --banner-badge-bg: rgba(255, 255, 255, .6);
+  --banner-badge-fg: var(--text);
+  --banner-badge-strong-bg: var(--accent);
+  --banner-badge-strong-fg: var(--on-accent);
 }
 
 html.night {
@@ -59,6 +101,40 @@ html.night {
   --visited: #a58bb8;
   --code-bg: #252a33;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .35);
+
+  // Banner surfaces: the dark purple and gold look.
+  --banner-bg: linear-gradient(90deg, #240a35 0%, #3d0f5a 55%, #5a1380 100%);
+  --footer-bg: linear-gradient(180deg, #2a0b3d, #1a0727);
+  --banner-menu-bg: #1f0a2e;
+  --banner-menu-line: rgba(255, 255, 255, .15);
+  --banner-fg: #f4e6fb;
+  --banner-title: #fff;
+  --banner-subtle: #e6d0f3;
+  --banner-link: #d9c2e8;
+  --banner-link-strong: #fff;
+  --footer-link: #f0d9ff;
+  --footer-note: #b79bd0;
+  --footer-copy: #a98cc0;
+  --banner-rss: #f5a623;
+  --banner-tint: rgba(255, 255, 255, .14);
+  --banner-tint-active: rgba(255, 255, 255, .16);
+  --banner-tint-strong: rgba(255, 255, 255, .24);
+  --banner-line: rgba(255, 255, 255, .15);
+  --footer-line: rgba(255, 255, 255, .12);
+  --banner-hi: #f8e71c;
+  --banner-hi-text: #2b0a3d;
+  --banner-hi-hover: #fff36b;
+  --banner-hi-active: #e6d62a;
+  --banner-ring: rgba(248, 231, 28, .35);
+  --banner-outline: rgba(255, 255, 255, .45);
+  --banner-outline-fg: #fff;
+  --banner-field-bg: rgba(255, 255, 255, .1);
+  --banner-field-line: rgba(255, 255, 255, .25);
+  --banner-placeholder: #b79bd0;
+  --banner-badge-bg: rgba(255, 255, 255, .08);
+  --banner-badge-fg: #f0e1fa;
+  --banner-badge-strong-bg: rgba(255, 255, 255, .14);
+  --banner-badge-strong-fg: #fff;
   color-scheme: dark;
 }
 
