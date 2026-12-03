@@ -3,12 +3,12 @@ permalink:           /:title.html
 
 # Setup
 title:               RWeekly.org - Blogs to Learn R from the Community
-url:                 https://rweekly.org # TEST DEPLOY: revert to https://rweekly.org
+url:                 https://www.royfrancis.com # TEST DEPLOY: revert to https://rweekly.org
 # Cards per page: homepage (jekyll-paginate; also the Liked page)
 paginate:            12
 # Items per page in the archive (read by archive.md as data-per-page)
 paginate_archive:    24
-baseurl:             "" # TEST DEPLOY: revert to ""
+baseurl:             "/rweekly.org" # TEST DEPLOY: revert to ""
 nav-baseurl:         "https://rweekly.org"
 ampdir: amp
 # Social preview image (Open Graph / Twitter) for every page and post without its own `image:` front matter
