@@ -257,7 +257,7 @@ p {
   .nav-search {
     margin: 0 .25rem;
     input[type=search] {
-      width: 9rem;
+      width: 7rem;
       padding: .35rem .9rem;
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -267,7 +267,7 @@ p {
       transition: width .2s, border-color .15s, box-shadow .15s;
 
       &:focus {
-        width: 14rem;
+        width: 11rem;
         outline: 2px solid transparent;
         border-color: var(--accent);
         box-shadow: 0 0 0 3px var(--accent-soft);
