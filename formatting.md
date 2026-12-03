@@ -4,7 +4,9 @@ title: "Formatting"
 heading: "Formatting test page"
 subtitle: "Every text format and template feature available on this site, rendered once."
 description: "This is to test formatting"
-image: https://rweekly.org/public/seo.png
+image: /public/seo.png
+noindex: true
+sitemap: false
 toc: true
 actions:
   - text: Primary button

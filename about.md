@@ -2,6 +2,7 @@
 layout: page
 title: About R Weekly
 subtitle: Weekly Updates from the Entire R Community
+description: "About R Weekly, the community-curated weekly newsletter about the R programming language: who is behind it, how to get involved and how to contact the team."
 wide: true
 ---
 
@@ -51,16 +52,16 @@ wide: true
         <li><a href="https://github.com/rweekly/rweekly.org/blob/gh-pages/draft.md">Pull requests</a><span>Update the draft post, and create a pull request.</span></li>
         <li><a href="{{ '/draft' | relative_url }}">Current draft</a><span>See what is lined up for the next post.</span></li>
       </ul>
-      <p class="about-note">Contact: mail at rweekly.org</p>
+      <p class="about-note" id="communication">Contact: mail at rweekly.org</p>
     </section>
 
     <section class="about-card">
       <h2>More on R Weekly</h2>
       <ul class="about-links">
         <li><a href="{{ '/archive' | relative_url }}">Archive</a><span>Explore our archive for interesting posts.</span></li>
-        <li><a href="./random.html">Random</a><span>Read random R posts.</span></li>
-        <li><a href="./liked.html">Liked</a><span>See posts you have liked.</span></li>
-        <li><a href="./search.html">Search</a><span>Search for posts.</span></li>
+        <li><a href="{{ '/random' | relative_url }}">Random</a><span>Read random R posts.</span></li>
+        <li><a href="{{ '/liked' | relative_url }}">Liked</a><span>See posts you have liked.</span></li>
+        <li><a href="{{ '/search' | relative_url }}">Search</a><span>Search for posts.</span></li>
       </ul>
     </section>
 

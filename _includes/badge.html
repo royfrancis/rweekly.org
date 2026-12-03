@@ -6,7 +6,7 @@
     size      "lg" for a larger, sentence-case badge (title block, section labels)
     dark      true on the purple title block (translucent white; with style="filled" a brighter one)
     icon      sprite id from _includes/icon-sprite.html without the `i-`
-    href      renders a link badge (<a>) that tints on hover, e.g. the team members on /about
+    href      renders a link badge (<a>) that tints on hover, e.g. the team members on /about; a "/..." path gets site.baseurl
     tag       element to render, "span" (default) or "time" (use with datetime)
     datetime  for tag="time"
     date      true for the calendar icon in front of the text
@@ -21,5 +21,9 @@
 {%- if include.date -%}{%- assign badge_class = badge_class | append: ' badge--date' -%}{%- endif -%}
 {%- if include.class -%}{%- assign badge_class = badge_class | append: ' ' | append: include.class -%}{%- endif -%}
 {%- assign badge_tag = include.tag | default: 'span' -%}
+{%- assign badge_href = include.href -%}
+{%- assign badge_first = badge_href | slice: 0, 1 -%}
+{%- assign badge_second = badge_href | slice: 1, 1 -%}
+{%- if badge_first == '/' and badge_second != '/' -%}{%- assign badge_href = badge_href | prepend: site.baseurl -%}{%- endif -%}
 {%- if include.href -%}{%- assign badge_tag = 'a' -%}{%- endif -%}
-<{{ badge_tag }} class="{{ badge_class }}"{% if include.href %} href="{{ include.href }}"{% endif %}{% if include.datetime %} datetime="{{ include.datetime }}"{% endif %}{% if include.title %} title="{{ include.title }}"{% endif %}>{% if include.icon %}<svg class="icon" aria-hidden="true"><use href="#i-{{ include.icon }}"/></svg>{% endif %}{{ include.text }}</{{ badge_tag }}>
+<{{ badge_tag }} class="{{ badge_class }}"{% if include.href %} href="{{ badge_href }}"{% endif %}{% if include.datetime %} datetime="{{ include.datetime }}"{% endif %}{% if include.title %} title="{{ include.title }}"{% endif %}>{% if include.icon %}<svg class="icon" aria-hidden="true"><use href="#i-{{ include.icon }}"/></svg>{% endif %}{{ include.text }}</{{ badge_tag }}>

@@ -9,7 +9,7 @@ layout: null
  <link href="{{ site.url }}{{ site.baseurl }}/atom.xml" rel="self"/>
  <link href="{{ site.url }}{{ site.baseurl }}/"/>
  <updated>{{ site.time | date_to_xmlschema }}</updated>
- <id>https://rweekly.org/</id>
+ <id>{{ site.url }}{{ site.baseurl }}/</id>
  <author>
    <name>R Weekly</name>
    <email>mail@rweekly.org</email>
