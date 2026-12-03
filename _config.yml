@@ -50,3 +50,5 @@ exclude:
   - CODE_OF_CONDUCT.md
   - CLAUDE.md
   - _updates.md
+  - curatinator_latest.md
+  - scripts
