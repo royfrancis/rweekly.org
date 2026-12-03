@@ -1,7 +1,10 @@
 /*
- * Random page and 404: shows six random links from the /json archive as cards (needs markdown.min.js).
- * The archive is split into files (/json/N.r, an array of {title, href, des?, img?}). Files are fetched at random
- * into a pool; "Shuffle" shows six links from the pool and tops it up in the background.
+ * Random page: shows six random links from the issues as cards, drawn only from the years chosen with the
+ * range slider (assets/js/year-range.js; the choice is kept in localStorage and set on the About page too).
+ * The links come from /search.json (the same index the site search uses): { issues: [title, url, date],
+ * items: [issue index, section, title, url, description] }. It is fetched once when the page opens.
+ * "Shuffle" (or moving a slider handle) deals six links from a shuffled deck of the links in range, so a link
+ * does not repeat until the deck runs out.
  */
 (function () {
   var grid = document.getElementById('random-content');
@@ -9,11 +12,17 @@
   if (!grid || !button) return;
 
   var SIZE = 6;
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
   var base = grid.getAttribute('data-base') || '';
-  var postMax = parseInt(grid.getAttribute('data-post-max'), 10) || 1;
   var label = button.querySelector('span');
-  var pool = [];      // links fetched but not shown yet
-  var seen = {};      // every href already pooled, so a link never repeats
+  var textarea = document.createElement('textarea');
+
+  var slider = null;  // yearRange.init() result, or null when the slider is missing
+
+  var data = null;    // search.json
+  var deck = [];      // links in range, shuffled, not dealt yet
+  var deckKey = '';   // the range the deck was built for
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -22,68 +31,83 @@
     return node;
   }
 
-  function fetchFile(done) {
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', base + '/json/' + Math.floor(Math.random() * postMax) + '.r');
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) return;
-      var data = null;
-      try { data = JSON.parse(xhr.responseText); } catch (e) { /* not found / offline */ }
-      done(Array.isArray(data) ? data : null);
-    };
-    xhr.send();
-  }
-
-  // Make sure the pool holds at least SIZE links (a few attempts, in case a request fails).
-  function fill(tries, done) {
-    if (pool.length >= SIZE) return done(true);
-    if (tries === 0) return done(false);
-    fetchFile(function (data) {
-      (data || []).forEach(function (item) {
-        if (item && item.href && item.title && !seen[item.href]) { seen[item.href] = true; pool.push(item); }
-      });
-      fill(tries - 1, done);
-    });
-  }
-
-  function take() {
-    var out = [];
-    while (out.length < SIZE && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    return out;
+  function decode(s) {
+    if (!s || s.indexOf('&') < 0) return s || '';
+    textarea.innerHTML = s;
+    return textarea.value;
   }
 
   function hostOf(href) {
     try { return new URL(href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
   }
 
-  function card(item) {
+  function niceDate(iso) {
+    return parseInt(iso.slice(8, 10), 10) + ' ' + MONTHS[parseInt(iso.slice(5, 7), 10) - 1] + ' ' + iso.slice(0, 4);
+  }
+
+  // ---- year range
+
+  // The years links may come from: the slider's range, or everything without a slider.
+  function activeYears() {
+    return slider ? slider.years() : { start: -Infinity, end: Infinity };
+  }
+
+  // ---- links
+
+  function inRange(iso, y) {
+    var year = parseInt(iso.slice(0, 4), 10);
+    return year >= y.start && year <= y.end;
+  }
+
+  function buildDeck() {
+    var y = activeYears();
+    var seen = {};
+    var links = [];
+    data.items.forEach(function (it) {
+      var issue = data.issues[it[0]];
+      if (!issue || !inRange(issue[2], y) || seen[it[3]]) return;
+      seen[it[3]] = true;
+      links.push(it);
+    });
+    for (var i = links.length - 1; i > 0; i--) {         // Fisher-Yates
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = links[i]; links[i] = links[j]; links[j] = tmp;
+    }
+    deck = links;
+    deckKey = y.start + '-' + y.end;
+  }
+
+  function take() {
+    var y = activeYears();
+    if (deckKey !== y.start + '-' + y.end || deck.length < SIZE) buildDeck();
+    return deck.splice(0, SIZE);
+  }
+
+  function card(it) {
+    var issue = data.issues[it[0]];
+    var href = it[3];
     var art = el('article', 'issue-card');
-    var host = hostOf(item.href);
+    var host = hostOf(href);
     if (host) art.appendChild(el('span', 'random-host', host));
 
     var title = el('h2', 'issue-title');
-    var link = el('a');
-    link.href = /^https?:\/\//i.test(item.href) ? item.href : '#';
+    var link = el('a', null, decode(it[2]));
+    link.href = /^https?:\/\//i.test(href) ? href : '#';
     link.target = '_blank';
     link.rel = 'noopener';
-    link.innerHTML = item.title;               // archive titles carry HTML entities
     title.appendChild(link);
     art.appendChild(title);
 
-    if (item.des && window.markdown) {
-      var desc = el('div', 'random-desc');
-      desc.innerHTML = window.markdown.toHTML(String(item.des).replace(/^ *- */, ''));
-      Array.prototype.forEach.call(desc.querySelectorAll('a'), function (a) { a.target = '_blank'; a.rel = 'noopener'; });
-      art.appendChild(desc);
-    }
-    if (item.img) {
-      var img = el('img', 'random-img');
-      img.alt = '';                            // decorative: the title above says it all
-      img.loading = 'lazy';
-      img.src = item.img;
-      img.addEventListener('error', function () { img.remove(); });
-      art.appendChild(img);
-    }
+    var desc = decode(it[4]).replace(/^\s*[-–—:|]+\s*/, '');
+    if (desc) art.appendChild(el('p', 'random-desc', desc));
+
+    var from = el('p', 'random-from');
+    from.appendChild(document.createTextNode('From '));
+    var issueLink = el('a', null, issue[1].replace(/^\//, '').replace(/\.html$/, ''));
+    issueLink.href = base + issue[1];
+    from.appendChild(issueLink);
+    from.appendChild(document.createTextNode(', ' + niceDate(issue[2])));
+    art.appendChild(from);
     return art;
   }
 
@@ -95,7 +119,7 @@
 
   function show(items) {
     grid.innerHTML = '';
-    items.forEach(function (item) { grid.appendChild(card(item)); });
+    items.forEach(function (it) { grid.appendChild(card(it)); });
   }
 
   function showError() {
@@ -105,18 +129,37 @@
     grid.appendChild(box);
   }
 
+  function load() {
+    if (data) return Promise.resolve(true);
+    return fetch(base + '/search.json')
+      .then(function (r) {
+        if (!r.ok) throw new Error('search.json ' + r.status);
+        return r.json();
+      })
+      .then(function (d) { data = d; return true; })
+      .catch(function (e) { console.error('Random: archive failed to load', e); return false; });
+  }
+
+  // A slider change that arrives while links are loading is replayed afterwards, with the newest range.
+  var busy = false;
+  var queued = false;
+
   function shuffle(first) {
+    if (busy) { queued = true; return; }
+    busy = true;
     setLoading(true);
-    fill(6, function (ok) {
+    load().then(function (ok) {
+      busy = false;
       setLoading(false);
-      if (!ok && !pool.length) return showError();
+      if (!ok) return showError();
       var items = take();
       show(items);
       if (!first && window.announce) window.announce(items.length + ' new links shown');
-      if (pool.length < SIZE) fill(6, function () {});     // top the pool up so the next shuffle is instant
+      if (queued) { queued = false; shuffle(false); }
     });
   }
 
+  if (window.yearRange) slider = window.yearRange.init(document.querySelector('.year-range'), function () { shuffle(false); });
   button.addEventListener('click', function () { shuffle(false); });
   shuffle(true);
 })();

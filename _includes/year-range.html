@@ -1,0 +1,19 @@
+{% comment %}
+  Two-handle year slider, initialised by assets/js/year-range.js (include that script after this markup).
+  It spans the years of the published posts. The chosen range is kept in localStorage (`random-years`) unless
+  the About page's "Remember random years" option is off.
+  Param: compact (true) leaves out the title above the slider.
+{% endcomment %}
+{% assign max_year = site.posts.first.date | date: '%Y' %}
+{% assign min_year = site.posts.last.date | date: '%Y' %}
+<div class="year-range" data-min="{{ min_year }}" data-max="{{ max_year }}" hidden>
+  <div class="year-range-head">
+    {% unless include.compact %}<span>Years to pick from</span>{% endunless %}
+    <output class="year-range-label">{{ min_year }} – {{ max_year }}</output>
+  </div>
+  <div class="year-range-track">
+    <input type="range" class="year-start" min="{{ min_year }}" max="{{ max_year }}" step="1" value="{{ min_year }}" aria-label="First year">
+    <input type="range" class="year-end" min="{{ min_year }}" max="{{ max_year }}" step="1" value="{{ max_year }}" aria-label="Last year">
+  </div>
+  <div class="year-range-ends" aria-hidden="true"><span>{{ min_year }}</span><span>{{ max_year }}</span></div>
+</div>

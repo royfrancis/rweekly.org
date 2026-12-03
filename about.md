@@ -22,19 +22,19 @@ wide: true
     <section class="about-card about-team">
       <h2>Team</h2>
       <p>Team members, in alphabetical order.</p>
-      <div class="chips">
-      <a class="chip" href="https://github.com/BatoolMM">Batool Almarzouq</a>
-      <a class="chip" href="https://github.com/ColinFay">Colin Fay</a>
-      <a class="chip" href="https://github.com/thercast">Eric Nantz</a>
-      <a class="chip" href="https://github.com/jonmcalder">Jon Calder</a>
-      <a class="chip" href="https://github.com/jonocarroll">Jonathan Carroll</a>
-      <a class="chip" href="https://github.com/kbodwin">Kelly N. Bodwin</a>
-      <a class="chip" href="https://github.com/MilesMcBain">Miles McBain</a>
-      <a class="chip" href="https://github.com/RobWHickman">Robert Hickman</a>
-      <a class="chip" href="https://github.com/Ryo-N7">Ryo Nakagawara</a>
-      <a class="chip" href="https://github.com/parmsam">Sam Parmar</a>
-      <a class="chip" href="https://github.com/tonyelhabr">Tony ElHabr</a>
-      <a class="chip" href="https://github.com/qinwf">Wolfram Qin</a>
+      <div class="badge-row">
+      {% include badge.html text="Batool Almarzouq" href="https://github.com/BatoolMM" style="outline" size="lg" %}
+      {% include badge.html text="Colin Fay" href="https://github.com/ColinFay" style="outline" size="lg" %}
+      {% include badge.html text="Eric Nantz" href="https://github.com/thercast" style="outline" size="lg" %}
+      {% include badge.html text="Jon Calder" href="https://github.com/jonmcalder" style="outline" size="lg" %}
+      {% include badge.html text="Jonathan Carroll" href="https://github.com/jonocarroll" style="outline" size="lg" %}
+      {% include badge.html text="Kelly N. Bodwin" href="https://github.com/kbodwin" style="outline" size="lg" %}
+      {% include badge.html text="Miles McBain" href="https://github.com/MilesMcBain" style="outline" size="lg" %}
+      {% include badge.html text="Robert Hickman" href="https://github.com/RobWHickman" style="outline" size="lg" %}
+      {% include badge.html text="Ryo Nakagawara" href="https://github.com/Ryo-N7" style="outline" size="lg" %}
+      {% include badge.html text="Sam Parmar" href="https://github.com/parmsam" style="outline" size="lg" %}
+      {% include badge.html text="Tony ElHabr" href="https://github.com/tonyelhabr" style="outline" size="lg" %}
+      {% include badge.html text="Wolfram Qin" href="https://github.com/qinwf" style="outline" size="lg" %}
       </div>
     </section>
 
@@ -47,9 +47,9 @@ wide: true
     <section class="about-card">
       <h2>Get involved</h2>
       <ul class="about-links">
-        <li><a href="/submit">Submit</a><span>Submit your links and scripts for R Weekly posts and podcasts.</span></li>
+        <li><a href="{{ '/submit' | relative_url }}">Submit</a><span>Submit your links and scripts for R Weekly posts and podcasts.</span></li>
         <li><a href="https://github.com/rweekly/rweekly.org/blob/gh-pages/draft.md">Pull requests</a><span>Update the draft post, and create a pull request.</span></li>
-        <li><a href="/draft">Current draft</a><span>See what is lined up for the next post.</span></li>
+        <li><a href="{{ '/draft' | relative_url }}">Current draft</a><span>See what is lined up for the next post.</span></li>
       </ul>
       <p class="about-note">Contact: mail at rweekly.org</p>
     </section>
@@ -57,7 +57,7 @@ wide: true
     <section class="about-card">
       <h2>More on R Weekly</h2>
       <ul class="about-links">
-        <li><a href="/archive">Archive</a><span>Explore our archive for interesting posts.</span></li>
+        <li><a href="{{ '/archive' | relative_url }}">Archive</a><span>Explore our archive for interesting posts.</span></li>
         <li><a href="./random.html">Random</a><span>Read random R posts.</span></li>
         <li><a href="./liked.html">Liked</a><span>See posts you have liked.</span></li>
         <li><a href="./search.html">Search</a><span>Search for posts.</span></li>
@@ -120,6 +120,26 @@ document.getElementById('origin-status').addEventListener("click",originMode);
         var off = localStorage.getItem('feature-likes') !== 'false';
         localStorage.setItem('feature-likes', off ? 'false' : 'true');
         document.body.classList.toggle('no-likes', off);
+        show();
+    });
+})();
+</script>
+    <div class="setting-row">
+      <div><strong>Remember random years</strong><span>Save the year limits of the Random page in your browser.</span></div>
+      <a id="years-status" class="status-pill" href="#">On</a>
+    </div>
+<script>
+(function () {
+    var pill = document.getElementById('years-status');
+    function show() {
+        pill.innerText = localStorage.getItem('feature-random-years') === 'false' ? " Off " : " On ";
+    }
+    show();
+    pill.addEventListener("click", function (e) {
+        e.preventDefault();
+        var off = localStorage.getItem('feature-random-years') !== 'false';
+        localStorage.setItem('feature-random-years', off ? 'false' : 'true');
+        if (off) localStorage.removeItem('random-years');   // switching off forgets the saved range
         show();
     });
 })();
