@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Archive
+subtitle: Every R Weekly issue since 2016, newest first.
 description: "Every R Weekly issue since 2016, newest first. Search by title or jump to a year."
 wide: true
 ---

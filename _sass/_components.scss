@@ -504,18 +504,19 @@ $star-opacity: .6;
 
   // Feathered backing that hides the stars behind the content. It paints the same gradient as the
   // block, aligned to the viewport, so it never shows as a patch or as a seam against the navbar above.
-  // The backing reaches well past the content (7rem sideways, 4rem up and down) and is blurred by 40px, so
-  // the edge fades over a wide zone and the text, which sits more than one blur radius inside, is fully backed.
+  // The backing is a solid band: it runs past the block's left, top and bottom edges (clipped by the title
+  // block's `overflow: hidden`), so those sides have no fade. Only the right side feathers, with a mask that
+  // fades the last 10rem out; the content ends where the fade starts, so the text is fully backed.
   &:before {
     content: "";
     position: absolute;
-    top: -4rem; bottom: -4rem; left: -7rem; right: -7rem;
+    top: -4rem; bottom: -4rem; left: -100vw; right: -10rem;
     z-index: -1;
     background: var(--banner-bg);
     background-size: 100vw 100%;
-    background-position: calc(7rem - var(--content-left)) 0;
-    -webkit-filter: blur(40px);
-    filter: blur(40px);
+    background-position: calc(100vw - var(--content-left)) 0;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 10rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 10rem), transparent);
     // Slightly see-through so a few stars still show faintly behind the text.
     opacity: .90;
     pointer-events: none;
