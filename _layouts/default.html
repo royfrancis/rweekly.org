@@ -3,7 +3,7 @@
 
   {% include head.html %}
 
-  <body class="show-origin{% if page.body_class %} {{ page.body_class }}{% endif %}">
+  <body id="top" class="show-origin{% if page.body_class %} {{ page.body_class }}{% endif %}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     {% include icon-sprite.html %}
@@ -35,6 +35,8 @@
     <main id="main" tabindex="-1">
       {{ content }}
     </main>
+
+    <div class="to-top">{% include button.html text="Back to top" href="#top" style="outline" icon="arrow-up" %}</div>
 
     <footer class="site-footer">
       <div class="footer-inner">

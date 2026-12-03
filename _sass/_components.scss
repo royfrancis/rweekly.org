@@ -328,6 +328,10 @@ body {
 body > main { flex: 1 0 auto; }
 body > .site-footer { flex-shrink: 0; }
 
+// "Back to top" row between the page content and the footer (_layouts/default.html).
+.to-top { display: flex; justify-content: center; padding: 2rem var(--gutter) 2.5rem; }
+body > .to-top { flex-shrink: 0; }
+
 // Class rules above set `display`, which would otherwise beat the hidden attribute.
 [hidden] { display: none !important; }
 
