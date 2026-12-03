@@ -52,7 +52,7 @@
           </div>
           {% for col in site.data.navigation.footer %}
           <nav class="footer-col" aria-label="{{ col.title }}">
-            <h4>{{ col.title }}</h4>
+            <p class="footer-col-title">{{ col.title }}</p>
             {% for item in col.links %}<a href="{% if item.latest %}{{ site.baseurl }}{{ site.posts.first.url }}{% elsif item.url contains '//' %}{{ item.url }}{% else %}{{ site.baseurl }}{{ item.url }}{% endif %}">{{ item.title }}</a>
             {% endfor %}
           </nav>

@@ -42,8 +42,12 @@ footer:
       - { title: Submit a link,  url: /submit }
       - { title: Current draft,  url: /draft }
       - { title: Feedlist,       url: /feedlist }
-      - { title: About,          url: /about }
       - { title: GitHub,         url: "https://github.com/rweekly/rweekly.org" }
+  - title: About
+    links:
+      - { title: About R Weekly, url: /about }
+      - { title: Privacy,        url: /privacy }
+
 
 # Footer round buttons under the tagline. `icon` names a symbol in _includes/icon-sprite.html.
 social:

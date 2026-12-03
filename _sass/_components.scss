@@ -752,7 +752,7 @@ html .btn.btn--on-dark.btn--outline:hover, html .btn.btn--on-dark.btn--outline:f
 
 .footer-top {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr);
+  grid-template-columns: 2fr repeat(4, 1fr);
   gap: 2rem;
   padding-bottom: 2rem;
   border-bottom: 1px solid rgba(255, 255, 255, .12);
@@ -770,14 +770,17 @@ html .btn.btn--on-dark.btn--outline:hover, html .btn.btn--on-dark.btn--outline:f
   flex-direction: column;
   gap: .4rem;
 
-  h4 {
-    margin: 0 0 .35rem;
-    color: #f8e71c;
-    font-size: .8rem;
-    font-style: normal;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
+}
+
+// Footer column labels are paragraphs, not headings: they would skip levels (h2 to h4) on most pages.
+.footer-col-title {
+  margin: 0 0 .35rem;
+  color: #f8e71c;
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .footer-extras {
@@ -793,7 +796,8 @@ html .btn.btn--on-dark.btn--outline:hover, html .btn.btn--on-dark.btn--outline:f
 // `html` prefix: keeps these above the generic `strong` / heading colour tokens in dark mode.
 html .site-footer {
   strong, b, h1, h2, h3, h4, h5, h6, label { color: #fff; }
-  .footer-col h4 { color: #f8e71c; }
+  .footer-col-title { color: #f8e71c; }
+  .footer-feedback .footer-col-title { color: #fff; }
   .footer-note { color: #b79bd0; }
 }
 
@@ -816,7 +820,8 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
 }
 
 .footer-feedback {
-  h4 { margin: 0 0 .5rem; font-style: normal; }
+  // Same size and weight the old h4 had; it is a plain label, not a heading.
+  .footer-col-title { margin: 0 0 .5rem; font-size: $h4-font-size; letter-spacing: 0; text-transform: none; }
   .rating { margin: 0 0 .5rem; color: #f8e71c; font-size: 28px; line-height: 1; }
   #res-text { margin: 0 0 .75rem; color: #f8e71c; }
 
@@ -852,6 +857,11 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
 
 @media (max-width: 767px) {
   .footer-extras { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 991px) {
+  .footer-top { grid-template-columns: repeat(4, 1fr); }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 575px) {
