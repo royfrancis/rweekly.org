@@ -10,7 +10,10 @@ sitemap: false
 
 <div id="search-page" class="search-page">
   <form id="search-page-form" class="search-page-form" action="{{ site.baseurl }}/search.html" method="get" role="search">
-    <input type="search" id="search-page-input" name="q" class="search-page-input" placeholder="Search packages, tutorials, topics&hellip;" aria-label="Search R Weekly" autocomplete="off">
+    <span class="search-field">
+      <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="search-page-input" name="q" class="search-page-input" placeholder="Search packages, tutorials, topics&hellip;" aria-label="Search R Weekly" autocomplete="off">
+    </span>
     {% include button.html text="Search" type="submit" class="search-page-submit" %}
   </form>
 

@@ -255,10 +255,13 @@ p {
   }
 
   .nav-search {
+    display: flex;
+    align-items: center;
     margin: 0 .25rem;
     input[type=search] {
-      width: 7rem;
-      padding: .35rem .9rem;
+      width: 5rem;
+      // 1px more on top than below: the font's line box leaves the text sitting slightly high.
+      padding: calc(.25rem + 1px) .9rem calc(.25rem - 1px) 2.1rem;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: var(--surface);
@@ -267,7 +270,7 @@ p {
       transition: width .2s, border-color .15s, box-shadow .15s;
 
       &:focus {
-        width: 11rem;
+        width: 9rem;
         outline: 2px solid transparent;
         border-color: var(--accent);
         box-shadow: 0 0 0 3px var(--accent-soft);

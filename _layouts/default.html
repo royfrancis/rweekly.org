@@ -22,6 +22,7 @@
           {% else %}{% assign active = false %}{% if item.url == here or item.url == page.url %}{% assign active = true %}{% endif %}<a href="{% if item.url contains '//' %}{{ item.url }}{% else %}{{ site.baseurl }}{{ item.url }}{% endif %}"{% if item.class or active %} class="{{ item.class }}{% if active %} active{% endif %}"{% endif %}{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
           {% endif %}{% endfor %}
           <form id="search-form" class="nav-search" role="search" action="{{ site.baseurl }}/search.html" method="get">
+            <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
             <input type="search" id="search-box" name="q" placeholder="Search" aria-label="Search R Weekly (press / to focus)" title="Search R Weekly (press / to focus)" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
             <div id="search-results" class="search-dropdown" role="listbox" aria-label="Search results" hidden></div>
           </form>

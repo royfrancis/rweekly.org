@@ -77,6 +77,9 @@ input[type="search"] {
   box-sizing: content-box;
 }
 
+// The placeholder ("Search") clears as soon as the field is focused (opacity, so it wins over any placeholder colour).
+input[type="search"]:focus::placeholder { opacity: 0; }
+
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
 

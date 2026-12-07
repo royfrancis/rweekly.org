@@ -487,12 +487,32 @@ mark {
   gap: .5rem;
   margin: 0 0 1rem;
 }
+// Magnifying glass inside a search field; the parent (.nav-search, .search-field) is its positioning context.
+.search-icon {
+  position: absolute;
+  left: .8rem;
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .search-icon { left: 1.1rem; }
+}
 .search-page-input {
   flex: 1 1 auto;
   min-width: 0;
   box-sizing: border-box;
   width: auto;
-  padding: .6rem 1.1rem;
+  padding: .6rem 1.1rem .6rem 2.8rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
@@ -582,6 +602,7 @@ html .sr-more {
 
 @media (max-width: 575px) {
   .search-page-form { flex-wrap: wrap; }
+  .search-field { flex: 1 1 100%; }
   .search-page-submit { flex: 1 1 100%; }
   .sr-head { flex-direction: column; gap: .25rem; }
 }

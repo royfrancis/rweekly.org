@@ -748,6 +748,8 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
     &::placeholder { color: var(--banner-placeholder); }
     &:focus { border-color: var(--banner-hi); box-shadow: 0 0 0 3px var(--banner-ring); }
   }
+  .nav-search .search-icon { color: var(--banner-placeholder); }
+  .nav-search:focus-within .search-icon { color: var(--banner-title); }
 
   // Podcast pill: solid highlight colour, as the primary buttons in the title block.
   .nav-links > a.nav-cta, .nav-links > a.nav-cta:visited {
