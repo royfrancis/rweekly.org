@@ -1,6 +1,6 @@
 ---
 layout: page
-title: About R Weekly
+title: About
 subtitle: Weekly Updates from the Entire R Community
 description: "About R Weekly, the community-curated weekly newsletter about the R programming language: who is behind it, how to get involved and how to contact the team."
 wide: true

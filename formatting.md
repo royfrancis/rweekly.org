@@ -732,7 +732,7 @@ Video and iframe embeds are plain HTML. Placed straight after a link list, they 
 
 Social embeds are raw blockquote HTML pasted as-is from the platform (use the platform's own "Embed" option), as used in the `rtistry` and `Quotes of the Week` sections of an issue. Each platform uses a different blockquote class, and each embed brings its own `<script>`. Do not use `+ [Title](URL)` links in these sections. The code blocks below are shortened to show the structure.
 
-### X (Twitter)
+### X
 
 Blockquote class `twitter-tweet` and the `platform.twitter.com/widgets.js` script.
 
