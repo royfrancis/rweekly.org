@@ -921,7 +921,7 @@ body.no-likes:not(.page-liked) .like-btn { display: none; }
 }
 .icon-btn.icon-btn-primary:hover { filter: brightness(1.15); }
 
-// Card footer: share + socials left, "Read post" right.
+// Card footer: Share menu left, "Read post" right.
 .issue-actions {
   display: flex;
   flex-wrap: wrap;
@@ -931,22 +931,52 @@ body.no-likes:not(.page-liked) .like-btn { display: none; }
   padding-top: .75rem;
   border-top: 1px solid var(--border);
 
-  .issue-socials { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .share-btn { position: relative; }
+  // The Share button opens .share-menu-list above it (see the share handlers in assets/js/site.js).
+  .share-menu { position: relative; }
+}
 
-  // Shown for 1.5s after the link is copied (see the click handler in index.html).
-  .share-btn.copied:after {
-    content: "Link copied";
-    position: absolute;
-    bottom: calc(100% + .4rem);
-    left: 0;
-    padding: .2rem .55rem;
-    border-radius: 6px;
-    background: var(--heading);
-    color: var(--bg);
-    font-size: .75rem;
-    white-space: nowrap;
-  }
+.share-menu-list {
+  position: absolute;
+  bottom: calc(100% + .4rem);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 11rem;
+  padding: .3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+
+  &[hidden] { display: none; }
+}
+
+.share-menu-list .share-item, html article .share-menu-list a.share-item, html article .share-menu-list a.share-item:visited {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: 100%;
+  padding: .45rem .6rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  .icon { flex: none; color: var(--muted); }
+
+  &:hover, &:focus { background: var(--accent-soft); color: var(--accent); text-decoration: none; .icon { color: inherit; } }
+}
+
+// Shown for 1.5s after the link is copied: the label swaps to "Link copied".
+.share-item.copy-link-btn.copied .share-item-text {
+  font-size: 0;
+  &:after { content: "Link copied"; font-size: .9rem; }
 }
 
 .issue-actions .btn { margin-left: auto; white-space: nowrap; }

@@ -369,24 +369,52 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// ---- homepage share buttons (event delegation, so it works on any page that has .share-btn)
-// Share button: native share sheet where available, otherwise copy the link.
-// .copy-link-btn (post banner) always copies.
+// ---- share buttons (event delegation)
+// Homepage cards: .share-btn opens a small menu (.share-menu-list) with Copy link and the social intents.
+// .copy-link-btn (menu item and post banner) copies the link.
+function closeShareMenus(except) {
+  Array.prototype.forEach.call(document.querySelectorAll('.share-menu-list:not([hidden])'), function (list) {
+    if (list === except) return;
+    list.hidden = true;
+    var toggle = list.parentNode.querySelector('.share-btn');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  });
+}
+
 document.addEventListener('click', function (e) {
-  var btn = e.target.closest && e.target.closest('.share-btn, .copy-link-btn');
-  if (!btn) return;
-  var data = { title: btn.getAttribute('data-title'), url: btn.getAttribute('data-url') };
-  if (navigator.share && !btn.classList.contains('copy-link-btn')) {
-    navigator.share(data).catch(function () {});
+  var t = e.target.closest ? e.target : e.target.parentNode;
+  var toggle = t.closest('.share-btn');
+  if (toggle) {
+    var list = toggle.parentNode.querySelector('.share-menu-list');
+    var open = list.hidden;
+    closeShareMenus(list);
+    list.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     return;
   }
-  var done = function () {
-    btn.classList.add('copied');
-    announce('Link copied');
-    setTimeout(function () { btn.classList.remove('copied'); }, 1500);
-  };
-  if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(done, function () { window.prompt('Copy link', data.url); });
-  else window.prompt('Copy link', data.url);
+  var btn = t.closest('.copy-link-btn');
+  if (btn) {
+    var url = btn.getAttribute('data-url');
+    var done = function () {
+      btn.classList.add('copied');
+      announce('Link copied');
+      setTimeout(function () { btn.classList.remove('copied'); closeShareMenus(); }, 1500);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy link', url); });
+    else window.prompt('Copy link', url);
+    return;
+  }
+  // Social links in the menu open in a new tab; any other click closes the menu.
+  closeShareMenus();
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var open = document.querySelector('.share-menu-list:not([hidden])');
+  if (!open) return;
+  closeShareMenus();
+  var toggle = open.parentNode.querySelector('.share-btn');
+  if (toggle) toggle.focus();
 });
 
 // ---- liked posts: star buttons (.like-btn) on homepage cards, the post banner and the Liked page.

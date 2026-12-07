@@ -4,7 +4,7 @@
 {% assign share_title = page.title | url_encode %}
 <span class="post-socials">
   {% include like-button.html url=page.url title=page.title date=page.date %}
-  <button type="button" class="icon-btn copy-link-btn" data-url="{{ post_url }}" aria-label="Copy link to this post" title="Copy link"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+  <button type="button" class="icon-btn copy-link-btn" data-url="{{ post_url }}" aria-label="Copy link to this post" title="Copy link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
   <a class="icon-btn externalLink" href="https://bsky.app/intent/compose?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share this post on Bluesky" title="Share on Bluesky"><svg class="icon" aria-hidden="true"><use href="#i-bluesky"/></svg></a>
   <a class="icon-btn externalLink" href="https://mastodon.social/share?text={{ share_title }}%20{{ share_url }}" target="_blank" rel="noopener" aria-label="Share this post on Mastodon" title="Share on Mastodon"><svg class="icon" aria-hidden="true"><use href="#i-mastodon"/></svg></a>
   <a class="icon-btn externalLink" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener" aria-label="Share this post on LinkedIn" title="Share on LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
