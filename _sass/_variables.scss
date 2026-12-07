@@ -86,19 +86,19 @@ $code-font-family: Menlo, Monaco, "Courier New", monospace;
 }
 
 html.night {
-  --bg: #14171c;
-  --bg-glass: rgba(20, 23, 28, .8);
-  --surface: #1c2027;
-  --text: #cdd3dc;
-  --heading: #eef1f5;
-  --muted: #8b95a3;
-  --border: #2b313b;
+  --bg: #15111c;
+  --bg-glass: rgba(21, 17, 28, .8);
+  --surface: #1d1726;
+  --text: #d3cedd;
+  --heading: #f0ecf5;
+  --muted: #9a92a9;
+  --border: #332a40;
   --accent: #c9a0e6;
   --accent-soft: rgba(201, 160, 230, .14);
   --on-accent: #1b1022;
   --star: #ffd43b;
   --visited: #a58bb8;
-  --code-bg: #252a33;
+  --code-bg: #251e30;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .35);
 
   // Banner surfaces: the dark purple and gold look.

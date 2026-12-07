@@ -504,7 +504,7 @@ $star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 
 // Star field brightness. The stars cover the whole block evenly; legibility comes from the
 // feathered backing behind the content (.title-block-content:before), not from fading the stars.
-$star-opacity: .6;
+$star-opacity: .3;
 
 .title-block {
   position: relative;
@@ -557,7 +557,7 @@ $star-opacity: .6;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 10rem), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 10rem), transparent);
     // Slightly see-through so a few stars still show faintly behind the text.
-    opacity: .90;
+    opacity: .80;
     pointer-events: none;
   }
 }
