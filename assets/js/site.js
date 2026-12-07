@@ -6,14 +6,6 @@
 // ---- helpers: screen-reader announcements, read-more, Patreon blurb, external links, Like
 var _paq = _paq || [];
 
-// Rating stars are spans with role="button": make Enter / Space activate them like a click.
-document.addEventListener('keydown', function (e) {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('stars-item')) {
-    e.preventDefault();
-    e.target.click();
-  }
-});
-
 // Say a short status message to screen readers (copy confirmations); the region is created on first use.
 function announce(msg) {
   var el = document.getElementById('sr-status');
@@ -327,91 +319,6 @@ if(hash_regex.test(temp_url_hash)){
     (run_filter.bind(document.body.querySelector('.post')))(document.body);
     _paq.push(['trackEvent', 'filter-li', document.querySelector('.title-block-title').innerText, temp_query]);
 }
-});
-
-// ---- footer feedback form
-function stars_on_clicks() {
-    if(this.getAttribute('click-done') !== "true"){
-        // handle stars
-        var stars = document.querySelectorAll('#star-rating .stars-item');
-        var chosen_value = parseInt(this.getAttribute('data-value'));
-
-        for(var jj=0; jj!=stars.length;jj++){
-            var curr = parseInt(stars[jj].getAttribute('data-value'));
-            if (curr > chosen_value){
-                stars[jj].innerHTML = '';
-            }else{
-                stars[jj].innerHTML = "★";
-            }
-            stars[jj].setAttribute('click-done',"true");
-        }
-
-        // handle xhr
-        var final_url = "https://api.rweekly.org/rating?value=" + chosen_value + "&path=" + encodeURIComponent(window.location.href);
-
-        var xhr = new XMLHttpRequest();
-        var time_xhr = (new Date()).getTime();
-        xhr.open("GET", final_url);
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState == 4 && ( xhr.status == 200 || xhr.status == 304 )) {
-                var xhr_res = JSON.parse(xhr.responseText);
-                if (xhr_res.hasOwnProperty('error')){
-                    document.getElementById('res-text').innerHTML = 'Thanks! You already voted today!';
-                    _paq.push(['trackEvent', "submit-rating", "error", xhr_res.error, (new Date()).getTime() - time_xhr]);
-                } else {
-                    _paq.push(['trackEvent', "submit-rating", "done", chosen_value, (new Date()).getTime() - time_xhr]);
-                }
-            }
-        }
-        xhr.send();
-        _paq.push(['trackEvent', "submit-rating", "begin", chosen_value]);
-
-        // handle show form
-        document.getElementById('submit-form').classList.remove('hided-form');
-        document.getElementById('submit-form').setAttribute('stars-num', chosen_value);
-
-    }
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-    var stars = document.querySelectorAll('#star-rating .stars-item');
-    for(var ii=0; ii!=stars.length;ii++){
-        stars[ii].addEventListener("click", stars_on_clicks.bind(stars[ii]));
-        stars[ii].addEventListener("touchend", stars_on_clicks.bind(stars[ii]));
-    };
-
-    document.getElementById( "submit-form" ).addEventListener( "submit", function(e) {
-    e.preventDefault();
-
-    var final_url = {};
-    final_url.value = (document.getElementById('submit-form').getAttribute('stars-num'));
-    final_url.desc = (document.getElementById('submit-desc').value);
-    final_url.email = (document.getElementById('submit-email').value);
-
-    var xhr = new XMLHttpRequest();
-    var time_xhr = (new Date()).getTime();
-    xhr.open("POST", "https://api.rweekly.org/feedback", true);
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState == 4 && ( xhr.status == 200 || xhr.status == 304 )) {
-            var xhr_res = JSON.parse(xhr.responseText);
-            if (xhr_res.hasOwnProperty('error')){
-                document.getElementById('dialog').firstElementChild.innerHTML = 'Sorry, there are too many requests. You can also talk to us with Twitter or Google Group!';
-                _paq.push(['trackEvent', "submit-feedback", "error", (new Date()).getTime() - time_xhr]);
-            } else {
-                _paq.push(['trackEvent', "submit-feedback", "done", (new Date()).getTime() - time_xhr]);
-                var words;
-
-                document.getElementById('dialog').firstElementChild.innerHTML = 'Thanks for your feedback!';
-                document.getElementById('submit-desc').value = '';
-                document.getElementById('submit-email').value = '';
-            }
-            document.getElementById('dialog').style.display = 'block';
-        }
-    }
-    xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
-    xhr.send(JSON.stringify(final_url));
-    _paq.push(['trackEvent', "submit-feedback", "begin"]);
-    });
 });
 
 // ---------------------------------------------------------------- heading anchors, a11y, images

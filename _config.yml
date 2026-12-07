@@ -1,38 +1,42 @@
 # Permalinks
-permalink:           /:title.html
+permalink: /:title.html
 
 # Setup
-title:               RWeekly.org - Blogs to Learn R from the Community
-url:                 https://www.royfrancis.com # TEST DEPLOY: revert to https://rweekly.org
+title: RWeekly.org - Blogs to Learn R from the Community
+url: https://www.royfrancis.com # TEST DEPLOY: revert to https://rweekly.org
 # Cards per page: homepage (jekyll-paginate; also the Liked page)
-paginate:            12
+paginate: 12
 # Items per page in the archive (read by archive.md as data-per-page)
-paginate_archive:    24
-baseurl:             "/rweekly.org" # TEST DEPLOY: revert to ""
-nav-baseurl:         "https://rweekly.org"
+paginate_archive: 24
+baseurl: "/rweekly.org" # TEST DEPLOY: revert to ""
+nav-baseurl: "https://rweekly.org"
 ampdir: amp
 # Social preview image (Open Graph / Twitter) for every page and post without its own `image:` front matter
-image:               /public/seo.webp
+image: /public/seo.webp
 description: Learn R, R tutorials, R resources, blog posts and the latest updates about the statistical programming R language.
 
 incremental: false
-# Assets
-#
+
 # We specify the directory for Jekyll so we can use @imports.
 sass:
-  sass_dir:          _sass
-  style:            :compressed
+  sass_dir: _sass
+  style: :compressed
 
 # About/contact
 author:
-  name:              R Weekly
+  name: R Weekly
   url:
   email:
 
 # Custom vars
-version:             2.0.0
+version: 3.0.0
 github:
-  repo:              https://github.com/rweekly/rweekly.org
+  repo: https://github.com/rweekly/rweekly.org
+
+# Feedback widget (_includes/feedback.html): where a star click (GET) and the feedback form (POST) are sent
+feedback:
+  rating_url: https://api.rweekly.org/rating
+  form_url: https://api.rweekly.org/feedback
 
 # Gems
 plugins:

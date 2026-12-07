@@ -815,3 +815,21 @@ Real example, as it would appear in a post:
 > ```r
 > print("code inside a quote")
 > ```
+
+## Feedback
+
+Star rating and feedback form are included at the end of every post. A star click sends the rating straight away; the form that appears is optional. These examples below have `demo=true`, so nothing is sent. The endpoints are `feedback.rating_url` and `feedback.form_url` defined in `_config.yml`.
+
+```
+{% raw %}{% include feedback.html id="demo-full" demo=true %}{% endraw %}
+```
+
+{% include feedback.html id="demo-full" demo=true %}
+
+This example shows a star rating with a custom title and no feedback form. `form=false` leaves out the form; give each copy on a page its own `id`.
+
+```
+{% raw %}{% include feedback.html id="demo-stars" title="Was this page useful?" form=false demo=true %}{% endraw %}
+```
+
+{% include feedback.html id="demo-stars" title="Was this page useful?" form=false demo=true %}

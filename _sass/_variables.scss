@@ -57,7 +57,6 @@ $code-font-family: Menlo, Monaco, "Courier New", monospace;
   --banner-link: var(--text);
   --banner-link-strong: var(--heading);
   --footer-link: var(--accent);
-  --footer-note: var(--muted);
   --footer-copy: var(--muted);
   --banner-rss: #b45f06;
   // Hover and press fills, dividers
@@ -113,7 +112,6 @@ html.night {
   --banner-link: #d9c2e8;
   --banner-link-strong: #fff;
   --footer-link: #f0d9ff;
-  --footer-note: #b79bd0;
   --footer-copy: #a98cc0;
   --banner-rss: #f5a623;
   --banner-tint: rgba(255, 255, 255, .14);

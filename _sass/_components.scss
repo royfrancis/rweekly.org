@@ -8,37 +8,79 @@
 
 // Misc component styles
 //
-// Small pieces still driven by assets/js/site.js and the legacy pages (feedback form,
-// "read more" blocks, the Star feature). Colours come from the theme tokens in _variables.scss.
+// Small pieces still driven by assets/js/site.js and the legacy pages ("read more" blocks,
+// the Star feature). Colours come from the theme tokens in _variables.scss.
 
-.hided-form {
-  display: none;
-}
-
-// Star rating (footer + About). The spans are filled by the page scripts: ☆ -> ★ on click.
-// `direction: rtl` lets the hover rule fill the hovered star and every star after it in the DOM.
+// Star rating (_includes/feedback.html, driven by assets/js/feedback.js). Each button holds ☆; a chosen
+// star (.is-filled) or a hovered one gets a ★ drawn over it. The markup lists the stars 5 to 1 and
+// `direction: rtl` shows them 1 to 5, so the hover rule fills the hovered star and every star after it in
+// the DOM (the lower ones). Once a rating is sent the group is `.is-locked` and stops reacting to the pointer.
 .rating {
   unicode-bidi: bidi-override;
   direction: rtl;
   text-align: left;
   color: var(--accent);
   font-size: 30px;
+  line-height: 1;
 }
-.rating > span {
+.rating > .stars-item {
   display: inline-block;
   position: relative;
   width: 1.1em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
   cursor: pointer;
   transition: transform .12s;
 
-  &:hover { transform: scale(1.15); }
   &:focus-visible { border-radius: 4px; }
 }
-.rating > span:hover:before,
-.rating > span:hover ~ span:before {
+.rating.is-locked > .stars-item { cursor: default; }
+.rating:not(.is-locked) > .stars-item:hover { transform: scale(1.15); }
+.rating:not(.is-locked) > .stars-item:hover:before,
+.rating:not(.is-locked) > .stars-item:hover ~ .stars-item:before,
+.rating > .stars-item.is-filled:before {
   content: "\2605";
   position: absolute;
 }
+
+// Feedback card at the end of every issue, above the previous/next links (_includes/feedback.html).
+// It needs JavaScript, so it stays hidden without it.
+.feedback {
+  display: none;
+  margin: 2rem 0 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  .feedback-title { margin: 0 0 .5rem; color: var(--heading); font-size: $h4-font-size; font-weight: 600; line-height: 1.3; }
+  .rating { margin: 0; }
+  .form-status { margin: .75rem 0 0; }
+  .feedback-form { margin: .75rem 0 0; }
+
+  textarea, input {
+    display: block;
+    width: 100%;
+    margin: 0 0 .6rem;
+    padding: .6rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    box-sizing: border-box;
+
+    &:focus { outline: 2px solid transparent; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  }
+  textarea { min-height: 5.5rem; resize: vertical; }
+}
+html.js .feedback { display: block; }
 
 .weibo-icon {
   display: none;
@@ -352,9 +394,6 @@ img.emoji {
 // Inline status line that replaced the jQuery UI "Submission Status" dialog
 .form-status {
   margin: 0 0 .75rem;
-  padding: .6rem .9rem;
-  border-radius: 8px;
-  background: var(--accent-soft);
   color: var(--text);
   font-size: .9rem;
   p { margin: 0; }
@@ -788,25 +827,11 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
   text-transform: uppercase;
 }
 
-.footer-extras {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 2rem 3rem;
-  align-items: start;
-  padding: 2rem 0;
-  font-size: .95rem;
-  line-height: 1.6;
-}
-
 // `html` prefix: keeps these above the generic `strong` / heading colour tokens in dark mode.
 html .site-footer {
   strong, b, h1, h2, h3, h4, h5, h6, label { color: var(--banner-title); }
   .footer-col-title { color: var(--banner-hi); }
-  .footer-feedback .footer-col-title { color: var(--banner-title); }
-  .footer-note { color: var(--footer-note); }
 }
-
-.footer-about p { max-width: 36rem; }
 
 // Social round buttons under the tagline: outlined circles, filled with the highlight colour on hover (as on the post banner).
 .footer-socials {
@@ -824,34 +849,6 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
   &:hover, &:focus { border-color: var(--banner-hi); background: var(--banner-hi); color: var(--banner-hi-text); text-decoration: none; }
 }
 
-.footer-feedback {
-  // Same size and weight the old h4 had; it is a plain label, not a heading.
-  .footer-col-title { margin: 0 0 .5rem; font-size: $h4-font-size; letter-spacing: 0; text-transform: none; }
-  .rating { margin: 0 0 .5rem; color: var(--banner-hi); font-size: 28px; line-height: 1; }
-  #res-text { margin: 0 0 .75rem; color: var(--banner-hi); }
-
-  form { margin: 0; }
-  fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
-
-  textarea, input {
-    display: block;
-    width: 100%;
-    margin: 0 0 .6rem;
-    padding: .6rem .8rem;
-    border: 1px solid var(--banner-field-line);
-    border-radius: 8px;
-    background: var(--banner-field-bg);
-    color: var(--banner-title);
-    font: inherit;
-    box-sizing: border-box;
-
-    &::placeholder { color: var(--banner-placeholder); }
-    &:focus { outline: 2px solid transparent; border-color: var(--banner-hi); }
-  }
-  textarea { min-height: 5.5rem; resize: vertical; }
-
-}
-
 .footer-copy {
   margin: 0;
   padding-top: 1rem;
@@ -861,10 +858,6 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
 
   // The © comes from CSS: written in the HTML, twemoji (inf.html) swaps it for a fixed-colour image.
   &:before { content: "\00a9\00a0"; }
-}
-
-@media (max-width: 767px) {
-  .footer-extras { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 991px) {

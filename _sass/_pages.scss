@@ -167,39 +167,6 @@ th[aria-sort="descending"] .feed-sort { color: var(--accent); }
   &:hover .icon { color: var(--accent); }
 }
 
-// Feedback card: the rating + form markup/ids come from the original page.
-.about-feedback {
-  .rating { margin: 0 0 .5rem; font-size: 30px; line-height: 1; }
-  form { margin: 0 0 .75rem; }
-  fieldset { margin: 0 0 .75rem; padding: 0; border: 0; }
-  textarea, input {
-    display: block;
-    width: 100%;
-    margin: 0 0 .6rem;
-    padding: .6rem .8rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--text);
-    font: inherit;
-    box-sizing: border-box;
-    &:focus { outline: 2px solid transparent; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  }
-  textarea { min-height: 5.5rem; resize: vertical; }
-  button {
-    width: auto;
-    padding: .5rem 1.25rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--on-accent);
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  #res-text-1 { color: var(--accent); }
-}
-
 // Preferences
 .setting-row {
   display: flex;

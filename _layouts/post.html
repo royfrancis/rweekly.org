@@ -4,6 +4,7 @@ layout: page
 
 {{ content }}
 <!--page-body-end-->
+{% include feedback.html %}
 <nav class="pagination pagination-post" aria-label="Pagination">
 {% if page.next.url %}
   <a class="pagination-item newer" rel="prev" href="{{ page.next.url | relative_url }}"><small>&lsaquo; Newer</small>{{ page.next.title | truncate: 48 }}</a>

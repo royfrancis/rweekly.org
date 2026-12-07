@@ -1,0 +1,33 @@
+{% comment %}
+  Star rating with an optional written-feedback form. Behaviour: assets/js/feedback.js (loaded on every page, it
+  initialises each .feedback it finds). Endpoints: `feedback.rating_url` and `feedback.form_url` in _config.yml.
+  A star click sends the rating straight away; the form (revealed after a rating) is optional.
+  Params (all optional):
+    id     unique per page when the include is used more than once (default "feedback")
+    title  the question above the stars (default "Did you enjoy this post?")
+    form   false for stars only (default true)
+    demo   true to skip the network calls, for examples
+  Example (in braces-percent tags): include feedback.html id="rate-guide" title="Was this page useful?" form=false
+  The title is a paragraph, not a heading, so it stays out of the table of contents. Needs JavaScript, so it is
+  hidden without it (`html.js`, see head.html).
+{% endcomment %}
+{%- assign fb_id = include.id | default: 'feedback' -%}
+{%- assign fb_title = include.title | default: 'Did you enjoy this post?' -%}
+<section class="feedback" aria-labelledby="{{ fb_id }}-title" data-rating-url="{{ site.feedback.rating_url }}" data-form-url="{{ site.feedback.form_url }}"{% if include.demo %} data-demo{% endif %}>
+  <p class="feedback-title" id="{{ fb_id }}-title">{{ fb_title }}</p>
+  <div class="rating" role="group" aria-label="Rate from 1 to 5 stars">
+    {%- for n in (1..5) reversed -%}
+    <button type="button" class="stars-item" data-value="{{ n }}" aria-label="{{ n }} star{% if n > 1 %}s{% endif %}" aria-pressed="false">☆</button>
+    {%- endfor -%}
+  </div>
+  <div class="form-status" role="status" aria-live="polite" hidden><p></p></div>
+  {%- if include.form != false %}
+  <form class="feedback-form" hidden>
+    <label class="sr-only" for="{{ fb_id }}-message">Your feedback</label>
+    <textarea id="{{ fb_id }}-message" name="message" required placeholder="More ideas about R Weekly"></textarea>
+    <label class="sr-only" for="{{ fb_id }}-contact">Contact (optional)</label>
+    <input id="{{ fb_id }}-contact" name="contact" autocomplete="email" placeholder="Contact (optional)">
+    {% include button.html text="Submit" type="submit" %}
+  </form>
+  {%- endif %}
+</section>
