@@ -21,6 +21,32 @@ function announce(msg) {
   setTimeout(function () { el.textContent = ''; }, 1500);
 }
 
+// ---- saved preferences: one "Remember user preferences" switch (About page, on by default).
+// Choices kept only for convenience go through rweeklyPrefs, so the switch controls all of them.
+// Turning it off forgets them. Liked posts are written by the like buttons below and need it on.
+var rweeklyPrefs = (function () {
+  var SWITCH = 'remember-prefs';
+  var KEYS = ['night', 'random-years', 'home-view'];
+  function enabled() {
+    try { return localStorage.getItem(SWITCH) !== 'false'; } catch (e) { return false; }
+  }
+  function get(key) {
+    if (!enabled()) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function set(key, value) {
+    if (!enabled()) return;
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function setEnabled(on) {
+    try {
+      localStorage.setItem(SWITCH, on ? 'true' : 'false');
+      if (!on) KEYS.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+  }
+  return { enabled: enabled, get: get, set: set, setEnabled: setEnabled };
+})();
+
 function show_btn_more(a){
     console.log("over");
     console.log(a);
@@ -132,7 +158,7 @@ function gen_read_more_btn(){
 // ---- night mode + saved preferences
     function nightMode() {
       var isNight = document.documentElement.classList.contains('night');
-      localStorage.setItem('night', isNight ? 'false' : 'true');
+      rweeklyPrefs.set('night', isNight ? 'false' : 'true');
       document.documentElement.classList.toggle('night', !isNight);
       syncNightToggle();
     }
@@ -146,12 +172,24 @@ function gen_read_more_btn(){
     }
     document.addEventListener("DOMContentLoaded",function(){
       syncNightToggle();
-      if (localStorage.getItem('feature-likes') === 'false') {
+      if (!rweeklyPrefs.enabled()) {
           document.body.classList.add('no-likes');
       }
       if (localStorage.getItem('origin') == 'false') {
           document.body.classList.remove('show-origin');
           document.body.classList.add('hide-origin');
+      }
+      var prefsPill = document.getElementById('prefs-status');
+      if (prefsPill) {
+          var showPrefs = function () { prefsPill.textContent = rweeklyPrefs.enabled() ? 'On' : 'Off'; };
+          showPrefs();
+          prefsPill.addEventListener('click', function (e) {
+              e.preventDefault();
+              var on = !rweeklyPrefs.enabled();
+              rweeklyPrefs.setEnabled(on);
+              document.body.classList.toggle('no-likes', !on);
+              showPrefs();
+          });
       }
       try{
           var xlanguage = window.navigator.userLanguage || window.navigator.language;
@@ -419,7 +457,7 @@ document.addEventListener('keydown', function (e) {
 
 // ---- liked posts: star buttons (.like-btn) on homepage cards, the post banner and the Liked page.
 // Stored in localStorage as 'liked-posts' = { "<post path>": { title, date, time } }.
-// The About page's "Stars" option (feature-likes) hides the buttons via body.no-likes.
+// With "Remember user preferences" off (About page) the buttons are hidden via body.no-likes.
 (function () {
   var KEY = 'liked-posts';
   function read() {

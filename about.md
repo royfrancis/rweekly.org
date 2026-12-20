@@ -106,45 +106,9 @@ document.getElementById('origin-status').addEventListener("click",originMode);
 
 </script>
     <div class="setting-row">
-      <div><strong>Likes</strong><span>Save your favourite posts to your Liked page.</span></div>
-      <a id="likes-status" class="status-pill" href="#">On</a>
+      <div><strong>Remember user preferences</strong><span>Save your choices in this browser: grid or list view, dark mode, random page years and liked posts. Turning it off forgets the saved choices and hides the like buttons.</span></div>
+      <a id="prefs-status" class="status-pill" href="#">On</a>
     </div>
-<script>
-(function () {
-    var pill = document.getElementById('likes-status');
-    function show() {
-        pill.innerText = localStorage.getItem('feature-likes') === 'false' ? " Off " : " On ";
-    }
-    show();
-    pill.addEventListener("click", function (e) {
-        e.preventDefault();
-        var off = localStorage.getItem('feature-likes') !== 'false';
-        localStorage.setItem('feature-likes', off ? 'false' : 'true');
-        document.body.classList.toggle('no-likes', off);
-        show();
-    });
-})();
-</script>
-    <div class="setting-row">
-      <div><strong>Remember random years</strong><span>Save the year limits of the Random page in your browser.</span></div>
-      <a id="years-status" class="status-pill" href="#">On</a>
-    </div>
-<script>
-(function () {
-    var pill = document.getElementById('years-status');
-    function show() {
-        pill.innerText = localStorage.getItem('feature-random-years') === 'false' ? " Off " : " On ";
-    }
-    show();
-    pill.addEventListener("click", function (e) {
-        e.preventDefault();
-        var off = localStorage.getItem('feature-random-years') !== 'false';
-        localStorage.setItem('feature-random-years', off ? 'false' : 'true');
-        if (off) localStorage.removeItem('random-years');   // switching off forgets the saved range
-        show();
-    });
-})();
-</script>
   </section>
 
   </div>

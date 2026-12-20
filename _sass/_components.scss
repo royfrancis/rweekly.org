@@ -270,6 +270,46 @@ article a:not(:where(.btn, .status-pill, .badge)):hover { color: var(--heading);
   .issue-grid { grid-template-columns: 1fr; }
 }
 
+// Grid / list switch above the homepage cards (assets/js/home-view.js); needs scripts, so hidden without them.
+.view-toggle {
+  display: none;
+  justify-content: flex-end;
+  gap: .4rem;
+  margin-top: 1.5rem;
+  margin-bottom: -.5rem;
+
+  .icon-btn[aria-pressed="true"], .icon-btn[aria-pressed="true"]:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+html.js .view-toggle { display: flex; }
+
+// List view: one card per row. Date and star on the left, title and highlights in the middle, actions on the right.
+html.view-list #issue-list { grid-template-columns: 1fr; gap: 1rem; }
+
+@media (min-width: 768px) {
+  html.view-list #issue-list .issue-card {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    grid-template-areas: "meta title actions" "meta highlights actions";
+    align-items: start;
+    column-gap: 1.5rem;
+    row-gap: .4rem;
+
+    .issue-meta { grid-area: meta; margin: 0; }
+    .issue-title { grid-area: title; margin: 0; }
+    .issue-highlights { grid-area: highlights; }
+    .issue-actions {
+      grid-area: actions;
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+    }
+  }
+}
+
 // Calendar glyph for dates: a currentColor-independent mask so it can be tinted with background-color.
 @mixin calendar-icon($color, $size: 1rem, $gap: .35rem) {
   content: "";

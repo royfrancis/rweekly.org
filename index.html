@@ -20,6 +20,13 @@ actions:
     icon: plus
 ---
 
+<script src="{{ '/assets/js/home-view.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+
+<div class="view-toggle" role="group" aria-label="Post layout">
+  <button type="button" class="icon-btn" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+  <button type="button" class="icon-btn" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+</div>
+
 <div id="issue-list" class="issue-grid">
   {% for post in paginator.posts %}
     {% include issue-card.html %}

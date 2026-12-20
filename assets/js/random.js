@@ -1,6 +1,6 @@
 /*
  * Random page: shows six random links from the issues as cards, drawn only from the years chosen with the
- * range slider (assets/js/year-range.js; the choice is kept in localStorage and set on the About page too).
+ * range slider (assets/js/year-range.js; the choice is saved unless "Remember user preferences" is off on the About page).
  * The links come from /search.json (the same index the site search uses): { issues: [title, url, date],
  * items: [issue index, section, title, url, description] }. It is fetched once when the page opens.
  * "Shuffle" (or moving a slider handle) deals six links from a shuffled deck of the links in range, so a link

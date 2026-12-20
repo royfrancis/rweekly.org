@@ -1,30 +1,23 @@
 /*
  * Year range slider (_includes/year-range.html): two range inputs on one track, used by the Random page.
- * The range is saved in localStorage under `random-years` as { start, end } unless the About page's
- * "Remember random years" option (`feature-random-years` = 'false') is off.
+ * The range is saved under `random-years` as { start, end } through rweeklyPrefs (site.js), so the
+ * About page's "Remember user preferences" switch controls it.
  *   yearRange.init(root, onChange) -> { years() }   onChange(years) runs when a handle is let go.
  *   yearRange.stored() -> { start, end } or null    the saved range (null when not remembering).
  */
 (function () {
   var STORE_KEY = 'random-years';
 
-  // The About page's "Remember random years" option (on by default); when off nothing is saved or restored.
-  function remembering() {
-    try { return localStorage.getItem('feature-random-years') !== 'false'; } catch (e) { return false; }
-  }
-
   function stored() {
-    if (!remembering()) return null;
     try {
-      var saved = JSON.parse(localStorage.getItem(STORE_KEY));
+      var saved = JSON.parse(rweeklyPrefs.get(STORE_KEY));
       if (saved && isFinite(saved.start) && isFinite(saved.end)) return { start: +saved.start, end: +saved.end };
     } catch (e) { /* storage blocked or corrupt */ }
     return null;
   }
 
   function save(start, end) {
-    if (!remembering()) return;
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ start: start, end: end })); } catch (e) { /* ignore */ }
+    rweeklyPrefs.set(STORE_KEY, JSON.stringify({ start: start, end: end }));
   }
 
   function init(root, onChange) {
