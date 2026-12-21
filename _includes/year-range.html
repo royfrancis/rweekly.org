@@ -1,7 +1,7 @@
 {% comment %}
   Two-handle year slider, initialised by assets/js/year-range.js (include that script after this markup).
   It spans the years of the published posts. The chosen range is kept in localStorage (`random-years`) unless
-  the About page's "Remember random years" option is off.
+  the About page's "Remember user preferences" option is off.
   Param: compact (true) leaves out the title above the slider.
 {% endcomment %}
 {% assign max_year = site.posts.first.date | date: '%Y' %}

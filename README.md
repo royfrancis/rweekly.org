@@ -57,7 +57,7 @@ For nitty-gritty details see [the process release editors follow](https://github
 * From RSS feeds - add yours to [our list](https://github.com/rweekly/rweekly.org/blob/gh-pages/rss_feeds.csv) to have your content fetched automatically each week.
 
 > [!TIP] 
-> Each weekend we use `tidyRSS::tidyfeed()` on each entry and check for posts created within last 10 days - if yours fails for whatever reason, your content will not be fetched automatically.
+> Each weekend we use `tidyRSS::tidyfeed()` on each entry and check for posts created within the last 6 days - if yours fails for whatever reason, your content will not be fetched automatically.
 
 * From links contributed by the community via PRs or [https://rweekly.org/submit](https://rweekly.org/submit).
 

@@ -8,8 +8,9 @@ This is the source for [rweekly.org](https://rweekly.org), a weekly community-cu
 
 ## Site Architecture
 
-- **Jekyll site**: `_config.yml`, `_layouts/`, `_includes/`. Styles are Sass partials in `_sass/` (`_variables` = Sass vars, theme tokens, `@font-face`; `_base`, `_layout`, `_components`, `_pages`, `_utilities` = a11y and print) compiled by `assets/css/site.scss`; no CSS framework. Shared JS is `assets/js/site.js` (loaded in `<head>`, so wait for `DOMContentLoaded` before looking up page elements); page scripts and vendored libraries (twemoji, minisearch) are plain files under `assets/`. No inline `<style>`. Inline scripts are limited to: the theme-before-paint hook and JSON-LD in `_includes/head.html`, the Twitter embed loader in `_includes/inf.html`, and `random.html`. Prefer a file under `assets/js/` for anything new. Social embeds (Mastodon, X, Bluesky) get a small top and bottom margin from the Components section of `_sass/_components.scss`.- **Feedback widget**: `_includes/feedback.html` is the star rating plus optional feedback form ("Did you enjoy this post?"); `_layouts/post.html` includes it after the `<!--page-body-end-->` marker (so the link and reading-time stats ignore it) and above the newer/older nav. Drafts and pages do not get it. Params: `id` (unique per page if used twice), `title`, `form=false` for stars only, `demo=true` to skip the network (used by `formatting.md`). The endpoints are `feedback.rating_url` (GET on a star click, sent straight away) and `feedback.form_url` (POST of `{value, desc, email, path}`) in `_config.yml`; they are the external `api.rweekly.org`, nothing in this repo serves them. The include copies them into `data-*` attributes and `assets/js/feedback.js` (loaded `defer` from `head.html`) initialises every `.feedback` on the page, so no per-page script tag is needed. Styles: `.rating` and `.feedback` in `_sass/_components.scss`; it is hidden without JS and in print. The title is a `<p>` so it stays out of the TOC.
-- **Saved preferences**: one About switch, "Remember user preferences" (on by default, `remember-prefs` in `localStorage`). Every convenience choice (dark mode `night`, Random years `random-years`, homepage layout `home-view`) is read and written through `rweeklyPrefs` in `site.js`; never touch `localStorage` for a preference directly. Switching it off deletes those keys. Liked posts are not deleted but need the switch on. Add any new preference key to `KEYS` in `rweeklyPrefs`.
+- **Jekyll site**: `_config.yml`, `_layouts/`, `_includes/`. Styles are Sass partials in `_sass/` (`_variables` = Sass vars, theme tokens, `@font-face`; `_base`, `_layout`, `_components`, `_pages`, `_utilities` = a11y and print) compiled by `assets/css/site.scss`; no CSS framework. Shared JS is `assets/js/site.js` (loaded in `<head>`, so wait for `DOMContentLoaded` before looking up page elements); page scripts and vendored libraries (twemoji, minisearch) are plain files under `assets/`. No inline `<style>`. Inline scripts are limited to: the theme-before-paint hook and JSON-LD in `_includes/head.html`, the Twitter embed loader in `_includes/inf.html`, and `random.html`. Prefer a file under `assets/js/` for anything new. Social embeds (Mastodon, X, Bluesky) get a small top and bottom margin from the Components section of `_sass/_components.scss`.
+- **Feedback widget**: `_includes/feedback.html` is the star rating plus optional feedback form ("Did you enjoy this post?"); `_layouts/post.html` includes it after the `<!--page-body-end-->` marker (so the link and reading-time stats ignore it) and above the newer/older nav. Drafts and pages do not get it. Params: `id` (unique per page if used twice), `title`, `form=false` for stars only, `demo=true` to skip the network (used by `formatting.md`). The endpoints are `feedback.rating_url` (GET on a star click, sent straight away) and `feedback.form_url` (POST of `{value, desc, email, path}`) in `_config.yml`; they are the external `api.rweekly.org`, nothing in this repo serves them. The include copies them into `data-*` attributes and `assets/js/feedback.js` (loaded `defer` from `head.html`) initialises every `.feedback` on the page, so no per-page script tag is needed. Styles: `.rating` and `.feedback` in `_sass/_components.scss`; it is hidden without JS and in print. The title is a `<p>` so it stays out of the TOC.
+- **Saved preferences**: one About switch, "Remember user preferences" (on by default, `remember-prefs` in `localStorage`). Every convenience choice (dark mode `night`, Random years `random-years`, homepage layout `home-view`, show origin `origin`) is read and written through `rweeklyPrefs` in `site.js`; never touch `localStorage` for a preference directly. Switching it off deletes those keys. Liked posts are not deleted but need the switch on. Add any new preference key to `KEYS` in `rweeklyPrefs`.
 - **Homepage layout**: grid (default) or list, from the icon toggle above the cards in `index.html`. `assets/js/home-view.js` sets `html.view-list` before the cards are parsed (no flash) and saves the choice; list styles are under `.view-toggle` in `_sass/_components.scss`.
 - **Liked posts**: star buttons (`_includes/like-button.html`) store stars in `localStorage` (`liked-posts`, logic at the end of `site.js`); `liked.html` + `liked.js` list them; turning off the About "Remember user preferences" switch hides them via `body.no-likes`. The names keep "like" so saved stars and `/liked` links keep working.
 - **Typography**: headings use the major second scale from `_sass/_variables.scss`. Do not set a heading `font-size` locally unless it is a deliberate display or label size (title block hero, footer column labels). Footer column labels are `<p class="footer-col-title">`, not headings, so pages do not skip levels. h4 to h6 are upright and `.post h3` has no side bar (it read as a blockquote). `pre` wraps long lines at every width and has `1rem` padding; Rouge's `.highlight` supplies the padding for highlighted blocks.
@@ -39,7 +40,7 @@ Pages that use `layout: page` directly: `index.html` (the home page: front matte
 | Front matter | Effect |
 |---|---|
 | `title` | Page title (tab, SEO) and the H1 unless `heading` is set |
-| `heading` | H1 text when it should differ from `title` (home uses `title: Home`, `heading: R Weekly`) |
+| `heading` | H1 text when it should differ from `title` (`formatting.md` shows "Formatting test page" as its H1) |
 | `hero: true` | Larger title and subtitle in the title block (home page) |
 | `subtitle` | Line under the H1 in the title block |
 | `actions` | Buttons in the title block, see below |
@@ -86,6 +87,7 @@ The `### rtistry` and `### Quotes of the Week` sections use raw social embed HTM
 
 - **Bluesky**: `<blockquote class="bluesky-embed" ...>` with `<script async src="https://embed.bsky.app/static/embed.js">`
 - **Mastodon**: `<blockquote class="mastodon-embed" ...>` with `<script data-allowed-prefixes="https://fosstodon.org/" async src="https://fosstodon.org/embed.js">`
+- **X**: `<blockquote class="twitter-tweet">` with `<script async src="https://platform.twitter.com/widgets.js">`
 
 ## R Scripts
 
@@ -102,6 +104,12 @@ All scripts are run from the repo root directory.
 | `scripts/gen_json.R` | Legacy (2016). Writes JSON files to `temp_json/`; nothing on the site uses its output. The Random page reads `search.json` (links with their issue dates) and filters it by the year slider, whose range is kept in `localStorage` (`random-years`); the old `json/` archive is unused |
 | `check_url.R` | Legacy URL health check (was run by Travis CI, which is no longer used). Can still be run by hand: `Rscript check_url.R` |
 | `scripts/build.R` | Generates `default.nix` via the `rix` package for a Nix-based dev environment |
+| `scripts/curinator_system_prompt.md` | System prompt read by `process_curinator.R`: the section categories and the JSON answer format for classifying RSS posts |
+| `scripts/cranberries.R` | Older standalone CRANberries helper that prints new and updated CRAN package links as Markdown |
+| `scripts/process_versions.R` | `process_versions()` turns highlighted CRAN package links in an Rmd into canonical CRAN links |
+| `scripts/resize_images.R` | Re-sizes and uploads images to the `rweekly/image` repo with `rweekly.tools` (raw images go in `scripts/img_raw/`) |
+| `scripts/collect_rweekly_submit_tweets.R` | Legacy. Collects tweets from the `@rweekly_submit` account with `rtweet` |
+| `scripts/check_json.R` | Legacy. Checks the links in the old `json/` archive |
 
 Run the curatinator to collect content for a new issue:
 ```r
@@ -123,7 +131,7 @@ Editor workflow skills live in `.claude/skills/`: `/curate`, `/highlights-poll`,
 
 ## Nix Dev Environment
 
-A `default.nix` is generated by `scripts/build.R` using the `rix` package (R 4.5.1). It includes all R package dependencies and system packages (`quarto`, `chromium`, `curl`, `imagemagick`), plus two GitHub-only packages: `rweekly.tools` and `rweekly.highlights`.
+A `default.nix` is generated by `scripts/build.R` using the `rix` package (R 4.5.1). It includes the R packages listed in `scripts/build.R` and system packages (`quarto`, `chromium`, `curl`, `imagemagick`), plus two GitHub-only packages: `rweekly.tools` and `rweekly.highlights`. `RCurl` and `urltools` (used by `scripts/get_rss.R`) and `ellmer` and `ragnar` (used by `scripts/process_curinator.R`) are not in it and need installing separately.
 
 ## Jekyll / Site Build
 

@@ -180,10 +180,11 @@ OK to insert?
 
 Image embeds go in each link's **original section** (e.g. Insights, Tutorials, Gist & Cookbook) — NOT in the `### Highlight` section. The Highlight section contains only the bare links.
 
-For each highlight link, find its duplicate in the original section and insert the image embed immediately after that line:
+For each highlight link, find its duplicate in the original section and insert the image embed after that line, with a blank line between the link and the image:
 
 ```
 + [Title](article-url)
+
 ![Title](https://raw.githubusercontent.com/rweekly/image/master/{YEAR}/{WEEK}/{slug}_600.{ext})
 ```
 

@@ -1,6 +1,6 @@
 OUTPUT_FILE <- "curatinator_latest.md"
 
-## scrape RSS feeds for new posts in the last 10 days
+## scrape RSS feeds for new posts in the look-back window
 library(tidyRSS)
 library(pkgsearch)
 library(dplyr)

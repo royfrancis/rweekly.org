@@ -10,18 +10,24 @@ Please include a one-sentence summary of the new content you would like to be ad
 
 - [ ] Tutorials - R tutorials for how to use certain packages and tools (usually code is embedded)
 - [ ] Insights - Articles that talk about R and data science in general (usually no code embedded)
-- [ ] R in Real World - Posts that discuss analyses that use R to analyze real-world data sets
-- [ ] R in Organization - R use cases/events that showcase how organizations are utilizing or integrating R
+- [ ] R in the Real World - Posts that discuss analyses that use R to analyze real-world data sets
+- [ ] R in Organizations - R use cases/events that showcase how organizations are utilizing or integrating R
 - [ ] R in Academia - R use cases that showcase how Academia is utilizing R
-- [ ] International - Non-English R related content
-- [ ] Videos and Podcasts - Videos and Podcasts about R
+- [ ] Tutorials - R tutorials for how to use certain packages and tools (usually code is embedded)
 - [ ] Resources - long posts, websites, books, slides, list, cheat sheets, or other learning resources in general that are more officially aggregated as a guide material
-- [ ] Connect - R Jobs and Communities
-- [ ] New Packages and Tools - New packages and tools that have been created or published in the past two weeks.
+- [ ] New Packages - New packages and tools that have been created or published in the past two weeks.
 - [ ] Updated Packages - New releases of tools and packages for R
+- [ ] Videos and Podcasts - Videos and Podcasts about R
+- [ ] Gist & Cookbook - Gists, code snippets and recipe style posts about R
+- [ ] Shiny Apps - Shiny apps and dashboards built with R
+- [ ] R Internationally - Non-English R related content
+- [ ] R Project Updates - it belongs here rather than the call for participation because it is about contribution to the R project itself and is a collaboration with R core.
 - [ ] Call for Participation - New R groups, communities or competitions here. 
-- [ ] Upcoming Events - Interesting R-related events or call for Participation section.
-- [ ] R Project Updates: it belongs here rather than the call for participation because it is about contribution to the R project itself and is a collaboration with R core.
+- [ ] Upcoming Events in 3 Months - Interesting R-related events or call for Participation section.
+- [ ] Grants & Funding - Grants, funding and fellowship opportunities for R work
+- [ ] Datasets - Datasets that are useful for R users
+- [ ] Connect - R Jobs and Communities
+- [ ] rtistry or Quotes of the Week - embed code of a Bluesky, Mastodon or X post
 
 
 ### I'd like to propose an Image from my new content!
