@@ -891,16 +891,24 @@ html .site-footer a.icon-btn, html .site-footer a.icon-btn:visited {
   &:hover, &:focus { border-color: var(--banner-hi); background: var(--banner-hi); color: var(--banner-hi-text); text-decoration: none; }
 }
 
-.footer-copy {
-  margin: 0;
+// Copyright on the left, last updated date on the right (wraps under it on narrow screens).
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--footer-line);
   font-size: .85rem;
   color: var(--footer-copy);
 
-  // The © comes from CSS: written in the HTML, twemoji (inf.html) swaps it for a fixed-colour image.
-  &:before { content: "\00a9\00a0"; }
+  p { margin: 0; }
 }
+
+.footer-updated { margin-left: auto; }
+
+// The © comes from CSS: written in the HTML, twemoji (inf.html) swaps it for a fixed-colour image.
+.footer-copy:before { content: "\00a9\00a0"; }
 
 @media (max-width: 991px) {
   .footer-top { grid-template-columns: repeat(4, 1fr); }
