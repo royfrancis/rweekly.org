@@ -72,41 +72,8 @@ wide: true
       <div><strong>Show origin</strong><span>Show hostnames of URLs.</span></div>
       <a id="origin-status" class="status-pill" href="#">On</a>
     </div>
-<script>
-if (localStorage.getItem("origin") === 'false'){
-    document.getElementById('origin-status').innerText = " Off ";
-} else {
-    document.getElementById('origin-status').innerText = " On ";
-}
-
-function originMode(e) {
-    e.preventDefault();
-    if (localStorage.getItem('origin') === 'true') {
-        localStorage.setItem('origin', 'false');
-        document.body.classList.remove('show-origin');
-        document.body.classList.add('hide-origin');
-        _paq.push(['trackEvent', 'set-origin', 'false']);
-        document.getElementById('origin-status').innerText = " Off ";
-    } else if (localStorage.getItem('origin') === 'false') {
-        localStorage.setItem('origin', 'true');
-        document.body.classList.add('show-origin');
-        document.body.classList.remove('hide-origin');
-        _paq.push(['trackEvent', 'set-origin', 'true']);
-        document.getElementById('origin-status').innerText = " On ";
-    } else {
-        localStorage.setItem('origin', 'false');
-        document.body.classList.add('hide-origin');
-        document.body.classList.remove('show-origin');
-        _paq.push(['trackEvent', 'set-origin', 'false']);
-        document.getElementById('origin-status').innerText = " Off ";
-    }
-}
-
-document.getElementById('origin-status').addEventListener("click",originMode);
-
-</script>
     <div class="setting-row">
-      <div><strong>Remember user preferences</strong><span>Save your choices in this browser: grid or list view, dark mode, random page years and liked posts. Turning it off forgets the saved choices and hides the like buttons.</span></div>
+      <div><strong>Remember user preferences</strong><span>Save your choices in this browser: grid or list view, dark mode, random page years, show origin and liked posts. Turning it off forgets the saved choices and hides the like buttons.</span></div>
       <a id="prefs-status" class="status-pill" href="#">On</a>
     </div>
   </section>

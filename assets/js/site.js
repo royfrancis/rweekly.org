@@ -26,7 +26,7 @@ function announce(msg) {
 // Turning it off forgets them. Liked posts are written by the like buttons below and need it on.
 var rweeklyPrefs = (function () {
   var SWITCH = 'remember-prefs';
-  var KEYS = ['night', 'random-years', 'home-view'];
+  var KEYS = ['night', 'random-years', 'home-view', 'origin'];
   function enabled() {
     try { return localStorage.getItem(SWITCH) !== 'false'; } catch (e) { return false; }
   }
@@ -175,9 +175,23 @@ function gen_read_more_btn(){
       if (!rweeklyPrefs.enabled()) {
           document.body.classList.add('no-likes');
       }
-      if (localStorage.getItem('origin') == 'false') {
-          document.body.classList.remove('show-origin');
-          document.body.classList.add('hide-origin');
+      var originOn = rweeklyPrefs.get('origin') !== 'false';
+      var originPill = document.getElementById('origin-status');
+      var showOrigin = function () {
+          document.body.classList.toggle('show-origin', originOn);
+          document.body.classList.toggle('hide-origin', !originOn);
+          if (originPill) originPill.textContent = originOn ? 'On' : 'Off';
+      };
+      if (!originOn) showOrigin();
+      if (originPill) {
+          showOrigin();
+          originPill.addEventListener('click', function (e) {
+              e.preventDefault();
+              originOn = !originOn;
+              rweeklyPrefs.set('origin', originOn ? 'true' : 'false');
+              showOrigin();
+              _paq.push(['trackEvent', 'set-origin', String(originOn)]);
+          });
       }
       var prefsPill = document.getElementById('prefs-status');
       if (prefsPill) {
@@ -276,25 +290,12 @@ function run_filter(e){
     var li_list = document.querySelectorAll('.post li');
     for(var i = 0; i < li_list.length; i++){
         var temp_li = li_list[i];
-        var temp_text = temp_li.innerText;
-        if (regexp.test(temp_text)){
-            temp_li.classList.remove("li-hide");
-            if (temp_li.parentElement.lastElementChild === temp_li) {
-                var next_img = temp_li.parentElement.nextElementSibling.querySelector('img');
-
-                if (next_img || temp_li.parentElement.nextElementSibling.tagName === "VIDEO" || temp_li.parentElement.nextElementSibling.tagName === "IFRAME"){
-                    temp_li.parentElement.nextElementSibling.classList.remove("li-hide");
-                }
-            }
-        
-        }else{
-            temp_li.classList.add("li-hide");
-            if (temp_li.parentElement.lastElementChild === temp_li) {
-                var next_img = temp_li.parentElement.nextElementSibling.querySelector('img');
-                if (next_img  || temp_li.parentElement.nextElementSibling.tagName === "VIDEO" || temp_li.parentElement.nextElementSibling.tagName === "IFRAME"){
-                    temp_li.parentElement.nextElementSibling.classList.add("li-hide");
-                }
-            }
+        var hide = !regexp.test(temp_li.innerText);
+        temp_li.classList.toggle("li-hide", hide);
+        // the media after the last item of a list follows that item
+        var next_el = temp_li.parentElement.lastElementChild === temp_li ? temp_li.parentElement.nextElementSibling : null;
+        if (next_el && (next_el.querySelector('img') || next_el.tagName === "VIDEO" || next_el.tagName === "IFRAME")){
+            next_el.classList.toggle("li-hide", hide);
         }
     }
     var shown = 0;
@@ -351,11 +352,13 @@ add_filter_func();
 
 var temp_url_hash = window.location.hash;
 var hash_regex = new RegExp("#get-");
-if(hash_regex.test(temp_url_hash)){
+var temp_filter_box = document.querySelector(".filter-box");
+if(hash_regex.test(temp_url_hash) && temp_filter_box){
     var temp_query = decodeURIComponent(temp_url_hash.replace('#get-', ''));
-    document.querySelector(".input-box").value = temp_query;
-    (run_filter.bind(document.body.querySelector('.post')))(document.body);
-    _paq.push(['trackEvent', 'filter-li', document.querySelector('.title-block-title').innerText, temp_query]);
+    temp_filter_box.querySelector(".input-box").value = temp_query;
+    (run_filter.bind(temp_filter_box))(document.body);
+    var temp_title = document.querySelector('.title-block-title');
+    _paq.push(['trackEvent', 'filter-li', temp_title ? temp_title.innerText : '', temp_query]);
 }
 });
 

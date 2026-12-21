@@ -103,8 +103,10 @@
 
     var from = el('p', 'random-from');
     from.appendChild(document.createTextNode('From '));
-    var issueLink = el('a', null, issue[1].replace(/^\//, '').replace(/\.html$/, ''));
-    issueLink.href = base + issue[1];
+    // issue[1] comes from search.json already prefixed with the baseurl
+    var issuePath = base && issue[1].indexOf(base) === 0 ? issue[1].slice(base.length) : issue[1];
+    var issueLink = el('a', null, issuePath.replace(/^\//, '').replace(/\.html$/, ''));
+    issueLink.href = issue[1];
     from.appendChild(issueLink);
     from.appendChild(document.createTextNode(', ' + niceDate(issue[2])));
     art.appendChild(from);
