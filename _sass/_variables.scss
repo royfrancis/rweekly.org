@@ -59,6 +59,7 @@ $code-font-family: Menlo, Monaco, "Courier New", monospace;
   --footer-link: var(--accent);
   --footer-copy: var(--muted);
   --banner-rss: #b45f06;
+  --banner-rss-bg: rgba(245, 166, 35, .2);
   // Hover and press fills, dividers
   --banner-tint: rgba(109, 42, 143, .12);
   --banner-tint-active: rgba(109, 42, 143, .16);
@@ -78,6 +79,9 @@ $code-font-family: Menlo, Monaco, "Courier New", monospace;
   --banner-field-bg: rgba(255, 255, 255, .7);
   --banner-field-line: rgba(109, 42, 143, .3);
   --banner-placeholder: #868c97;
+  --banner-filter-bg: #fff;
+  --banner-filter-fg: #2b3138;
+  --banner-filter-placeholder: #7a6a86;
   // Badges (stats row)
   --banner-badge-bg: rgba(255, 255, 255, .6);
   --banner-badge-fg: var(--text);
@@ -114,6 +118,7 @@ html.night {
   --footer-link: #f0d9ff;
   --footer-copy: #a98cc0;
   --banner-rss: #f5a623;
+  --banner-rss-bg: rgba(245, 166, 35, .2);
   --banner-tint: rgba(255, 255, 255, .14);
   --banner-tint-active: rgba(255, 255, 255, .16);
   --banner-tint-strong: rgba(255, 255, 255, .24);
@@ -129,6 +134,9 @@ html.night {
   --banner-field-bg: rgba(255, 255, 255, .1);
   --banner-field-line: rgba(255, 255, 255, .25);
   --banner-placeholder: #b79bd0;
+  --banner-filter-bg: #fff;
+  --banner-filter-fg: #2b3138;
+  --banner-filter-placeholder: #7a6a86;
   --banner-badge-bg: rgba(255, 255, 255, .08);
   --banner-badge-fg: #f0e1fa;
   --banner-badge-strong-bg: rgba(255, 255, 255, .14);

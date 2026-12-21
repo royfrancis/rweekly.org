@@ -9,12 +9,4 @@ if (document.querySelector('blockquote.twitter-tweet')) {
 }
 </script>
 <script src="{{ site.baseurl }}/assets/js/twemoji.min.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-  twemoji.parse(document.body,
-  {
-    folder: 'svg',
-    ext: '.svg'
-  });
-});
-</script>
+<script src="{{ site.baseurl }}/assets/js/twemoji-init.js"></script>

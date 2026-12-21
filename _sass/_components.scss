@@ -799,7 +799,7 @@ html :is(a, button).btn.btn--on-dark.btn--outline:active {
     &:hover, &:focus { background: var(--banner-hi-hover); color: var(--banner-hi-text); filter: none; }
   }
 
-  .nav-links > a.nav-rss:hover, .nav-links > a.nav-rss:focus { color: var(--banner-rss); background: rgba(245, 166, 35, .2); }
+  .nav-links > a.nav-rss:hover, .nav-links > a.nav-rss:focus { color: var(--banner-rss); background: var(--banner-rss-bg); }
 
   // Hamburger button (below 992px): translucent circle like the icon buttons.
   .nav-toggle {
@@ -1063,11 +1063,11 @@ html body .title-block .title-filter {
   padding: .6rem 1.1rem;
   border: 1px solid transparent;
   border-radius: 999px;
-  background: #fff;
-  color: #2b3138;
+  background: var(--banner-filter-bg);
+  color: var(--banner-filter-fg);
   font-size: .95rem;
 
-  &::placeholder { color: #7a6a86; }
+  &::placeholder { color: var(--banner-filter-placeholder); }
   &:focus { width: 100%; border-color: var(--banner-hi); box-shadow: 0 0 0 3px var(--banner-ring); }
 }
 

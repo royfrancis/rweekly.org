@@ -86,10 +86,6 @@ body.hide-origin {
   .externalLink .spantext {
     display: flex;
   }
-  .externalLink:hover {
-      height: $root-line-height;
-  }
-
   .externalLink:hover .spantext {
       visibility: visible;
       opacity: 0.85;
@@ -301,7 +297,7 @@ p {
     .icon { width: 1.1rem; height: 1.1rem; }
   }
   .nav-links a.nav-rss:hover,
-  .nav-links a.nav-rss:focus { color: #b45f06; background: rgba(245, 166, 35, .16); }
+  .nav-links a.nav-rss:focus { color: var(--banner-rss); background: var(--banner-rss-bg); }
 
   // Moon/sun switch for dark mode: the moon shows in light mode, the sun in dark mode.
   .night-toggle .icon-sun { display: none; }
