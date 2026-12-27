@@ -64,7 +64,7 @@
 
         <div class="footer-bottom">
           <p class="footer-copy">2016-{{ 'now' | date: '%Y' }} RWeekly.org</p>
-          <p class="footer-updated">Last Updated: <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%d-%b-%Y' }}</time></p>
+          <p class="footer-updated">{% if site.version %}<span class="footer-version">v{{ site.version }}</span> &middot; {% endif %}Last Updated: <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%d-%b-%Y' }}</time></p>
         </div>
       </div>
     </footer>
