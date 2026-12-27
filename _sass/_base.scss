@@ -128,6 +128,31 @@ img {
   max-width: 100%;
 }
 
+// Embeds with a fixed width, and long URLs or words in body text, stay inside a narrow screen.
+iframe,
+video,
+.page-body blockquote {
+  max-width: 100% !important;
+}
+
+.page-body {
+  overflow-wrap: anywhere;
+}
+
+// Table cells keep words whole; only links (long URLs) may break anywhere.
+.page-body :where(th, td) {
+  overflow-wrap: break-word;
+}
+
+.page-body :where(th, td) a {
+  overflow-wrap: anywhere;
+}
+
+// A table inside a list item is nearly always a link line with an unescaped `|`.
+.page-body li :where(th, td) {
+  overflow-wrap: anywhere;
+}
+
 table {
   margin-bottom: 1rem;
   width: 100%;
