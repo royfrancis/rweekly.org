@@ -606,3 +606,20 @@ html .sr-more {
   .search-page-submit { flex: 1 1 100%; }
   .sr-head { flex-direction: column; gap: .25rem; }
 }
+
+// ---------------------------------------------------------------- 404 page
+// Everything sits on the centre line. The title block backing is re-shaped to feather on both sides.
+// Text inside the card stays left-aligned.
+.page-404 {
+  .title-block-content { margin: 0 auto; text-align: center; }
+  .title-block-content:before {
+    left: -8rem;
+    right: -8rem;
+    background-position: 50% 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8rem, #000 calc(100% - 8rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8rem, #000 calc(100% - 8rem), transparent);
+  }
+  .page-body { text-align: center; }
+  .issue-grid { grid-template-columns: minmax(0, 32rem); justify-content: center; }
+  .issue-card { text-align: left; }
+}
