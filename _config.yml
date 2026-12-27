@@ -49,6 +49,8 @@ excerpt_separator: <!--more-->
 
 exclude:
   - .pixi
+  - Gemfile
+  - Gemfile.lock
   - README.md
   - CONTRIBUTING.md
   - CODE_OF_CONDUCT.md
